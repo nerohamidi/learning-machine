@@ -6,7 +6,7 @@
 | attn_l0_zg1 | PASS |
 | attn_rand_zg0 | PASS |
 | attn_rand_zg1 | PASS |
-| attn_regression | **FAIL** |
+| attn_regression | PASS |
 | os_f24_zg0 | PASS |
 | os_f24_zg1 | PASS |
 | os_f27_zg0 | PASS |

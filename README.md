@@ -44,11 +44,23 @@ CIFAR-10 is not in the repo either; the scripts download it into `software/data/
 ```bash
 # software (Python + PyTorch), from software/
 python scripts/verify_squeeze.py                     # needs the checkpoint above
-python scripts/gen_stimulus.py                       # -> ../hardware/sim/stim
+python scripts/gen_stimulus.py                       # Part 1   -> ../hardware/sim/stim
+python scripts/gen_part2_stimulus.py --out ../hardware/sim/stim_p2   # Part 2
 
-# RTL (iverilog), from hardware/sim/
+# RTL (iverilog), from hardware/sim/. Every testbench compiles against the final RTL in hardware/verilog/.
+# Part 1: template testbench (features[27]); prints "No error detected"
 iverilog -g2005 -o compiled -c filelist && vvp compiled
-./run_alpha.sh                                       # full regression -> alpha_logs/
+# Part 1: tiled testbench on features[24]/[27]/[29] (+fast=1 = optimized controller, +fast=0 = template schedule)
+iverilog -g2005 -o compiled_tiled -c filelist_tiled && vvp compiled_tiled +dir=stim_f24 +fast=1
+# Part 2: differential vs conventional (~100 s each); prints passes, cycles and RESULT
+iverilog -g2005 -o compiled_p2 -c filelist_p2
+vvp compiled_p2 +mode=diff
+vvp compiled_p2 +mode=conv
+# +alpha: output-stationary mode and the attention core (+zg=1 turns on zero gating)
+iverilog -g2005 -o compiled_os   -c filelist_os   && vvp compiled_os   +dir=stim_os_f24
+iverilog -g2005 -o compiled_attn -c filelist_attn && vvp compiled_attn +dir=stim_attn_l0
+# everything at once -> alpha_logs/, then the summary table
+./run_alpha.sh && python3 summarize_alpha.py > alpha_logs/summary.md
 
 # report, from report/
 latexmk -pdf report.tex

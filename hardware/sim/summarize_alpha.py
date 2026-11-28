@@ -15,6 +15,9 @@ LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'alpha_logs')
 def parse(path):
     t = open(path).read()
     d = {'pass': ('RESULT: PASS' in t) or ('No error detected' in t)}
+    m = re.search(r'^(\d+)/(\d+) .*cases pass', t, re.M)   # attn_regression.py prints "18/18 (layer, image) cases pass"
+    if m:
+        d['pass'] = m.group(1) == m.group(2)
     m = re.search(r'MACs issued (\d+), zero-guarded (\d+).*?a_q (\d+)\s+b_q (\d+)\s+product (\d+)\s+c_q (\d+)\s+\(sum (\d+)\)'
                   r' \| reg write-enable bits (\d+)', t)
     if m:

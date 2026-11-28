@@ -73,8 +73,8 @@ Accuracy & 91.60\% CIFAR-10 (4b/4b); recovered psum error $3.8\times10^{-6}$ &
   $Y_0$ exact; $Y_1$--$Y_3$ max error 0; no delta saturates \\
 Verification & \code{psum.txt} 0/16 mismatches; 60 tiled cases pass &
   \code{y0}--\code{y3.txt} 0/1024 vectors mismatched \\
-Passes / cycles & \multicolumn{2}{p{11.2cm}}{4 frames, both modes on the Part 2 RTL: conventional 72 / \num{28079} $\to$
-differential \textbf{45} / \textbf{\num{17840}} ($1.57\times$)} \\
+Passes / cycles & \multicolumn{2}{p{11.2cm}}{4 frames, both modes on the final RTL: conventional 72 / \num{28081} $\to$
+differential \textbf{45} / \textbf{\num{17842}} ($1.57\times$)} \\
 \midrule
 +$\alpha$ & \multicolumn{2}{p{11.2cm}}{Optimized controller: $1.9$--$2.0\times$ fewer cycles, no RTL change.
 WS/OS switch: OS needs $5.2$--$7.3\times$ fewer cycles on narrow layers; $0.55\times$ EDP on VGG16.
@@ -174,8 +174,8 @@ rows against 2048). Fig.~\ref{fig:wave2} shows the passes in simulation. The lar
 \toprule
 Method & passes & W loads & execute & DRAM$\to$xmem & compute & recon. & \textbf{total} \\
 \midrule
-Conventional & 72 & 36 & \num{23328} & \num{2681} & \num{25384} & -- & \textbf{\num{28079}} \\
-Differential & 45 & 9 & \num{14580} & \num{1706} & \num{15094} & \num{1026} & \textbf{\num{17840}} \\
+Conventional & 72 & 36 & \num{23328} & \num{2681} & \num{25384} & -- & \textbf{\num{28081}} \\
+Differential & 45 & 9 & \num{14580} & \num{1706} & \num{15094} & \num{1026} & \textbf{\num{17842}} \\
 Reduction & 1.60$\times$ & 4$\times$ & 1.60$\times$ & 1.57$\times$ & 1.68$\times$ & & \textbf{1.57$\times$} \\
 \bottomrule
 \end{tabular}

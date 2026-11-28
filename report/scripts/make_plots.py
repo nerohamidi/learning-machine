@@ -33,9 +33,9 @@ ax.legend(loc='lower right', ncol=2)
 fig.tight_layout(); fig.savefig('figs/training_curve.pdf'); plt.close(fig)
 
 # ---- Part 2 cycles ----
-# measured totals include 14 cycles of initial reset/setup that are not in any segment
+# measured totals include 16 cycles of initial reset/setup and end-of-run monitor settle that are not in any segment
 rows = [('conventional', 2681, 25384, 0), ('differential', 1706, 15094, 1026)]
-totals = {'conventional': 28079, 'differential': 17840}
+totals = {'conventional': 28081, 'differential': 17842}
 fig, ax = plt.subplots(figsize=(6.6, 1.45))
 labels = ['DRAM$\\rightarrow$xmem', 'compute (weight load + execute + OFIFO$\\rightarrow$SFU$\\rightarrow$pmem)', 'reconstruction $Y_i=Y_0+D_i$']
 for k, (name, *segs) in enumerate(rows):
