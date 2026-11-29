@@ -39,10 +39,10 @@
 
 \section{Format and ground rules}
 \begin{itemize}
-\item \textbf{3.5 min talk} without interruption, then \textbf{0.5 min Q\&A}. The next team cuts us off at \textbf{5:00} (stopwatch in the front row).
+\item \textbf{3.5 min talk} without interruption, then \textbf{0.5 min Q\&A}. The next team cuts us off at \textbf{4:00} (stopwatch in the front row).
 \item Course rules: skip general motivation (``low-power ML matters''), focus on the \textbf{+alpha}, explain the idea concisely and
       \textbf{prove its efficacy}, and end with a summary of (1) frequency, power, accuracy, (2) verification, (3) advantages and impact.
-\item Budget: about 150 words per minute, so the whole script is about 520 words. Every speaker points at their poster block while talking.
+\item Budget: about 150 words per minute, so the whole script is about 520 words and no turn goes above about 150. Every speaker points at their poster block while talking.
 \item \textbf{Big-idea framing:} the poster (\texttt{poster\_bigidea}) opens every section with a gold ``Big idea'' line. Each turn
       \emph{starts} with that line, nearly word for word, while pointing at the gold box; everything after it is evidence for it.
 \item Handoffs are one short sentence that names the next speaker. Never re-introduce the project after Turn 1.
@@ -85,7 +85,7 @@ with zero error. Max.}
 \used{ch07_p22,ch07_p25,ch07_p32,ch08_p26,ch05_p14}
 \cue{gold box in A}
 \say{The big idea of the switch: one bit turns the same PE from hold-the-weight into hold-the-sum. In OS mode the weight travels down
-the psum wires, which are idle in that mode, so we added no new wiring, and a drain shifts finished sums into the output FIFO.
+the psum wires, which are idle in that mode, so no new wiring, and a drain shifts finished sums into the output FIFO.
 \cue{bar chart} It pays off: on our VGG layers OS needs 5.2 to 7.3 times fewer cycles, measured in RTL, because the sums never
 round-trip through psum memory.
 \cue{gold box in When to switch} The second big idea is that neither mode always wins. OS is faster on deep, narrow layers; on wide,
@@ -95,10 +95,10 @@ Nero will show a layer that needs both modes at once.}
 \subsection{Turn 3, Nero Hamidi (1:25--1:55): how it works}
 \used{ch07_p25,ch07_p22,ch09_p10}
 \cue{gold box in B}
-\say{The big idea for attention: linear attention is two matrix products that want opposite dataflows, and our switch chains them
-with no transpose. We replaced softmax with ReLU linear attention in a small 4-bit vision transformer, so each head only needs an
-8-by-8 state. Phase A builds the state in OS mode, the SFU requantizes it, and phase B applies it to the queries in WS mode. The
-drained OS rows are already the WS kernel words, and a constant-one lane computes the normalizer in the same pass. Justin.}
+\say{Attention's big idea: linear attention is two matrix products that want opposite dataflows, and our switch chains them
+with no transpose. With ReLU in place of softmax, each head of our 4-bit vision transformer needs only an
+8-by-8 state. Phase A builds it in OS, the SFU requantizes it, phase B applies it to the queries in WS.
+Drained OS rows are already WS kernel words, and a constant-one lane adds the normalizer. Justin.}
 
 \subsection{Turn 4, Justin Song (1:55--2:20): what it buys}
 \used{ch06_p06,ch06_p07}
@@ -111,20 +111,20 @@ softmax teacher. Tong.}
 \subsection{Turn 5, Tong Linghu (2:20--3:05): gating and metrics}
 \used{ch09_p17,ch10_p03,ch10_p04,ch10_p05}
 \cue{gold box in C}
-\say{Gating's big idea: most of our MACs multiply by zero, so a guard bit tells the PE to stay still, and what ``still'' means depends
-on the dataflow. In WS we freeze the multiplier's inputs, and its toggles drop up to 58\%. In OS the weight keeps streaming, so
-freezing backfired; instead we force the input to zero and skip the accumulator, and register enables drop up to 72\%. Outputs never
-change. \cue{gold box in FPGA} The FPGA's big idea: all three designs run on a real Cyclone IV, limited by the pins, not the array.
-The final design runs at 50.32 megahertz and 429.78 milliwatts; Parts 1 and 2 at 75.34 and 68.34. Accuracy is 91.60\% for the CNN
+\say{Gating's big idea: most MACs multiply by zero, so a guard bit tells the PE to stay still, and what ``still'' means depends
+on the dataflow. In WS we freeze the multiplier's inputs: toggles drop up to 58\%. In OS the weight keeps streaming, so
+freezing backfired; instead we zero the input and skip the accumulator, and register enables drop up to 72\%. Outputs never
+change. \cue{gold box in FPGA} The FPGA's big idea: all three designs run on a Cyclone IV, limited by pins, not the array.
+The final design: 50.32 megahertz and 429.78 milliwatts; Parts 1 and 2 at 75.34 and 68.34. Accuracy is 91.60\% for the CNN
 and 82.09\% for the transformer. Justin.}
 
 \subsection{Turn 6, Justin Song (3:05--3:30): verification and impact}
 \used{ch10_p10}
 \cue{gold box in Verification}
-\say{Our last big idea is trust: every result is checked bit for bit against the trained PyTorch model. All 26 regression runs pass,
-all 144 attention heads we tested are bit-exact, and injected bugs are caught. \cue{Takeaways} So, one PE, two dataflows: one bit
-gives per-layer choice at 0.55 times the energy-delay, exact and cheap attention, and gating that never changes a result. Thank you,
-we're happy to take questions.}
+\say{Our last big idea is trust: every result is checked bit for bit against PyTorch. All 26 regression runs pass,
+all 144 tested attention heads are bit-exact, and injected bugs are caught. \cue{Takeaways} One PE, two dataflows: one bit
+gives per-layer choice at 0.55 times the energy-delay, exact and cheap attention, and gating that never changes results. Thank you,
+happy to take questions.}
 
 \textcolor{mute}{\small Linear attention itself (Turns 3--4) is not from the slides: it follows LoLA and the papers it cites
 (Katharopoulos et al.\ 2020; LoLCATs). The slides cover the WS/OS mappings and PE accumulation it runs on.}
@@ -215,7 +215,7 @@ Key speedup & 1.9--2.0$\times$ (controller) & 1.57$\times$ (17,842 vs 28,081) & 
 \item[$\square$] Print the poster at 36$\times$27\,in (Triton Print Center / Gilman Service Center), or tile on letter sheets. Check the
       schedule announcement for our day (Dec 1 or Dec 3).
 \item[$\square$] Arrive 10 minutes before class; easels and clips are provided.
-\item[$\square$] Two full rehearsals with a stopwatch; the talk must end by 3:30. If one speaker runs long, the next one drops their
+\item[$\square$] Two full rehearsals with a stopwatch; the talk must end by 3:30 and Q\&A by 4:00. If one speaker runs long, the next one drops their
       second-to-last sentence, never the summary.
 \item[$\square$] Each speaker practises pointing to their own column without blocking it (stand to the side).
 \item[$\square$] Everyone reads all four columns and Section~\ref{sec:qa}, so anyone can answer if the owner is mid-sentence.

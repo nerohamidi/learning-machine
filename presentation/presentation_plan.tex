@@ -37,10 +37,10 @@
 
 \section{Format and ground rules}
 \begin{itemize}
-\item \textbf{3.5 min talk} without interruption, then \textbf{0.5 min Q\&A}. The next team cuts us off at \textbf{5:00} (stopwatch in the front row).
+\item \textbf{3.5 min talk} without interruption, then \textbf{0.5 min Q\&A}. The next team cuts us off at \textbf{4:00} (stopwatch in the front row).
 \item Course rules: skip general motivation (``low-power ML matters''), focus on the \textbf{+alpha}, explain the idea concisely and
       \textbf{prove its efficacy}, and end with a summary of (1) frequency, power, accuracy, (2) verification, (3) advantages and impact.
-\item Budget: about 150 words per minute, so the whole script is about 520 words. Every speaker points at their poster block while talking.
+\item Budget: about 150 words per minute, so the whole script is about 515 words and no turn goes above about 150. Every speaker points at their poster block while talking.
 \item Handoffs are one short sentence that names the next speaker. Never re-introduce the project after Turn 1.
 \end{itemize}
 
@@ -54,16 +54,16 @@ Six turns, four speakers. Nero and Justin each speak twice; nobody speaks twice 
 \textbf{Time} & \textbf{Speaker} & \textbf{Poster block} & \textbf{Job} & \textbf{Words} \\
 \midrule
 0:00--0:35 & Nero Hamidi  & title, banner, column 1 & The idea in one sentence, the verified baseline in two, the roadmap & $\sim$90 \\
-0:35--1:25 & Max Shi      & column 2 (A, When to switch) & WS$\rightleftarrows$OS switch and its proof: 5.2--7.3$\times$ cycles, 0.55$\times$ EDP & $\sim$130 \\
-1:25--1:55 & Nero Hamidi  & column 3, block B & How linear attention maps onto the array (three phases, the tricks) & $\sim$85 \\
+0:35--1:25 & Max Shi      & column 2 (A, When to switch) & WS$\rightleftarrows$OS switch and its proof: 5.2--7.3$\times$ cycles, 0.55$\times$ EDP & $\sim$125 \\
+1:25--1:55 & Nero Hamidi  & column 3, block B & How linear attention maps onto the array (three phases, the tricks) & $\sim$75 \\
 1:55--2:20 & Justin Song  & column 3, Scaling and accuracy & What it buys: 364 cycles/head, linear in $N$, 82.09\% vs.\ 83.31\% & $\sim$60 \\
-2:20--3:05 & Tong Linghu  & column 4 (C), FPGA table & Zero-guard gating; summary part 1: frequency, power, accuracy & $\sim$115 \\
+2:20--3:05 & Tong Linghu  & column 4 (C), FPGA table & Zero-guard gating; summary part 1: frequency, power, accuracy & $\sim$110 \\
 3:05--3:30 & Justin Song  & Verification, Takeaways & Summary part 2: verification outcomes, advantages and impact; close & $\sim$60 \\
 3:30--4:00 & all          & --- & Q\&A, routed by topic (Section~\ref{sec:qa}); Nero moderates & \\
 \bottomrule
 \end{tabularx}
 \end{center}
-\textcolor{mute}{\small Total $\sim$540 words in 3:30, about 155 words per minute: brisk, so rehearse with a stopwatch.
+\textcolor{mute}{\small Total $\sim$515 words in 3:30, at most about 150 words per minute in any turn. Numbers take longer to say than to read, so rehearse with a stopwatch.
 Swap names if someone built a different part; the timing stays the same.}
 
 \section{Script}
@@ -82,20 +82,20 @@ zero-operand gating. Max will start with the switch.}
 \used{ch07_p22,ch07_p25,ch07_p32,ch08_p26,ch05_p14}
 \cue{PE diagram in block A}
 \say{In weight-stationary mode the weight sits in the PE and partial sums flow down. In output-stationary mode the sum stays in the PE,
-and the weight travels down the psum wires, which are idle in that mode, so we added no new wiring between PEs. A drain signal shifts
-finished sums out into the output FIFO.
-\cue{bar chart} Measured in RTL on our VGG layers, OS needs 5.2 to 7.3 times fewer cycles, and the table below shows why: the sums never
-round-trip through the psum memory.
+and the weight travels down the psum wires, which are idle in that mode, so no new wiring. A drain shifts
+finished sums into the output FIFO.
+\cue{bar chart} Measured in RTL on our VGG layers, OS needs 5.2 to 7.3 times fewer cycles, and the table below shows why: sums never
+round-trip through psum memory.
 \cue{layer strip} But OS doesn't win everywhere. On wide early layers its im2col inputs overflow the buffer and go back to DRAM, so WS
-is cheaper in energy. Picking per layer gives 0.55 times the energy-delay product of WS alone. Nero will show where we need both modes at once.}
+is cheaper in energy. Picking per layer gives 0.55 times the energy-delay product of WS alone. Nero shows where we need both at once.}
 
 \subsection{Turn 3, Nero Hamidi (1:25--1:55): how it works}
 \used{ch07_p25,ch07_p22,ch09_p10}
 \cue{equation and three phase boxes in block B}
-\say{We trained a small 4-bit vision transformer on CIFAR-10 and replaced softmax with ReLU linear attention, so each head only needs
-an 8-by-8 state matrix. One head runs in three phases: build the state in OS mode, requantize it in the SFU, then apply it to the
-queries in WS mode. The drained OS rows are already the WS kernel words, so there is no transpose, and a constant-one lane computes the
-normalizer in the same pass. Justin will show what that buys us.}
+\say{Our small 4-bit vision transformer replaces softmax with ReLU linear attention, so each head needs only
+an 8-by-8 state. One head runs in three phases: build the state in OS mode, requantize it in the SFU, then apply it to the
+queries in WS mode. The drained OS rows are already the WS kernel words, so no transpose, and a constant-one lane computes the
+normalizer in the same pass. Justin: what it buys.}
 
 \subsection{Turn 4, Justin Song (1:55--2:20): what it buys}
 \used{ch06_p06,ch06_p07}
@@ -111,9 +111,9 @@ and our FPGA numbers.}
 \say{Zero-guard gating, from the Chapter 10 slides. Each operand carries a bit that says it is zero. In WS we freeze the
 multiplier's inputs; in OS we force the input to zero and disable the accumulator. Outputs are bit-identical, and on our VGG layers
 multiplier toggles drop up to 58\% in WS and register enables up to 72\% in OS. Our first OS version backfired and raised toggles,
-which is exactly the limitation the slides warn about.
-\cue{FPGA table} On the Cyclone IV FPGA the final design runs at 50.32 megahertz and 429.78 milliwatts; Parts 1 and 2 run
-at 75.34 and 68.34 megahertz. Accuracy is 91.60\% for the CNN and 82.09\% for the transformer. Justin will wrap up.}
+exactly the limitation the slides warn about.
+\cue{FPGA table} On the Cyclone IV FPGA the final design runs at 50.32 megahertz and 429.78 milliwatts; Parts 1 and 2
+at 75.34 and 68.34. Accuracy is 91.60\% for the CNN and 82.09\% for the transformer. Justin.}
 
 \subsection{Turn 6, Justin Song (3:05--3:30): verification and impact}
 \used{ch10_p10}
@@ -212,7 +212,7 @@ Key speedup & 1.9--2.0$\times$ (controller) & 1.57$\times$ (17,842 vs 28,081) & 
 \item[$\square$] Print the poster at 36$\times$27\,in (Triton Print Center / Gilman Service Center), or tile on letter sheets. Check the
       schedule announcement for our day (Dec 1 or Dec 3).
 \item[$\square$] Arrive 10 minutes before class; easels and clips are provided.
-\item[$\square$] Two full rehearsals with a stopwatch; the talk must end by 3:30. If one speaker runs long, the next one drops their
+\item[$\square$] Two full rehearsals with a stopwatch; the talk must end by 3:30 and Q\&A by 4:00. If one speaker runs long, the next one drops their
       second-to-last sentence, never the summary.
 \item[$\square$] Each speaker practises pointing to their own column without blocking it (stand to the side).
 \item[$\square$] Everyone reads all four columns and Section~\ref{sec:qa}, so anyone can answer if the owner is mid-sentence.

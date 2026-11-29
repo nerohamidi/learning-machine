@@ -5,7 +5,7 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{url}
 \usepackage{booktabs}
 \usepackage{amsfonts}
@@ -15,10 +15,13 @@
 \usepackage{graphicx}
 \usepackage{siunitx}
 \usepackage{caption}
+\usepackage{wrapfig}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,fit,calc}
 
 \graphicspath{{figs/}}
+\definecolor{wscol}{HTML}{2E5C8A}   % weight stationary
+\definecolor{oscol}{HTML}{D08A1E}   % output stationary
 \setcitestyle{numbers,square}
 \sisetup{group-separator={,},group-minimum-digits=4}
 \newcommand{\code}[1]{\texttt{#1}}
@@ -59,7 +62,7 @@ Table~\ref{tab:summary} summarizes the results; Table~\ref{tab:fpga} gives the F
 
 \begin{table}[!htb]
 \centering
-\caption{Summary. FPGA: Quartus Prime Lite 20.1, EP4CGX150DF31I7AD, slow 1200\,mV 100\,\textdegree C corner, power at Fmax
+\caption{Summary. FPGA: Quartus Prime Lite 20.1 (the spec names 19.1; same device and flow), EP4CGX150DF31I7AD, slow 1200\,mV 100\,\textdegree C corner, power at Fmax
 with a 20\% toggle rate. ``Exact'' means bit-identical integers.}
 \label{tab:summary}
 \small
@@ -70,7 +73,7 @@ with a 20\% toggle rate. ``Exact'' means bit-identical integers.}
 Fmax / power & 75.34 MHz / 462.96 mW & 68.34 MHz / 588.95 mW \\
 Accuracy & 91.60\% CIFAR-10 (4b/4b); recovered psum error $3.8\times10^{-6}$ &
   $Y_0$ exact; $Y_1$--$Y_3$ max error 0; no delta saturates \\
-Verification & \code{psum.txt} 0/16 mismatches; 60 tiled cases pass &
+Verification & \code{psum.txt}: 16/16 vectors match; 60 tiled cases pass &
   \code{y0}--\code{y3.txt} 0/1024 vectors mismatched \\
 Passes / cycles & \multicolumn{2}{p{11.2cm}}{4 frames, both modes on the final RTL: conventional 72 / \num{28081} $\to$
 differential \textbf{45} / \textbf{\num{17842}} ($1.57\times$)} \\
@@ -93,12 +96,18 @@ neighbours to $256{\to}8$ and $8{\to}512$, keeping the 8 channels with the large
 $\text{ReLU}(\sum w_\text{int}x_\text{int})\Delta_w\Delta_x$\sld{Ch6:p8} matches PyTorch's input to the next layer to $3.8\times10^{-6}$, once TF32
 is disabled (TF32 alone causes a $3\times10^{-3}$ error on Ampere GPUs).
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.42\linewidth]{training_curve.pdf}
+\begin{wrapfigure}{r}{0.4\linewidth}
+\vspace{-12pt}\centering
+\includegraphics[width=\linewidth]{training_curve.pdf}
 \caption{QAT of the squeezed 4-bit VGG16, starting from the HW6 4-bit weights.}
 \label{fig:train}
-\end{figure}
+\vspace{-10pt}
+\end{wrapfigure}
+\textbf{Datapath.} Following the course architecture\sld{Ch7:p19, Ch8:p5--6} (Fig.~\ref{fig:block}), weights and
+activations enter the array from the west through L0, whose rows are read one cycle apart to create the diagonal
+skew\sld{Ch8:p7--21}. During kernel loading each PE keeps the first value it sees before passing the load signal
+east\sld{Ch9:p5--9}. The OFIFO collects one output vector per cycle\sld{Ch8:p22}, and the SFU accumulates psums from the psum
+SRAM (pmem) with optional ReLU\sld{Ch8:p23}.
 
 \begin{figure}[t]
 \centering
@@ -109,7 +118,7 @@ is disabled (TF32 alone causes a $3\times10^{-3}$ error on Ampere GPUs).
   new/.style={draw=orange!80!black, thick}]
   \node[mem, minimum width=13mm] (xmem) {xmem};
   \node[blk, right=5mm of xmem, minimum width=13mm] (l0) {L0\\\scriptsize row skew};
-  \node[blk, right=5mm of l0, minimum width=24mm, minimum height=11mm] (arr) {mac\_array $8{\times}8$\\\scriptsize WS (+OS)};
+  \node[blk, right=9mm of l0, minimum width=24mm, minimum height=11mm] (arr) {mac\_array $8{\times}8$\\\scriptsize WS (+OS)};
   \node[blk, right=5mm of arr, minimum width=13mm] (of) {OFIFO};
   \node[blk, right=5mm of of, minimum width=15mm] (sfu) {SFU\\\scriptsize acc, ReLU};
   \node[mem, right=5mm of sfu, minimum width=13mm] (pmem) {pmem};
@@ -123,15 +132,9 @@ is disabled (TF32 alone causes a $3\times10^{-3}$ error on Ampere GPUs).
   \draw[->] ([yshift=-1.5mm]sfu.east) -- ([yshift=-1.5mm]pmem.west);
   \draw[->] (of.south) -- ++(0,-0.35) -| node[pos=0.25, below, font=\scriptsize]{raw psums (Part 1)} (pmem.south);
 \end{tikzpicture}
-\caption{Datapath. The testbench acts as the controller. Orange: the OFIFO$\to$SFU stream added in Sec.~\ref{sec:part2}.}
+\caption{Datapath; the testbench is the controller. Orange: OFIFO$\to$SFU stream added in Sec.~\ref{sec:part2}.}
 \label{fig:block}
 \end{figure}
-
-\textbf{Datapath.} Following the course architecture\sld{Ch7:p19, Ch8:p5--6} (Fig.~\ref{fig:block}), weights and
-activations enter the array from the west through L0, whose rows are read one cycle apart to create the diagonal
-skew\sld{Ch8:p7--21}. During kernel loading each PE keeps the first value it sees before passing the load signal
-east\sld{Ch9:p5--9}. The OFIFO collects one output vector per cycle\sld{Ch8:p22}, and the SFU accumulates psums from the psum
-SRAM (pmem) with optional ReLU\sld{Ch8:p23}.
 
 \textbf{Verification and schedule.} The testbench runs all seven stages\sld{Ch8:p6} (memory load, kernel load, L0 load, execute, OFIFO to pmem,
 accumulate, ReLU) for the 9 kernel positions (kij), against expected files generated from the trained model\sld{Ch10:p9--11}: \textbf{0
@@ -144,7 +147,7 @@ motivates pushing more activations through each weight load.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{gtk_part1_kij.png}
+\includegraphics[width=0.85\linewidth]{gtk_part1_kij.png}
 \caption{One kij pass, template schedule (GTKWave, \code{core\_tb.vcd}; 1\,ns $=$ 1 cycle; \code{pmem\_write} shown active-high). Execution is a small slice of the pass.}
 \label{fig:wave1}
 \end{figure}
@@ -163,11 +166,11 @@ $Y_i=Y_0+W*\dX_i$. Conventional 8-bit processing needs 72 passes and 36 weight l
 MAC\sld{Ch6:p12}) that travels with the data, so mixed-mode passes run with no
 bubble. The SFU gains a streaming path that adds each OFIFO value (optionally $\ll4$) to its running sum in pmem at one element per
 cycle, and a reconstruction path. pmem becomes 1-read/1-write so raw psums never need to be stored (that would take \num{14580}
-rows against 2048). Fig.~\ref{fig:wave2} shows the passes in simulation. The largest intermediate value is 6180, so 16-bit accumulators suffice\sld{Ch5:p21}.
+rows against 2048). The largest intermediate value is 6180, so 16-bit accumulators suffice\sld{Ch5:p21} (passes in Fig.~\ref{fig:wave2}).
 
 \begin{table}[!htb]
 \centering\small
-\caption{Measured cycles for four frames (same RTL). Compute = kernel loads + execution + OFIFO$\to$SFU$\to$pmem.}
+\caption{Measured cycles, four frames. Compute = kernel loads + execution + OFIFO$\to$SFU$\to$pmem.}
 \label{tab:p2cycles}
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
@@ -178,19 +181,7 @@ Differential & 45 & 9 & \num{14580} & \num{1706} & \num{15094} & \num{1026} & \t
 Reduction & 1.60$\times$ & 4$\times$ & 1.60$\times$ & 1.57$\times$ & 1.68$\times$ & & \textbf{1.57$\times$} \\
 \bottomrule
 \end{tabular}
-\end{table}
-
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{gtk_part2_kij0.png}\\[3pt]
-\includegraphics[width=\linewidth]{gtk_part2_recon.png}
-\caption{Differential processing (GTKWave, \code{core\_tb\_p2.vcd}; 1\,ns $=$ 1 cycle; pmem enables shown active-high). Top: kij~0, one weight load, then the five passes back to back; \code{act\_signed} is low only for the unsigned X0-low pass. Bottom: reconstruction, 4 cycles per pixel.}
-\label{fig:wave2}
-\end{figure}
-
-\begin{table}[!htb]
-\centering\small
+\par\medskip
 \caption{Accuracy of $Y_i=Y_0+W*\dX_i$ vs.\ 8-bit $W*X_i$ ($Y_0$ is exact).}
 \label{tab:p2acc}
 \begin{tabular}{@{}lrrrrrr@{}}
@@ -203,6 +194,16 @@ Frame & $\dX$ zero & $\dX$ saturated & max $|$err$|$ & MSE & SQNR & max $|Y_i|$ 
 \bottomrule
 \end{tabular}
 \end{table}
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{gtk_part2_kij0.png}\\[3pt]
+\includegraphics[width=0.9\linewidth]{gtk_part2_recon.png}
+\caption{Differential processing (GTKWave, \code{core\_tb\_p2.vcd}; 1\,ns $=$ 1 cycle; pmem enables shown active-high). Top: kij~0, one weight load, then the five passes back to back; \code{act\_signed} is low only for the unsigned X0-low pass. Bottom: reconstruction, 4 cycles per pixel.}
+\label{fig:wave2}
+\end{figure}
+
 
 \textbf{Results.} All 1024 output vectors match the golden files in both differential and conventional mode, and removing the
 sign mode or the shift breaks all of them. Every $\dX$ lies in $[-7,7]$, so none saturates and $Y_1$--$Y_3$ equal the 8-bit
@@ -220,13 +221,54 @@ weight load plus accumulation, so OS needs \textbf{5.2$\times$}, \textbf{7.3$\ti
 f27, f24 and f29. A model calibrated on these costs, with Eyeriss's normalized access energies~\cite{chen2016eyeriss} (buffer
 $6\times$, DRAM $200\times$ a 16-bit MAC; a 4-bit MAC costs $1/16$\sld{Ch5:p14}), shows WS winning on conv2--5, where OS's
 im2col inputs overflow the on-chip buffer\sld{Ch8:p26} and are re-fetched from DRAM ($2.3$--$2.8\times$ WS's energy).
-Choosing per layer gives \textbf{0.55$\times$} the EDP of WS-only (OS-only: 0.58).
+Per-layer choice gives \textbf{0.55$\times$} WS-only EDP (OS-only 0.58; Fig.~\ref{fig:wsos}).
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[b]{0.44\linewidth}\centering
+\begin{tikzpicture}[font=\scriptsize, >={Stealth[length=3pt]}, line width=0.6pt,
+  pe/.style={draw, rounded corners=2pt, minimum width=18mm, minimum height=8mm, inner sep=1.5pt, align=center}]
+  \node[pe, draw=wscol, fill=wscol!8] (ws) {$W$ held\\$p_\text{out}=aW+p_\text{in}$};
+  \draw[->, wscol] ($(ws.west)+(-4mm,0)$) -- node[above]{$a$} (ws.west);
+  \draw[->, wscol] (ws.east) -- ++(4mm,0) node[above, midway]{$a$};
+  \draw[->, wscol] ($(ws.north)+(0,3mm)$) -- node[right]{psum in} (ws.north);
+  \draw[->, wscol] (ws.south) -- ++(0,-3mm) node[right, midway]{psum out};
+  \node[above=3.5mm of ws, text=wscol, font=\scriptsize\bfseries] {WS (\code{os}=0)};
+  \node[pe, draw=oscol, fill=oscol!10, right=14mm of ws] (os) {sum held\\$c \mathrel{+}= a\,w$};
+  \draw[->, oscol] ($(os.west)+(-4mm,0)$) -- node[above]{$a$} (os.west);
+  \draw[->, oscol] (os.east) -- ++(4mm,0) node[above, midway]{$a$};
+  \draw[->, oscol] ($(os.north)+(0,3mm)$) -- node[right]{$w$} (os.north);
+  \draw[->, oscol] (os.south) -- ++(0,-3mm) node[right, midway]{drain};
+  \node[above=3.5mm of os, text=oscol, font=\scriptsize\bfseries] {OS (\code{os}=1)};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.54\linewidth}\centering
+\begin{tikzpicture}[font=\scriptsize,
+  cell/.style={minimum width=4.9mm, minimum height=4mm, font=\tiny\bfseries, text=white, inner sep=0}]
+  \foreach \m [count=\i] in {OS,WS,WS,WS,WS,OS,OS,OS,OS,OS,OS,OS,OS}{
+    \ifnum\pdfstrcmp{\m}{OS}=0 \def\c{oscol}\else\def\c{wscol}\fi
+    \node[cell, fill=\c] at (\i*5.3mm,0) {\m};
+    \node[font=\tiny, text=black!60] at (\i*5.3mm,-3.6mm) {\i};
+  }
+  \node[font=\tiny, text=black!60, anchor=east] at (3mm,-3.6mm) {conv};
+  \foreach \lab/\v/\col/\txt [count=\j] in {WS only/1.00/wscol/1.00, OS only/0.58/oscol!55/0.58, per layer/0.55/oscol/\textbf{0.55}}{
+    \pgfmathsetmacro{\y}{-8mm-(\j-1)*3.8mm}
+    \fill[\col] (16mm,\y pt) rectangle ++(\v*40mm,3mm);
+    \node[anchor=east] at (15mm,\y pt+1.5mm) {\lab};
+    \node[anchor=west] at (16mm+\v*40mm,\y pt+1.5mm) {\txt};
+  }
+  \node[font=\tiny, text=black!60, anchor=west] at (16mm,-19.8mm) {VGG16 energy$\times$delay (model), normalized to WS only};
+\end{tikzpicture}
+\end{minipage}
+\caption{WS/OS switch. Left: one PE per mode; in OS, $w$ rides the idle psum wires. Right: per-layer dataflow on VGG16 and its EDP.}
+\label{fig:wsos}
+\end{figure}
 
 \section{Linear attention on the array}
 \label{sec:attn}
 We train a small CIFAR-10 ViT~\cite{dosovitskiy2021vit} (64 tokens, width 128, 6 blocks, 8 heads, $d_{qk}=8$, $d_v=7$) with
 linear attention~\cite{katharopoulos2020linear} $o_i=\phi(q_i)^\top\sum_j\phi(k_j)v_j^\top/\phi(q_i)^\top\sum_j\phi(k_j)$, $\phi=\text{ReLU}$, so all operands
-are unsigned 4-bit and a constant-1 value lane produces the normalizer. Following the attention transfer of LoLCATs, as used in LoLA~\cite{zhang2025lolcats,
+are unsigned 4-bit and a constant-1 value lane produces the normalizer. Following LoLCATs' attention transfer, as in LoLA~\cite{zhang2025lolcats,
 mcdermott2026lola}, we train a softmax teacher, swap in linear attention and train only $W_q,W_k$ to match it, fine-tune with
 distillation, and then run 4-bit QAT with a learned clipping scale per tensor (PACT-style, learning
 $\Delta=\alpha/(2^k{-}1)$ directly, with STE gradients\sld{Ch6:p6--7, Ch7:p6--7}) (Table~\ref{tab:vit}).
@@ -236,8 +278,8 @@ row is already a WS kernel word, so no transpose is needed. \emph{R:} the SFU re
 floating point, which cancels in the division). \emph{B (WS):} stream the queries with $S$ as the kernel and divide in the SFU;
 since the attention weights are non-negative and sum to 1, the output fits in 4 bits and the divider needs only 4 steps. The RTL
 matches the model on \textbf{144/144 heads} and takes \textbf{364 cycles} per head, versus $\approx$3256 for softmax on the same
-array, a gap that grows with sequence length (Fig.~\ref{fig:attn}). Caveat: without attention the ViT still reaches 81.89\% (Table~\ref{tab:vit}), so attention adds only
-1--1.4 points here; this shows the mapping is exact and cheap, not that the task needs attention.
+array, a gap growing with sequence length (Fig.~\ref{fig:attn}). Caveat: without attention the ViT reaches 81.89\% (Table~\ref{tab:vit}), so attention adds only
+1--1.4 points; this shows the mapping is exact and cheap, not that the task needs attention.
 
 \begin{figure}[!tb]
 \begin{minipage}[t]{0.5\linewidth}
@@ -291,10 +333,7 @@ ViT attention, layer 0 & OS+WS & 44.9\% & $-17\%$ & $-14\%$ \\
 Dense random (control) & OS & 0\% & $0\%$ & $0\%$ \\
 \bottomrule
 \end{tabular}
-\end{table}
-
-\begin{table}[!htb]
-\centering\small
+\par\medskip
 \caption{FPGA results for \code{corelet} (slow 1200\,mV corner; power at Fmax, 20\% toggle rate). ``Final'' includes Secs.~\ref{sec:os}--\ref{sec:zg}.}
 \label{tab:fpga}
 \setlength{\tabcolsep}{4pt}
@@ -303,7 +342,7 @@ Dense random (control) & OS & 0\% & $0\%$ & $0\%$ \\
  & Baseline & Differential & Final \\
 \midrule
 LEs fitted / registers / pins & \num{17326} / \num{11937} / 426 & \num{29686} / \num{12624} / 431 & \num{27782} / \num{15678} / 346 \\
-\textbf{Fmax} at 100\,\textdegree C ($-40$\,\textdegree C) & \textbf{75.34} (85.61) MHz & \textbf{68.34} (78.28) MHz & \textbf{50.32} (57.0) MHz \\
+\textbf{Fmax} at 100\,\textdegree C ($-40$\,\textdegree C) & \textbf{75.34} (85.61) MHz & \textbf{68.34} (78.28) MHz & \textbf{50.32} (57.00) MHz \\
 \textbf{Power} @ Fmax (I/O share) & \textbf{462.96} mW (39\%) & \textbf{588.95} mW (33\%) & \textbf{429.78} mW (26\%) \\
 \bottomrule
 \end{tabular}
@@ -314,7 +353,8 @@ internal limits are $\approx$114, 118 and 84\,MHz. All Part 2 RTL changes add on
 (\num{22343}$\to$\num{23465}); the fitted jump is mostly the fitter duplicating OFIFO read-mux registers for timing on the
 new OFIFO$\to$SFU path. The final design reached
 only 32.3\,MHz until we pipelined the divider over two stages (+2 cycles per head); its 64 MACs map to DSP blocks, and pin
-count falls to 346 (473 before we moved the pmem write mux inside the corelet).
+count falls to 346 (473 before we moved the pmem write mux inside the corelet). The final design's lower power comes from its lower Fmax
+and fewer pins, not from gating: per cycle it uses 8.5\,nJ, like Part 2 (8.6; Part 1: 6.1).
 
 \textbf{Limitations.} The workloads are small, exactness needs unsaturated deltas, EDP and softmax figures are modelled, and
 FPGA power is vectorless, so gating savings are given as toggle counts.
