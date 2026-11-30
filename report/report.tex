@@ -49,7 +49,8 @@ in Verilog. For video, each weight load serves five back-to-back passes (two for
 difference), giving $1.57\times$ fewer cycles with zero error. We also make the array switch to output-stationary (OS) dataflow
 at run time ($0.55\times$ EDP on VGG16), run 4-bit linear attention on it (82.09\% ViT accuracy, 144/144 heads bit-exact), whose cost grows with sequence
 length $N$, not $N^2$ ($8.9\times$ fewer cycles per head than softmax at 64 tokens, 128\,B state vs.\ an 8\,kB score buffer),
-and add zero-operand gating. On a Cyclone IV GX FPGA the three versions run at 75.34, 68.34 and 50.32\,MHz.
+and add zero-operand gating, which cuts modelled array energy by up to 46\% but on-chip energy by at most 2.4\%, since SRAM
+dominates. On a Cyclone IV GX FPGA the three versions run at 75.34, 68.34 and 50.32\,MHz.
 \end{abstract}
 
 \section{Introduction}
@@ -84,7 +85,7 @@ differential \textbf{45} / \textbf{\num{17842}} ($1.57\times$)} \\
 WS/OS switch: OS needs $5.2$--$7.3\times$ fewer cycles on narrow layers; $0.55\times$ EDP on VGG16.
 Linear-attention ViT: 82.09\%, 144/144 heads exact, 364 cycles/head ($8.9\times$ fewer than softmax, 64$\times$ less
 buffer). Zero gating: same outputs, up to 58\% fewer product
-toggles (WS) or 72\% fewer register enables (OS). Final core: 50.32\,MHz, 429.78\,mW.} \\
+toggles (WS) or 72\% fewer register enables (OS); modelled array energy $-14\%$ (WS) / $-46\%$ (OS), on-chip only $-0.4$ to $-2.4\%$. Final core: 50.32\,MHz, 429.78\,mW.} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -327,20 +328,33 @@ ReLU and quantization\sld{Ch9:p17}). In WS a guarded activation is not latched, 
 forced to 0 and the accumulator is not enabled (merely holding it \emph{increased} toggles\sld{Ch10:p5}). Outputs are unchanged
 (Table~\ref{tab:zg}).
 
+\textbf{What the toggles are worth.} Quartus power is vectorless, so we model energy from the monitor's counts: a register or
+adder bit toggle costs 1, a multiplier-output toggle $\gamma=4$ (its internal nodes), a flop clock event $\beta=0.5$; the scale
+is set so an ungated MAC of the dense control costs a 4-bit MAC, $1/16$ of a 16-bit one\sld{Ch5:p14}, and SRAM uses the
+Eyeriss costs of Sec.~\ref{sec:os}. Gating then cuts \emph{array} energy by 12--14\% in WS, whose psum register still
+shifts every cycle, and by 36--46\% in OS (Fig.~\ref{fig:zg}a; $-10$ to $-61\%$ over $\beta\in[0.25,1]$, $\gamma\in[2,8]$). Charging
+the guard flops as if they toggled on every MAC leaves $-9\%$ (WS) and $-24$ to $-31\%$ (OS), and costs $+7\%$ on dense data. But on
+these small layers the array is only 3--6\% of on-chip energy, so on-chip energy falls by just 0.4--2.4\%, while running VGG f24 in
+OS instead of WS uses $4.3\times$ less (Fig.~\ref{fig:zg}b). Gating pays inside the array; memory traffic decides the total.
+The 3--6\% share comes from the assumed SRAM-to-MAC cost and from these memory-bound layers; layers that reuse each SRAM word more
+would give the array, and gating, a larger share. The larger lever is the memory itself: Moons' chip checks the guard bit
+\emph{before} fetching\sld{Ch10:p3}, while ours still reads zeros from SRAM and only skips the work. Skipping or compressing zero
+words in SRAM is left for future work.
+
 \begin{table}[!htb]
 \centering\small
-\caption{Zero gating vs.\ gating off, all 64 PEs. ``Reg.\ enables'': what clock gating would remove.}
+\caption{Zero gating vs.\ gating off, all 64 PEs. ``Reg.\ enables'': what clock gating would remove. $^*$Modelled, nominal $\beta,\gamma$.}
 \label{tab:zg}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}llrrr@{}}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llrrrr@{}}
 \toprule
-Workload & flow & zero MACs & product toggles & reg.\ enables \\
+Workload & flow & zero MACs & product tog. & reg.\ enables & array energy$^*$ \\
 \midrule
-VGG f27 / f24 / f29 & WS & 80--88\% & $-48$ / $-58$ / $-52\%$ & $-9\%$ \\
-VGG f27 / f24 / f29 & OS & 76--84\% & $0\%$ & $-66$ / $-72$ / $-61\%$ \\
-Part 2 delta frames & WS & 34.3\% & $-22\%$ & $-6\%$ \\
-ViT attention, layer 0 & OS+WS & 44.9\% & $-17\%$ & $-14\%$ \\
-Dense random (control) & OS & 0\% & $0\%$ & $0\%$ \\
+VGG f27/f24/f29 & WS & 80--88\% & $-48$ / $-58$ / $-52\%$ & $-9\%$ & $-13$ / $-14$ / $-14\%$ \\
+VGG f27/f24/f29 & OS & 76--84\% & $0\%$ & $-66$ / $-72$ / $-61\%$ & $-42$ / $-46$ / $-36\%$ \\
+Part 2 delta frames & WS & 34.3\% & $-22\%$ & $-6\%$ & $-12\%$ \\
+ViT attention, layer 0 & OS+WS & 44.9\% & $-17\%$ & $-14\%$ & $-14\%$ \\
+Dense random (control) & OS & 0\% & $0\%$ & $0\%$ & $0\%$ \\
 \bottomrule
 \end{tabular}
 \par\medskip
@@ -358,11 +372,19 @@ LEs fitted / registers / pins & \num{17326} / \num{11937} / 426 & \num{29686} / 
 \end{tabular}
 \end{table}
 
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=\linewidth]{zg_energy.pdf}
+\caption{Modelled energy of zero gating. (a) Array energy, gating on vs.\ off. (b) On-chip energy of VGG f24: the array
+(colored) is a thin slice on top of SRAM (grey), so the dataflow matters far more than gating.}
+\label{fig:zg}
+\end{figure}
+
 Fmax is set by paths to the output pins, which exist only because the corelet is the FPGA top level (internal limits
 $\approx$114, 118, 84\,MHz). Part 2 adds 5\% LEs after synthesis; the fitted jump is register duplication. The divider had to be
 pipelined (32.3\,MHz before). The final design's lower power comes from its lower Fmax, not gating: 8.5\,nJ/cycle (Part 2: 8.6).
 \textbf{Limitations.} Small workloads; exactness needs unsaturated deltas; EDP and softmax costs are modelled; FPGA power is
-vectorless, so gating is reported as toggle counts.
+vectorless, so gating energy is modelled from toggle counts with assumed per-event costs; gating does not reduce SRAM reads.
 
 {\small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

@@ -1,8 +1,9 @@
 % ECE 284 final-project poster, 36 x 27 in landscape (course "preferred size").
+% Single poster (2026-11-30): the original layout plus a gold "Big idea" line where each talk turn starts (see presentation_plan.tex).
 % Build: latexmk -pdf poster.tex   (in poster/)
-% Numbers: report/report.tex, hardware/sim/alpha_logs/{summary,dataflow_model}.md (2026-11-28).
+% Numbers: report/report.tex, hardware/sim/alpha_logs/{summary,dataflow_model,zg_energy_model}.md (2026-11-30).
 \documentclass[final]{beamer}
-\usepackage[size=custom,width=91.44,height=68.58,scale=0.86]{beamerposter}
+\usepackage[size=custom,width=91.44,height=68.58,scale=0.84]{beamerposter}
 
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -29,6 +30,9 @@
 \newcommand{\WS}{\textcolor{wscol}{\textbf{WS}}}
 \newcommand{\OS}{\textcolor{oscol}{\textbf{OS}}}
 \newcommand{\code}[1]{\texttt{\small #1}}
+% one-line "big idea" banner at the top of a block: the sentence the speaker opens with
+\newcommand{\bigidea}[1]{{\setlength{\fboxsep}{6pt}\colorbox{gold!20}{\parbox{\dimexpr\hsize-\leftskip-\rightskip-2\fboxsep\relax}{\raggedright
+  \textbf{\textcolor{navy}{Big idea:}} #1}}}\par\smallskip}
 % course slides: \sld{Ch7:p19} -> [1, Ch7:p19] (same convention as the report)
 \newcommand{\sld}[1]{\unskip\,{\color{mute}[1,\,#1]}}
 
@@ -110,6 +114,7 @@ that runs 4-bit CNNs, differential video and linear attention bit-exactly}\\[1.2
 \begin{column}{0.235\paperwidth}
 
 \begin{block}{Motivation}
+\bigidea{One instruction bit switches the same PE between \textbf{weight- and output-stationary} at run time.}
 A systolic array\sld{Ch7:p12--20} is only useful if the whole chain (trained model $\to$ RTL datapath $\to$ controller) agrees to the last bit,
 and if its dataflow fits the layer. \textbf{Weight stationary (WS)} reuses a loaded kernel but pays a weight load and a
 psum round trip per tile; \textbf{output stationary (OS)} keeps the sum in the PE but must stream weights\sld{Ch7:p22--32}. Neither wins on
@@ -187,6 +192,7 @@ FPGA top); internal limits $\approx$114 / 118 / 84\,MHz.
 \begin{column}{0.245\paperwidth}
 
 \begin{block}{\badge{A} WS $\rightleftarrows$ OS on the same PE}
+\bigidea{One bit turns the PE from \emph{hold the weight} into \emph{hold the sum}, on idle wires.}
 One instruction bit, \code{inst[53] os}, selects the dataflow at run time, as in the programmable-dataflow chip\sld{Ch7:p32}. In OS\sld{Ch7:p25--31, Ch9:p10--13} the weight rides the low 5 bits of the
 psum wires (idle in OS), so \textbf{no new PE-to-PE wiring}; a \code{drain} turns the accumulators into a shift register
 down each column into the OFIFO.
@@ -219,7 +225,7 @@ down each column into the OFIFO.
 $L{+}58$ per weight load plus psum accumulation:
 \par\smallskip\centering
 \begin{tikzpicture}
-\begin{axis}[ybar, width=0.98\linewidth, height=10.5cm, bar width=1.5cm, ymode=log, ymin=100, ymax=300000,
+\begin{axis}[ybar, width=0.98\linewidth, height=8.6cm, bar width=1.4cm, ymode=log, ymin=100, ymax=300000,
   symbolic x coords={f27,f24,f29}, xtick=data, enlarge x limits=0.25,
   xticklabels={{f27\\[-2pt]\footnotesize $8{\to}8$},{f24\\[-2pt]\footnotesize $256{\to}8$},{f29\\[-2pt]\footnotesize $8{\to}512$}},
   xticklabel style={align=center}, ylabel={cycles (log)}, ylabel style={font=\small},
@@ -248,6 +254,7 @@ WS: xmem / pmem reads; OS: xmem / wmem reads. OS keeps the sum in the PE, so psu
 \end{block}
 
 \begin{block}{When to switch? VGG16, per layer}
+\bigidea{Neither mode always wins: \textbf{pick per layer}.}
 Cycle/energy model calibrated on the RTL costs, Eyeriss~[2] normalized access energies (buffer $6\times$, DRAM $200\times$ a
 16-bit MAC; 4-bit MAC $=1/16$\sld{Ch5:p14}).
 \par\medskip\centering
@@ -265,7 +272,7 @@ Cycle/energy model calibrated on the RTL costs, Eyeriss~[2] normalized access en
 DRAM ($2.3$--$2.8\times$ WS energy). \textbf{Deep, narrow maps $\to$ \OS:} far fewer cycles.
 \par\medskip\centering
 \begin{tikzpicture}
-\begin{axis}[xbar, width=0.8\linewidth, height=5.4cm, bar width=0.9cm, bar shift=0pt, xmin=0, xmax=1.2,
+\begin{axis}[xbar, width=0.8\linewidth, height=4.8cm, bar width=0.8cm, bar shift=0pt, xmin=0, xmax=1.2,
   ymin=0.4, ymax=3.6, ytick={1,2,3}, yticklabels={\textbf{switcher},OS only,WS only}, axis x line=none, axis y line*=left,
   y axis line style={draw=none}, yticklabel style={font=\small}, major tick length=0pt,
   nodes near coords, nodes near coords style={font=\small, anchor=west}, point meta=explicit symbolic,
@@ -283,9 +290,9 @@ DRAM ($2.3$--$2.8\times$ WS energy). \textbf{Deep, narrow maps $\to$ \OS:} far f
 \begin{column}{0.245\paperwidth}
 
 \begin{block}{\badge{B} Linear attention: $O(N)$, not $O(N^2)$}
-\textbf{Why.} Softmax attention scores every query against every key: an $N{\times}N$ matrix $QK^{\top}$, then $\exp$, max and
-sum over all $N^2$ scores, then a product with $V$. Linear attention replaces $\exp(q^{\top}k)$ by $\phi(q)^{\top}\phi(k)$, so the
-sum regroups: all keys and values fold into a fixed $8{\times}8$ state $S$, which every query then reads.
+\bigidea{Softmax compares every token with every other ($N^2$); linear attention first folds all tokens into a fixed $8{\times}8$ \textbf{state} that each query reads ($N$).}
+\textbf{Why.} Softmax needs an $N{\times}N$ score matrix $QK^{\top}$ plus $\exp$, max and sum over it. Replacing $\exp(q^{\top}k)$ by
+$\phi(q)^{\top}\phi(k)$ lets the sum regroup:
 \[
 o_i=\frac{\phi(q_i)^{\!\top} S}{\phi(q_i)^{\!\top} z},\qquad S=\sum_j \phi(k_j)\,v_j^{\top},\qquad z=\sum_j\phi(k_j),\qquad \phi=\text{ReLU}
 \]
@@ -325,9 +332,10 @@ ReLU makes every operand unsigned 4-bit. One head runs in three phases on the ar
 \end{block}
 
 \begin{block}{What it buys: scaling with sequence length}
+\bigidea{At 64 tokens attention is a small part of a block; the gap \textbf{grows fast with $N$}, for about one point of accuracy.}
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=0.93\linewidth, height=6.4cm, xmode=log, ymode=log, log basis x=2,
+\begin{axis}[width=0.93\linewidth, height=6.2cm, xmode=log, ymode=log, log basis x=2,
   xtick={64,256,1024,4096}, xticklabels={64,256,1024,4096}, xlabel={tokens $N$}, ylabel={cycles per head},
   label style={font=\small}, tick label style={font=\small}, axis lines*=left, grid=major, grid style={rule},
   legend style={at={(0.03,0.97)}, anchor=north west, draw=none, font=\small, fill=white}, legend cell align=left,
@@ -343,7 +351,7 @@ ReLU makes every operand unsigned 4-bit. One head runs in three phases on the ar
 Per head. $N{=}64$ measured; larger $N$ from the RTL-calibrated model.
 \par\medskip\centering\normalsize
 \begin{tikzpicture}
-\begin{axis}[xbar stacked, width=0.86\linewidth, height=6.6cm, bar width=0.5cm, xmin=0, xmax=5.2,
+\begin{axis}[xbar stacked, width=0.86\linewidth, height=6.4cm, bar width=0.5cm, xmin=0, xmax=5.2,
   ytick={1,2,3.5,4.5,6,7}, yticklabels={$N{=}1024$ softmax, linear, $N{=}256$ softmax, linear, $N{=}64$ softmax, linear},
   yticklabel style={font=\small}, tick label style={font=\small}, axis x line*=bottom, axis y line*=left,
   xlabel={\small cycles of one ViT block (linear $=1$)}, ymin=0.3, ymax=7.7,
@@ -370,8 +378,8 @@ $\to$ fine-tuned 82.93\% $\to$ \textbf{4-bit HW 82.09\%}. Caveat: with no attent
 \begin{column}{0.235\paperwidth}
 
 \begin{block}{\badge{C} Zero-guard gating}
-Each 4-bit operand carries a guard bit (operand $=0$; zeros come from ReLU and quantization\sld{Ch9:p17}), after Moons \& Verhelst~[5] as presented in\sld{Ch10:p3--5}.
-Outputs stay \textbf{bit-identical}; only switching activity changes.
+\bigidea{Most MACs multiply by zero, so a guard bit lets the PE \textbf{stay still}: a big saving in the array, a small one on the chip.}
+A guard bit (operand $=0$; zeros come from ReLU and quantization\sld{Ch9:p17}) rides with each operand, after Moons \& Verhelst~[5]\sld{Ch10:p3--5}. Outputs stay \textbf{bit-identical}.
 \par\medskip
 \begin{itemize}
 \item \WS: a guarded activation is not latched $\to$ the multiplier's inputs freeze.
@@ -379,48 +387,48 @@ Outputs stay \textbf{bit-identical}; only switching activity changes.
 \end{itemize}
 \par\medskip\centering\footnotesize
 \setlength{\tabcolsep}{3pt}
-\resizebox{\linewidth}{!}{\begin{tabular}{@{}llrrr@{}}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llrrrr@{}}
 \toprule
-workload & flow & zero MACs & product toggles & reg.\ enables \\
+workload & flow & zero MACs & product toggles & reg.\ enables & array energy$^*$ \\
 \midrule
-VGG f27/f24/f29 & \WS & 80--88\% & $-48/{-58}/{-52}\%$ & $-9\%$ \\
-VGG f27/f24/f29 & \OS & 76--84\% & $0\%$ & $-66/{-72}/{-61}\%$ \\
-Part 2 $\Delta X$ frames & \WS & 34\% & $-22\%$ & $-6\%$ \\
-ViT attention, L0 & both & 45\% & $-17\%$ & $-14\%$ \\
-dense random (control) & \OS & 0\% & 0\% & 0\% \\
+VGG f27/f24/f29 & \WS & 80--88\% & $-48/{-58}/{-52}\%$ & $-9\%$ & $-13/{-14}/{-14}\%$ \\
+VGG f27/f24/f29 & \OS & 76--84\% & $0\%$ & $-66/{-72}/{-61}\%$ & $-42/{-46}/{-36}\%$ \\
+Part 2 $\Delta X$ frames & \WS & 34\% & $-22\%$ & $-6\%$ & $-12\%$ \\
+ViT attention, L0 & both & 45\% & $-17\%$ & $-14\%$ & $-14\%$ \\
+dense random (control) & \OS & 0\% & 0\% & 0\% & 0\% \\
 \bottomrule
 \end{tabular}}
 \par\smallskip\raggedright\footnotesize
 Toggle counts from an RTL monitor over all 64 PEs, gating off vs.\ on. WS saves in the datapath, OS in the clock.
+$^*$Modelled; cost sweep \WS\ $-10$ to $-24\%$, \OS\ $-19$ to $-61\%$.
 \par\medskip\normalsize
-\textbf{Lesson: gating can backfire.} Our first OS version just \emph{held} the operand, as in WS. Multiplier toggles went
-\emph{up}: a stale activation times a streaming weight changes every cycle. This is the slides' ``limitation of gating''\sld{Ch10:p5}; forcing it to 0 fixed it.
+\textbf{What it is worth.} The array is only 3--6\% of on-chip energy on these memory-bound layers (Eyeriss SRAM costs), so the chip
+saves just 0.4--2.4\%; VGG f24 in \OS\ instead of \WS\ uses $4.3\times$ less energy. \textbf{Dataflow matters far more than gating.}
+\textbf{Next:} like Moons' chip\sld{Ch10:p3}, check the guard \emph{before} the SRAM fetch, so zeros are never read.
+\par\medskip\normalsize
+\textbf{Lesson: gating can backfire.} Merely \emph{holding} the OS operand raised toggles (stale activation $\times$ streaming
+weight), the slides' ``limitation of gating''\sld{Ch10:p5}; forcing it to 0 fixed it.
 \end{block}
 
 
 \begin{block}{Hardware added for $+\alpha$}
 \small
-\begin{itemize}
-\item wmem + column-skewed IFIFO (north edge); mixed-sign $5{\times}5$-bit MAC
-\item SFU: OFIFO$\to$pmem streaming, requantizer, 2-stage divider
-\item Instruction $53\to74$ bits; all-zero new bits $=$ Part 1/2 behavior and cycle counts
-\end{itemize}
+wmem + column-skewed IFIFO (north edge); mixed-sign $5{\times}5$-bit MAC; SFU streaming, requantizer and 2-stage divider;
+instruction $53\to74$ bits (new bits at zero $=$ Part 1/2 behavior).
 \end{block}
 
 \begin{block}{Verification}
+\bigidea{Every result is checked \textbf{bit for bit} against PyTorch.}
 Golden files come from the trained PyTorch model (integer math, TF32 off)\sld{Ch10:p9--11}:
-\begin{itemize}
-\item 26/26 regression runs (WS, OS, Part 2, attention; gating on/off)
-\item 144/144 heads exact (6 layers $\times$ 3 images $\times$ 8 heads) + random stimulus incl.\ $\text{den}=0$
-\item Injected bugs are caught
-\end{itemize}
+26/26 regression runs (WS, OS, Part 2, attention; gating on/off); 144/144 heads exact (6 layers $\times$ 3 images $\times$ 8 heads)
++ random stimulus incl.\ $\text{den}=0$; injected bugs are caught.
 \end{block}
 
 \begin{alertblock}{Takeaways}
 \begin{enumerate}
 \item[\textbf{1}] Dataflow is a \textbf{per-layer} choice: neither WS nor OS wins everywhere, and one bit on the same PE gets both ($0.55\times$ EDP).
 \item[\textbf{2}] Linear attention makes attention \textbf{linear in $N$} (8.9$\times$ fewer cycles, 64$\times$ less buffer per head) and needs \textbf{both modes in one layer}.
-\item[\textbf{3}] Everything is \textbf{bit-exact} from PyTorch to RTL, and gating cuts up to 72\% of register enables for free.
+\item[\textbf{3}] Everything is \textbf{bit-exact} from PyTorch to RTL. Gating cuts array energy up to 46\% (model), but SRAM dominates the chip.
 \end{enumerate}
 \end{alertblock}
 

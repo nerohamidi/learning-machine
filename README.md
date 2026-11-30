@@ -40,8 +40,8 @@ CIFAR-10 is not in the repo either; the scripts download it into `software/data/
 | `hardware/sim/` | Testbenches (`core_tb*.v`), filelists, stimulus folders (`stim*`), regression script and logs |
 | `hardware/fpga/` | Quartus project, flow/power scripts, and timing/power reports for each part |
 | `report/` | Report source (`report.tex`), figures, figure scripts and `report.pdf` |
-| `poster/` | Poster (beamerposter, 36×27 in), two versions: `poster.pdf` and `poster_bigidea.pdf` (each section opens with a one-line "Big idea"); uses the figures in `report/figs/` |
-| `presentation/` | Presentation plan: speaking turns, script, Q&A prep and the lecture slides each turn draws on (references only; slide images are not in the repo). `presentation_plan_bigidea.pdf` goes with the big-idea poster |
+| `poster/` | Poster (beamerposter, 36×27 in), `poster.pdf`; each talk section opens with a one-line "Big idea" box; uses the figures in `report/figs/` |
+| `presentation/` | Presentation plan: speaking turns, script, Q&A prep and the lecture slides each turn draws on (references only; slide images are not in the repo). Goes with `poster/poster.pdf` |
 
 ## How to run
 
@@ -69,7 +69,7 @@ iverilog -g2005 -o compiled_attn -c filelist_attn && vvp compiled_attn +dir=stim
 # report, from report/
 latexmk -pdf report.tex
 # poster, from poster/ (needs the beamerposter, FiraSans and pgfplots TeX packages)
-latexmk -pdf poster.tex            # or poster_bigidea.tex
+latexmk -pdf poster.tex
 # presentation plan, from presentation/
-latexmk -pdf presentation_plan.tex # or presentation_plan_bigidea.tex
+latexmk -pdf presentation_plan.tex
 ```
