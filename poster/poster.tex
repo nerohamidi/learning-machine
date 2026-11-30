@@ -1,0 +1,449 @@
+% ECE 284 final-project poster, 36 x 27 in landscape (course "preferred size").
+% Single poster (2026-11-30): the original layout plus a gold "Big idea" line where each talk turn starts (see presentation_plan.tex).
+% Build: latexmk -pdf poster.tex   (in poster/)
+% Numbers: report/report.tex, hardware/sim/alpha_logs/{summary,dataflow_model,zg_energy_model}.md (2026-11-30).
+\documentclass[final]{beamer}
+\usepackage[size=custom,width=91.44,height=68.58,scale=0.84]{beamerposter}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[sfdefault,lining]{FiraSans}
+\usepackage[scaled=0.9]{FiraMono}
+\usepackage{booktabs,array,siunitx,amsmath}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,shapes.misc}
+\pgfplotsset{compat=1.18}
+\graphicspath{{../report/figs/}}
+\sisetup{group-separator={,},group-minimum-digits=4}
+
+% ---------- palette (UCSD navy / gold + one accent) ----------
+\definecolor{navy}{HTML}{182B49}
+\definecolor{gold}{HTML}{C69214}
+\definecolor{sand}{HTML}{F5F0E6}
+\definecolor{wscol}{HTML}{2E5C8A}   % weight stationary
+\definecolor{oscol}{HTML}{D08A1E}   % output stationary
+\definecolor{grn}{HTML}{2F7D5B}
+\definecolor{ink}{HTML}{1D1F24}
+\definecolor{mute}{HTML}{5B6170}
+\definecolor{rule}{HTML}{D9D3C4}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[#1]}}}
+\newcommand{\WS}{\textcolor{wscol}{\textbf{WS}}}
+\newcommand{\OS}{\textcolor{oscol}{\textbf{OS}}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+% one-line "big idea" banner at the top of a block: the sentence the speaker opens with
+\newcommand{\bigidea}[1]{{\setlength{\fboxsep}{6pt}\colorbox{gold!20}{\parbox{\dimexpr\hsize-\leftskip-\rightskip-2\fboxsep\relax}{\raggedright
+  \textbf{\textcolor{navy}{Big idea:}} #1}}}\par\smallskip}
+% course slides: \sld{Ch7:p19} -> [1, Ch7:p19] (same convention as the report)
+\newcommand{\sld}[1]{\unskip\,{\color{mute}[1,\,#1]}}
+
+% ---------- beamer look ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0pt,text margin right=0pt}
+\setlength{\parindent}{0pt}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{block title}{fg=white,bg=navy}
+\setbeamercolor{block body}{fg=ink,bg=white}
+\setbeamercolor{block title alerted}{fg=navy,bg=gold}
+\setbeamercolor{block body alerted}{fg=ink,bg=sand}
+\setbeamerfont{block title}{size=\Large,series=\bfseries}
+\setbeamertemplate{itemize item}{\raisebox{0.15em}{\scriptsize\textcolor{gold}{$\blacksquare$}}}
+\setbeamertemplate{itemize subitem}{\textcolor{mute}{--}}
+\setlength{\leftmargini}{1.1em}
+
+\setbeamertemplate{block begin}{%
+  \par\vskip0.6ex\setlength{\parindent}{0pt}
+  \begin{beamercolorbox}[wd=\linewidth,sep=0.45ex,leftskip=0.6em,rounded=false]{block title}%
+    \usebeamerfont{block title}\insertblocktitle\strut
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=\linewidth,sep=0.55em]{block body}%
+    \usebeamerfont{block body}\setlength{\parindent}{0pt}\noindent\ignorespaces}
+\setbeamertemplate{block end}{\end{beamercolorbox}\vskip1.2ex}
+\setbeamertemplate{block alerted begin}{%
+  \par\vskip0.6ex\setlength{\parindent}{0pt}
+  \begin{beamercolorbox}[wd=\linewidth,sep=0.45ex,leftskip=0.6em]{block title alerted}%
+    \usebeamerfont{block title}\insertblocktitle\strut
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=\linewidth,sep=0.55em]{block body alerted}\setlength{\parindent}{0pt}\noindent\ignorespaces}
+\setbeamertemplate{block alerted end}{\end{beamercolorbox}\vskip1.2ex}
+
+% section badge: \alpha{A}
+\newcommand{\badge}[1]{\tikz[baseline=(b.base)]\node[fill=gold,text=navy,rounded corners=4pt,inner sep=6pt,font=\bfseries](b){#1};}
+% big-number tile for the banner
+\newcommand{\stat}[3]{% value, color, text
+  \begin{minipage}[t]{0.188\linewidth}\centering
+  {\fontsize{60}{62}\selectfont\bfseries\textcolor{#2}{#1}}\\[0.25ex]
+  \parbox{0.96\linewidth}{\centering\normalsize #3}
+  \end{minipage}}
+
+\begin{document}
+\begin{frame}[t]
+\setlength{\parindent}{0pt}
+\vspace*{0ex}
+% ================= HEADER =================
+\begin{beamercolorbox}[wd=\paperwidth,sep=0pt]{block title}
+\vspace{1.4ex}
+\centering
+{\fontsize{76}{86}\selectfont\bfseries One PE, Two Dataflows}\\[0.5ex]
+{\fontsize{38}{46}\selectfont A run-time switchable weight/output-stationary $8{\times}8$ systolic array
+that runs 4-bit CNNs, differential video and linear attention bit-exactly}\\[1.2ex]
+{\Large\textcolor{gold}{\textbf{Team Learning Machine}}\quad\textbar\quad Nero Hamidi, Max Shi, Justin Song, Tong Linghu
+\quad\textbar\quad ECE 284, UC San Diego, Fall 2026}
+\vspace{1.4ex}
+\end{beamercolorbox}
+\vspace{-0.2ex}
+{\color{gold}\rule{\paperwidth}{10pt}}
+
+% ================= BANNER OF KEY NUMBERS =================
+\vspace{1.0ex}
+\begin{center}
+\begin{minipage}{0.975\paperwidth}
+\stat{5.2--7.3$\times$}{oscol}{fewer cycles in \OS\ than optimized \WS\ on the squeezed VGG16 layers (RTL)}\hfill
+\stat{0.55$\times$}{oscol}{energy\,$\times$\,delay on VGG16 when the dataflow is picked per layer}\hfill
+\stat{82.09\%}{grn}{CIFAR-10, 4-bit linear-attention ViT on the bit-exact hardware core}\hfill
+\stat{8.9$\times$}{grn}{fewer cycles per attention head than softmax (364 vs.\ 3256), 64$\times$ less buffer; cost linear in $N$}\hfill
+\stat{144/144}{navy}{attention heads bit-exact in RTL; 26/26 regression runs pass}
+\end{minipage}
+\end{center}
+\vspace{0.3ex}
+
+% ================= COLUMNS =================
+\begin{columns}[t,totalwidth=0.975\paperwidth]
+
+% ---------------------------------------------------------------- column 1
+\begin{column}{0.235\paperwidth}
+
+\begin{block}{Motivation}
+\bigidea{One instruction bit switches the same PE between \textbf{weight- and output-stationary} at run time.}
+A systolic array\sld{Ch7:p12--20} is only useful if the whole chain (trained model $\to$ RTL datapath $\to$ controller) agrees to the last bit,
+and if its dataflow fits the layer. \textbf{Weight stationary (WS)} reuses a loaded kernel but pays a weight load and a
+psum round trip per tile; \textbf{output stationary (OS)} keeps the sum in the PE but must stream weights\sld{Ch7:p22--32}. Neither wins on
+every layer, and softmax attention costs $N^2$ for $N$ tokens.
+\par\smallskip
+\textbf{Our idea:} make the dataflow a \emph{run-time bit} on the same PE, then use it for (A) per-layer dataflow choice,
+(B) linear attention ($N$, not $N^2$), and (C) zero-operand gating.
+\end{block}
+
+\begin{block}{Baseline: Parts 1 \& 2}
+\centering
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[font=\small, >={Stealth[length=7pt]}, line width=1.2pt,
+  blk/.style={draw, rounded corners=3pt, minimum height=2.4cm, align=center, fill=white},
+  mem/.style={blk, fill=wscol!10}]
+  \node[mem, minimum width=2.4cm] (xmem) {xmem};
+  \node[blk, right=0.6cm of xmem, minimum width=2.3cm] (l0) {L0\\\scriptsize skew};
+  \node[blk, right=0.6cm of l0, minimum width=3.6cm, minimum height=3.2cm, fill=navy!8] (arr) {MAC array\\$8{\times}8$};
+  \node[blk, right=0.6cm of arr, minimum width=2.3cm] (of) {OFIFO};
+  \node[blk, right=0.6cm of of, minimum width=2.3cm] (sfu) {SFU\\\scriptsize acc\\[-2pt]\scriptsize ReLU};
+  \node[mem, below=0.9cm of sfu, minimum width=2.3cm, minimum height=1.6cm] (pmem) {pmem};
+  \node[mem, above=0.7cm of arr, minimum width=3.6cm, minimum height=1.4cm, fill=oscol!18, draw=oscol] (wm) {wmem + IFIFO\\[-3pt]\scriptsize ($+\alpha$, OS)};
+  \draw[->] (xmem) -- (l0); \draw[->] (l0) -- (arr); \draw[->] (arr) -- (of); \draw[->] (of) -- (sfu);
+  \draw[<->] (sfu) -- (pmem);
+  \draw[->, oscol] (wm) -- (arr);
+\end{tikzpicture}}
+\par\medskip\raggedright
+\textbf{Part 1.} 4-bit VGG16 (PACT + STE\sld{Ch6:p6--7, Ch7:p6--7}), \code{features[27]} squeezed to $8{\to}8$ channels (ReLU, no BN):
+\textbf{91.60\%} on CIFAR-10. The layer runs on the $8{\times}8$ WS array\sld{Ch7:p19, Ch8:p5--21} with \textbf{0 mismatches}; a rewritten
+controller overlaps independent stages\sld{Ch9:p2--4} and cuts cycles \textbf{1.9--2.0$\times$} with no RTL change.
+\par\medskip
+\textbf{Part 2 (video).} Load $W$ once per kij, stream five passes: $X_0^{hi}\!\ll\!4$, $X_0^{lo}$, then
+$\Delta X_i = X_i - X_0$ in signed 4 bits, using a PE signed/unsigned mode\sld{Ch6:p12} ($Y_i = Y_0 + W\!*\!\Delta X_i$). All $\Delta X\in[-7,7]$: zero error.
+\par\smallskip
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.78\linewidth, height=4.0cm, bar width=0.9cm, bar shift=0pt, xmin=0, xmax=40000,
+  ymin=0.4, ymax=2.6, ytick={1,2}, yticklabels={differential,conventional}, axis x line=none, axis y line*=left,
+  y axis line style={draw=none}, yticklabel style={font=\small}, major tick length=0pt,
+  nodes near coords, nodes near coords style={font=\small, anchor=west}, point meta=explicit symbolic]
+\addplot[fill=navy!55, draw=none] coordinates {(28081,2) [\num{28081} cyc $\cdot$ 72 passes]};
+\addplot[fill=gold, draw=none] coordinates {(17842,1) [\textbf{\num{17842}} $\cdot$ 45 $\cdot$ \textbf{1.57$\times$}]};
+\end{axis}
+\end{tikzpicture}
+\par\smallskip
+\includegraphics[width=\linewidth]{gtk_part2_kij0.png}
+\par\raggedright\footnotesize
+GTKWave, \code{core\_tb\_p2.vcd}: one weight load (\code{load}), then the five passes back to back;
+\code{act\_signed} drops only for the unsigned $X_0^{lo}$ pass.
+\end{block}
+
+\begin{block}{FPGA: Cyclone IV GX (Quartus Lite 20.1)}
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Part 1 & Part 2 & \textbf{Final ($+\alpha$)} \\
+\midrule
+Fmax (MHz) & 75.34 & 68.34 & \textbf{50.32} \\
+Power @ Fmax (mW) & 462.96 & 588.95 & \textbf{429.78} \\
+Logic elements & \num{17326} & \num{29686} & \num{27782} \\
+Registers & \num{11937} & \num{12624} & \num{15678} \\
+Hard multipliers (not in LEs) & 0 & 0 & 64 \\
+I/O pins & 426 & 431 & 346 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\raggedright\footnotesize
+Slow 100\,\textdegree C corner; power at Fmax, 20\% toggle rate. Fmax is limited by a reg$\to$pin path (corelet is the
+FPGA top); internal limits $\approx$114 / 118 / 84\,MHz.
+\end{block}
+
+
+\end{column}
+
+% ---------------------------------------------------------------- column 2
+\begin{column}{0.245\paperwidth}
+
+\begin{block}{\badge{A} WS $\rightleftarrows$ OS on the same PE}
+\bigidea{One bit turns the PE from \emph{hold the weight} into \emph{hold the sum}, on idle wires.}
+One instruction bit, \code{inst[53] os}, selects the dataflow at run time, as in the programmable-dataflow chip\sld{Ch7:p32}. In OS\sld{Ch7:p25--31, Ch9:p10--13} the weight rides the low 5 bits of the
+psum wires (idle in OS), so \textbf{no new PE-to-PE wiring}; a \code{drain} turns the accumulators into a shift register
+down each column into the OFIFO.
+\par\medskip\centering
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[font=\small, >={Stealth[length=8pt]}, line width=1.4pt]
+  % WS PE
+  \begin{scope}
+  \node[draw=wscol, fill=wscol!8, rounded corners=6pt, minimum width=7cm, minimum height=5.2cm, align=center] (ws)
+       {\textbf{$W$ held}\\[2pt] $\text{psum}_\text{out} = a\cdot W + \text{psum}_\text{in}$};
+  \draw[->, wscol] ($(ws.west)+(-2.2,0)$) -- node[above]{act $a$} (ws.west);
+  \draw[->, wscol] ($(ws.east)$) -- ++(2.0,0) node[above, pos=0.5]{$a$};
+  \draw[->, wscol] ($(ws.north)+(0,1.6)$) -- node[right]{psum in} (ws.north);
+  \draw[->, wscol] (ws.south) -- ++(0,-1.6) node[right, pos=0.5]{psum out};
+  \node[above=1.7cm of ws, font=\normalsize\bfseries, text=wscol] {WS (\code{os}=0)};
+  \end{scope}
+  % OS PE
+  \begin{scope}[xshift=12.5cm]
+  \node[draw=oscol, fill=oscol!10, rounded corners=6pt, minimum width=7cm, minimum height=5.2cm, align=center] (os)
+       {\textbf{psum held}\\[2pt] $c \mathrel{+}= a\cdot w$};
+  \draw[->, oscol] ($(os.west)+(-2.2,0)$) -- node[above]{act $a$} (os.west);
+  \draw[->, oscol] ($(os.east)$) -- ++(2.0,0) node[above, pos=0.5]{$a$};
+  \draw[->, oscol] ($(os.north)+(0,1.6)$) -- node[right, align=left]{$w$ on psum\\[-3pt]wires} (os.north);
+  \draw[->, oscol] (os.south) -- ++(0,-1.6) node[right, pos=0.5]{drain $\downarrow$};
+  \node[above=1.7cm of os, font=\normalsize\bfseries, text=oscol] {OS (\code{os}=1)};
+  \end{scope}
+\end{tikzpicture}}
+\par\medskip\raggedright
+\textbf{Measured in RTL} (bit-exact on f24, f27, f29 and a dense random GEMM). An OS tile costs $K{+}29$ cycles; WS pays
+$L{+}58$ per weight load plus psum accumulation:
+\par\smallskip\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=0.98\linewidth, height=8.6cm, bar width=1.4cm, ymode=log, ymin=100, ymax=300000,
+  symbolic x coords={f27,f24,f29}, xtick=data, enlarge x limits=0.25,
+  xticklabels={{f27\\[-2pt]\footnotesize $8{\to}8$},{f24\\[-2pt]\footnotesize $256{\to}8$},{f29\\[-2pt]\footnotesize $8{\to}512$}},
+  xticklabel style={align=center}, ylabel={cycles (log)}, ylabel style={font=\small},
+  tick label style={font=\small}, axis lines*=left, ymajorgrids, grid style={rule}, area legend,
+  legend style={at={(0.5,1.02)}, anchor=south, draw=none, font=\small, fill=none, legend columns=2, /tikz/every even column/.append style={column sep=1em}}, legend cell align=left,
+  nodes near coords, nodes near coords style={font=\footnotesize, rotate=0}, point meta=explicit symbolic]
+\addplot[fill=wscol, draw=none] coordinates {(f27,1055)[\num{1055}] (f24,34256)[\num{34256}] (f29,67520)[\num{67520}]};
+\addplot[fill=oscol, draw=none] coordinates {(f27,202)[\textbf{5.2$\times$}] (f24,4678)[\textbf{7.3$\times$}] (f29,12928)[\textbf{5.2$\times$}]};
+\legend{WS (optimized ctrl.), OS}
+\end{axis}
+\end{tikzpicture}
+\par\smallskip\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+measured & \multicolumn{2}{c}{SRAM reads (act / 2nd)} & \multicolumn{2}{c}{pmem writes} \\
+layer & \WS & \OS & \WS & \OS \\
+\midrule
+f27 & 396 / 144 & 144 / 144 & 340 & \textbf{16} \\
+f24 & \num{12672} / \num{5104} & \num{4608} / \num{4608} & \num{10880} & \textbf{16} \\
+f29 & \num{25344} / \num{9216} & \num{9216} / \num{9216} & \num{21760} & \textbf{\num{1024}} \\
+\bottomrule
+\end{tabular}
+\par\raggedright\footnotesize
+WS: xmem / pmem reads; OS: xmem / wmem reads. OS keeps the sum in the PE, so psums never round-trip through pmem.
+\end{block}
+
+\begin{block}{When to switch? VGG16, per layer}
+\bigidea{Neither mode always wins: \textbf{pick per layer}.}
+Cycle/energy model calibrated on the RTL costs, Eyeriss~[2] normalized access energies (buffer $6\times$, DRAM $200\times$ a
+16-bit MAC; 4-bit MAC $=1/16$\sld{Ch5:p14}).
+\par\medskip\centering
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[cell/.style={minimum width=1.55cm, minimum height=1.5cm, font=\small\bfseries, text=white, inner sep=0}]
+  \foreach \l/\m [count=\i] in {1/OS,2/WS,3/WS,4/WS,5/WS,6/OS,7/OS,{24}/OS,{27}/OS,{29}/OS,11/OS,12/OS,13/OS}{
+    \ifnum\pdfstrcmp{\m}{OS}=0 \def\c{oscol}\else\def\c{wscol}\fi
+    \node[cell, fill=\c] at (\i*1.65,0) {\m};
+    \node[font=\scriptsize, text=mute] at (\i*1.65,-1.15) {\l};
+  }
+  \node[font=\scriptsize, text=mute, anchor=east] at (0.6,-1.15) {layer};
+\end{tikzpicture}}
+\par\smallskip\raggedright
+\textbf{Wide early maps $\to$ \WS:} OS's im2col inputs ($9\times$ duplication) overflow the buffer\sld{Ch8:p26} and are re-fetched from
+DRAM ($2.3$--$2.8\times$ WS energy). \textbf{Deep, narrow maps $\to$ \OS:} far fewer cycles.
+\par\medskip\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.8\linewidth, height=4.8cm, bar width=0.8cm, bar shift=0pt, xmin=0, xmax=1.2,
+  ymin=0.4, ymax=3.6, ytick={1,2,3}, yticklabels={\textbf{switcher},OS only,WS only}, axis x line=none, axis y line*=left,
+  y axis line style={draw=none}, yticklabel style={font=\small}, major tick length=0pt,
+  nodes near coords, nodes near coords style={font=\small, anchor=west}, point meta=explicit symbolic,
+  title={\small VGG16 energy $\times$ delay, normalized to WS only}]
+\addplot[fill=wscol, draw=none] coordinates {(1.0,3)[1.00]};
+\addplot[fill=oscol!55, draw=none] coordinates {(0.575,2)[0.58]};
+\addplot[fill=oscol, draw=none] coordinates {(0.547,1)[\textbf{0.55}]};
+\end{axis}
+\end{tikzpicture}
+\end{block}
+
+\end{column}
+
+% ---------------------------------------------------------------- column 3
+\begin{column}{0.245\paperwidth}
+
+\begin{block}{\badge{B} Linear attention: $O(N)$, not $O(N^2)$}
+\bigidea{Softmax compares every token with every other ($N^2$); linear attention first folds all tokens into a fixed $8{\times}8$ \textbf{state} that each query reads ($N$).}
+\textbf{Why.} Softmax needs an $N{\times}N$ score matrix $QK^{\top}$ plus $\exp$, max and sum over it. Replacing $\exp(q^{\top}k)$ by
+$\phi(q)^{\top}\phi(k)$ lets the sum regroup:
+\[
+o_i=\frac{\phi(q_i)^{\!\top} S}{\phi(q_i)^{\!\top} z},\qquad S=\sum_j \phi(k_j)\,v_j^{\top},\qquad z=\sum_j\phi(k_j),\qquad \phi=\text{ReLU}
+\]
+\par\smallskip
+{\centering\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+one head, $d{=}8$ & softmax & \textbf{linear (ours)} & gain \\
+\midrule
+MACs & $2N^2d$ & $2Nd^2$ & $N/d$ \\
+cycles, $N{=}64$ & $\approx$3256 & \textbf{364} (RTL) & \textbf{8.9$\times$} \\
+buffer & $N^2$ scores, 8\,kB & $8{\times}8$ state, 128\,B & \textbf{64$\times$} \\
+extra hardware & $\exp$, max, sum & 4-bit divider & \\
+ViT block, $N{=}64$ / 1024 & & & 1.19$\times$ / \textbf{4.2$\times$} \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+Tiny 4-bit ViT: $4{\times}4$ patches $\to$ $N{=}64$ tokens (= FIFO depth), 6 blocks, 8 heads, $d_{qk}{=}8$, $d_v{=}7$;
+ReLU makes every operand unsigned 4-bit. One head runs in three phases on the array:
+\par\medskip
+\centering
+\resizebox{0.85\linewidth}{!}{%
+\begin{tikzpicture}[font=\small, >={Stealth[length=9pt]}, line width=1.4pt,
+  ph/.style={draw, rounded corners=6pt, minimum height=4.6cm, text width=5.6cm, align=center, inner sep=6pt}]
+  \node[ph, draw=oscol, fill=oscol!12] (a) {\textbf{\textcolor{oscol}{A $\cdot$ OS}}\\ state $S=\phi(K)^{\!\top}[V\,|\,1]$\\ 64 reduction steps\\[3pt] \textbf{96 cyc}};
+  \node[ph, draw=mute, fill=sand, right=1.0cm of a, text width=4.0cm] (r) {\textbf{R $\cdot$ SFU}\\ requantize\\ $16\to8$\,b\\[3pt] \textbf{20 cyc}};
+  \node[ph, draw=wscol, fill=wscol!10, right=1.0cm of r] (b) {\textbf{\textcolor{wscol}{B $\cdot$ WS}}\\ $\phi(Q)\,S \;\div\; \phi(Q)\,z$\\ 2 nibble passes + divider\\[3pt] \textbf{248 cyc}};
+  \draw[->] (a) -- (r); \draw[->] (r) -- (b);
+  \node[below=0.5cm of r, font=\normalsize] {$=$ \textbf{364 cycles per head}, measured in RTL};
+\end{tikzpicture}}
+\par\medskip\raggedright
+\begin{itemize}
+\item \textbf{No transpose.} A drained OS row of $S$ is already a WS kernel word for phase B: why one layer needs both modes.
+\item \textbf{Free normalizer.} A constant-1 value lane accumulates $z$ in the same pass; one shared exponent per head cancels in num/den.
+\item \textbf{4-step divider.} $\phi\ge0$ makes $o_i$ a convex mix of 4-bit $V$ rows, so the quotient needs only 4 bits.
+\end{itemize}
+\end{block}
+
+\begin{block}{What it buys: scaling with sequence length}
+\bigidea{At 64 tokens attention is a small part of a block; the gap \textbf{grows fast with $N$}, for 1.2 points of accuracy.}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.93\linewidth, height=6.2cm, xmode=log, ymode=log, log basis x=2,
+  xtick={64,256,1024,4096}, xticklabels={64,256,1024,4096}, xlabel={tokens $N$}, ylabel={cycles per head},
+  label style={font=\small}, tick label style={font=\small}, axis lines*=left, grid=major, grid style={rule},
+  legend style={at={(0.03,0.97)}, anchor=north west, draw=none, font=\small, fill=white}, legend cell align=left,
+  ymin=100, ymax=3e7]
+\addplot[mark=*, mark size=5pt, line width=2.5pt, color=mute, dashed] coordinates {(64,3256) (256,43744) (1024,666496) (4096,10530304)};
+\addplot[mark=*, mark size=5pt, line width=2.5pt, color=grn] coordinates {(64,364) (256,940) (1024,3244) (4096,12460)};
+\legend{{softmax, same array (model)}, {linear + switch (ours)}}
+\node[font=\small\bfseries, text=grn, anchor=west] at (axis cs:70,1100) {$9\times$};
+\node[font=\small\bfseries, text=grn, anchor=north west] at (axis cs:4096,12000) {$845\times$};
+\end{axis}
+\end{tikzpicture}
+\par\smallskip\raggedright\footnotesize
+Per head. $N{=}64$ measured; larger $N$ from the RTL-calibrated model.
+\par\medskip\centering\normalsize
+\begin{tikzpicture}
+\begin{axis}[xbar stacked, width=0.86\linewidth, height=6.4cm, bar width=0.5cm, xmin=0, xmax=5.2,
+  ytick={1,2,3.5,4.5,6,7}, yticklabels={$N{=}1024$ softmax, linear, $N{=}256$ softmax, linear, $N{=}64$ softmax, linear},
+  yticklabel style={font=\small}, tick label style={font=\small}, axis x line*=bottom, axis y line*=left,
+  xlabel={\small cycles of one ViT block (linear $=1$)}, ymin=0.3, ymax=7.7,
+  legend style={at={(0.98,0.97)}, anchor=north east, draw=none, font=\small, fill=white}, legend cell align=left]
+\addplot[fill=mute!35, draw=none] coordinates {(0.984,1) (0.984,2) (0.984,3.5) (0.984,4.5) (0.976,6) (0.976,7)};
+\addplot[fill=oscol, draw=none] coordinates {(3.225,1) (0,2) (0.753,3.5) (0,4.5) (0.218,6) (0,7)};
+\addplot[fill=grn, draw=none] coordinates {(0,1) (0.016,2) (0,3.5) (0.016,4.5) (0,6) (0.024,7)};
+\legend{{GEMMs (qkv, proj, MLP)}, {softmax attention}, {linear attention}}
+\node[font=\small\bfseries, anchor=west] at (axis cs:4.25,1) {4.21$\times$};
+\node[font=\small\bfseries, anchor=west] at (axis cs:1.78,3.5) {1.74$\times$};
+\node[font=\small\bfseries, anchor=west] at (axis cs:1.24,6) {1.19$\times$};
+\end{axis}
+\end{tikzpicture}
+\par\smallskip\raggedright\footnotesize
+The projections and MLP grow with $N$ either way; softmax attention grows with $N^2$ and takes 18\% of a block at $N{=}64$,
+77\% at $N{=}1024$. Linear attention stays at ${\approx}2\%$.
+\textbf{Accuracy:} softmax 83.31\% $\to$ linear, untrained 56.05\% $\to$ attention transfer (LoLCATs-style, as in LoLA~[3,4]) 80.48\%
+$\to$ fine-tuned 82.93\% $\to$ \textbf{4-bit HW 82.09\%}. Caveat: with no attention the ViT still gets 81.89\%; we claim an \emph{exact, cheap mapping}, not that CIFAR-10 needs attention.
+\end{block}
+
+\end{column}
+
+% ---------------------------------------------------------------- column 4
+\begin{column}{0.235\paperwidth}
+
+\begin{block}{\badge{C} Zero-guard gating}
+\bigidea{80--88\% of VGG MACs multiply by zero, so a guard bit lets the PE \textbf{stay still}: big array saving, small chip saving.}
+A guard bit (operand $=0$; zeros come from ReLU and quantization\sld{Ch9:p17}) rides with each operand, after Moons \& Verhelst~[5]\sld{Ch10:p3--5}. Outputs stay \textbf{bit-identical}.
+\par\medskip
+\begin{itemize}
+\item \WS: a guarded activation is not latched $\to$ the multiplier's inputs freeze.
+\item \OS: the operand is forced to 0 and the accumulator is not enabled (what clock gating would remove).
+\end{itemize}
+\par\medskip\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llrrrr@{}}
+\toprule
+workload & flow & zero MACs & product toggles & reg.\ enables & array energy$^*$ \\
+\midrule
+VGG f27/f24/f29 & \WS & 80--88\% & $-48/{-58}/{-52}\%$ & $-9\%$ & $-13/{-14}/{-14}\%$ \\
+VGG f27/f24/f29 & \OS & 76--84\% & $0\%$ & $-66/{-72}/{-61}\%$ & $-42/{-46}/{-36}\%$ \\
+Part 2 $\Delta X$ frames & \WS & 34\% & $-22\%$ & $-6\%$ & $-12\%$ \\
+ViT attention, L0 & both & 45\% & $-17\%$ & $-14\%$ & $-14\%$ \\
+dense random (control) & \OS & 0\% & 0\% & 0\% & 0\% \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\raggedright\footnotesize
+Toggle counts from an RTL monitor over all 64 PEs, gating off vs.\ on. WS saves in the datapath, OS in the clock.
+$^*$Modelled; cost sweep \WS\ $-10$ to $-24\%$, \OS\ $-19$ to $-61\%$.
+\par\medskip\normalsize
+\textbf{What it is worth.} The array is only 3--6\% of on-chip energy on these memory-bound layers (Eyeriss SRAM costs), so the chip
+saves just 0.4--2.4\%; VGG f24 in \OS\ instead of \WS\ uses $4.3\times$ less energy. \textbf{Dataflow matters far more than gating.}
+\textbf{Next:} like Moons' chip\sld{Ch10:p3}, check the guard \emph{before} the SRAM fetch, so zeros are never read.
+\par\medskip\normalsize
+\textbf{Lesson: gating can backfire.} Merely \emph{holding} the OS operand raised toggles (stale activation $\times$ streaming
+weight), the slides' ``limitation of gating''\sld{Ch10:p5}; forcing it to 0 fixed it.
+\end{block}
+
+
+\begin{block}{Hardware added for $+\alpha$}
+\small
+wmem + column-skewed IFIFO (north edge); mixed-sign $5{\times}5$-bit MAC; SFU streaming, requantizer and 2-stage divider;
+instruction $53\to74$ bits (new bits at zero $=$ Part 1/2 behavior).
+\end{block}
+
+\begin{block}{Verification}
+\bigidea{Every result is checked \textbf{bit for bit} against PyTorch.}
+Golden files come from the trained PyTorch model (integer math, TF32 off)\sld{Ch10:p9--11}:
+26/26 regression runs (WS, OS, Part 2, attention; gating on/off); 144/144 heads exact (6 layers $\times$ 3 images $\times$ 8 heads)
++ random stimulus incl.\ $\text{den}=0$; injected bugs are caught.
+\end{block}
+
+\begin{alertblock}{Takeaways}
+\begin{enumerate}
+\item[\textbf{1}] Dataflow is a \textbf{per-layer} choice: neither WS nor OS wins everywhere, and one bit on the same PE gets both ($0.55\times$ EDP).
+\item[\textbf{2}] Linear attention makes attention \textbf{linear in $N$} (8.9$\times$ fewer cycles, 64$\times$ less buffer per head) and needs \textbf{both modes in one layer}.
+\item[\textbf{3}] Everything is \textbf{bit-exact} from PyTorch to RTL. Gating cuts array energy up to 46\% (model), but SRAM dominates the chip.
+\end{enumerate}
+\end{alertblock}
+
+\begin{block}{References}
+\scriptsize
+[1] M.~Kang, ECE 284 lecture slides, UCSD, Fall 2026 ([1, Ch$x$:p$y$] = chapter $x$, page $y$).
+[2] Y.-H.~Chen, J.~Emer, V.~Sze, ``Eyeriss,'' ISCA 2016.
+[3] L.~McDermott, R.~W.~Heath Jr., R.~Parhi, ``LoLA: Low-rank linear attention with sparse caching,'' TMLR 2026.
+[4] M.~Zhang et al., ``LoLCATs,'' ICLR 2025; A.~Katharopoulos et al., ``Transformers are RNNs,'' ICML 2020.
+[5] B.~Moons, M.~Verhelst, ``An energy-efficient precision-scalable ConvNet processor in 40-nm CMOS,'' JSSC 2017.
+[6] A.~Dosovitskiy et al., ``An image is worth 16x16 words,'' ICLR 2021.
+\end{block}
+
+\end{column}
+\end{columns}
+\end{frame}
+\end{document}
