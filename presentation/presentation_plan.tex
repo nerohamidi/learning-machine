@@ -62,7 +62,7 @@ Six turns, four speakers. Nero and Justin each speak twice; nobody speaks twice 
 0:35--1:25 & Max    & column 2 (A, When to switch) & One bit turns hold-the-weight into hold-the-sum; neither mode always wins, so pick per layer & 5.2--7.3$\times$ fewer cycles; 0.55$\times$ EDP & $\sim$120 \\
 1:25--1:55 & Nero   & column 3, block B & Softmax compares every token with every other ($N^2$); linear attention folds them into a fixed $8{\times}8$ state first ($N$) & three phases, OS then WS, no transpose & $\sim$75 \\
 1:55--2:20 & Justin & column 3, What it buys & At 64 tokens attention is a small part of a block; the gap grows fast with $N$ & 8.9$\times$ cycles, 64$\times$ buffer per head; block 1.19$\times$ / 4.2$\times$; 82.09\% vs 83.31\% & $\sim$60 \\
-2:20--3:05 & Tong   & column 4 (C), FPGA table & Most MACs multiply by zero: a guard bit lets the PE stay still, a big saving in the array, a small one on the chip & array $-14\%$ (WS), $-46\%$ (OS); chip $\le 2.4\%$; 50.32\,MHz, 429.78\,mW & $\sim$110 \\
+2:20--3:05 & Tong   & column 4 (C), FPGA table & 80--88\% of VGG MACs multiply by zero: a guard bit lets the PE stay still, a big saving in the array, a small one on the chip & array $-14\%$ (WS), $-46\%$ (OS); chip $\le 2.4\%$; 50.32\,MHz, 429.78\,mW & $\sim$110 \\
 3:05--3:30 & Justin & Verification, Takeaways & Every result is checked bit for bit; restate the one idea & 26/26 runs, 144/144 heads & $\sim$60 \\
 3:30--4:00 & all    & --- & Q\&A, routed by topic (Section~\ref{sec:qa}); Nero moderates & & \\
 \bottomrule
@@ -113,7 +113,7 @@ Accuracy: 82.09\% on hardware versus 83.31\% for softmax. Tong.}
 \subsection{Turn 5, Tong Linghu (2:20--3:05): gating and metrics}
 \used{ch09_p17,ch10_p03,ch10_p04,ch10_p05}
 \cue{block C}
-\say{Most MACs multiply by zero, so each operand carries a guard bit that says it is zero. In WS we freeze the multiplier's inputs;
+\say{On VGG, 80 to 88 percent of MACs multiply by zero, so each operand carries a guard bit. In WS we freeze the multiplier's inputs;
 in OS we zero the input and disable the accumulator. Outputs are bit-identical.
 \cue{array-energy column} Modelled, that cuts array energy 14\% in WS and up to 46\% in OS. But the array is only a few percent
 of on-chip energy, so the chip saves at most 2.4\%; the dataflow choice matters far more.
@@ -147,6 +147,9 @@ uses Eyeriss's normalized access costs. The 5.2--7.3$\times$ cycle numbers are m
 Why not run OS on every layer? & Max &
 On conv2--5 OS's im2col activations (9$\times$ duplication) don't fit the buffer and are re-fetched from DRAM, 2.3--2.8$\times$ WS's
 energy. OS-only gives 0.58$\times$ EDP, the switcher 0.55$\times$. \\
+0.55 vs.\ 0.58 is a small gain. Why switch? & Max &
+The EDP numbers hide the energy: OS-only spends about $2\times$ WS-only energy, the switcher $1.56\times$, so the switcher uses
+23\% less energy than OS-only for 23\% more cycles. WS-only uses the least energy but takes $2.9\times$ the cycles. \\
 What does the switch cost when you don't use it? & Max &
 Nothing in cycles: with the new instruction bits at zero, Parts 1 and 2 run with identical cycle counts. Hardware cost: a second
 weight SRAM, an IFIFO and a 74-bit instruction instead of 53. \\
@@ -202,7 +205,11 @@ In WS the psum register shifts every cycle whether or not the operand is zero, s
 version just held the operand and \emph{raised} toggles (stale activation times a streaming weight): the slides' limitation of gating. \\
 Why did Fmax drop to 50.32\,MHz? & Tong &
 In all three designs the limiting path goes to the output pins because the corelet is the FPGA top level; the internal limit of the
-final design is about 84\,MHz. The divider was the internal bottleneck (32.3\,MHz) until we pipelined it. \\
+final design is about 84\,MHz. The drop from 68 to 50\,MHz is that pin path getting about 2.5\,ns longer through the extra
+output muxes for the new modes. The divider was the internal bottleneck (32.3\,MHz) until we pipelined it. \\
+Why did LEs go down in the final design? & Tong &
+The final MACs map onto 64 of the FPGA's hard 9-bit multipliers instead of LEs (Parts 1 and 2 use none), so the LE counts
+are not directly comparable. \\
 Why is final power lower than Part 2? & Tong &
 Power is reported at each design's own Fmax, which is lower, and the I/O pin count fell from 431 to 346 (I/O share 33\%$\to$26\%).
 It is not a gating effect. \\
@@ -213,6 +220,9 @@ Golden files come from the trained PyTorch model in integer math (TF32 off). 26/
 What happens on a scene cut (Part 2)? & Nero &
 The deltas would saturate in 4 bits, so we'd send a new key frame. In the given frames every $\Delta X$ is in $[-7,7]$: 0\%
 saturation, zero error. \\
+Who computes the deltas? & Nero &
+The host (testbench), outside our cycle counts: 6,144 8-bit subtractions with saturation. On chip at 8 values per cycle it would
+add about 768 cycles, so about $1.51\times$ instead of $1.57\times$ (estimate, not simulated). \\
 How did the squeezed layer keep 91.60\%? & Nero &
 The 8$\to$8 layer kept the 8 channels with the largest BN $|\gamma|$; accuracy dropped to 9.86\% and 60 epochs of QAT brought it
 back to 91.60\%. \\

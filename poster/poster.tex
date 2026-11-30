@@ -177,6 +177,7 @@ Fmax (MHz) & 75.34 & 68.34 & \textbf{50.32} \\
 Power @ Fmax (mW) & 462.96 & 588.95 & \textbf{429.78} \\
 Logic elements & \num{17326} & \num{29686} & \num{27782} \\
 Registers & \num{11937} & \num{12624} & \num{15678} \\
+Hard multipliers (not in LEs) & 0 & 0 & 64 \\
 I/O pins & 426 & 431 & 346 \\
 \bottomrule
 \end{tabular}
@@ -332,7 +333,7 @@ ReLU makes every operand unsigned 4-bit. One head runs in three phases on the ar
 \end{block}
 
 \begin{block}{What it buys: scaling with sequence length}
-\bigidea{At 64 tokens attention is a small part of a block; the gap \textbf{grows fast with $N$}, for about one point of accuracy.}
+\bigidea{At 64 tokens attention is a small part of a block; the gap \textbf{grows fast with $N$}, for 1.2 points of accuracy.}
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=0.93\linewidth, height=6.2cm, xmode=log, ymode=log, log basis x=2,
@@ -378,7 +379,7 @@ $\to$ fine-tuned 82.93\% $\to$ \textbf{4-bit HW 82.09\%}. Caveat: with no attent
 \begin{column}{0.235\paperwidth}
 
 \begin{block}{\badge{C} Zero-guard gating}
-\bigidea{Most MACs multiply by zero, so a guard bit lets the PE \textbf{stay still}: a big saving in the array, a small one on the chip.}
+\bigidea{80--88\% of VGG MACs multiply by zero, so a guard bit lets the PE \textbf{stay still}: big array saving, small chip saving.}
 A guard bit (operand $=0$; zeros come from ReLU and quantization\sld{Ch9:p17}) rides with each operand, after Moons \& Verhelst~[5]\sld{Ch10:p3--5}. Outputs stay \textbf{bit-identical}.
 \par\medskip
 \begin{itemize}

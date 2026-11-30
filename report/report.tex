@@ -77,7 +77,7 @@ Fmax / power & 75.34 MHz / 462.96 mW & 68.34 MHz / 588.95 mW \\
 Accuracy & 91.60\% CIFAR-10 (4b/4b); recovered psum error $3.8\times10^{-6}$ &
   $Y_0$ exact; $Y_1$--$Y_3$ max error 0; no delta saturates \\
 Verification & \code{psum.txt}: 16/16 vectors match; 60 tiled cases pass &
-  \code{y0}--\code{y3.txt} 0/1024 vectors mismatched \\
+  \code{y0}--\code{y3.txt}: 0/256 mismatched in each \\
 Passes / cycles & \multicolumn{2}{p{11.2cm}}{4 frames, both modes on the final RTL: conventional 72 / \num{28081} $\to$
 differential \textbf{45} / \textbf{\num{17842}} ($1.57\times$)} \\
 \midrule
@@ -92,6 +92,13 @@ toggles (WS) or 72\% fewer register enables (OS); modelled array energy $-14\%$ 
 
 \section{Baseline: a squeezed 4-bit VGG16 on a weight-stationary array}
 \label{sec:part1}
+\begin{wrapfigure}[11]{r}{0.4\linewidth}
+\vspace{-12pt}\centering
+\includegraphics[width=\linewidth]{training_curve.pdf}
+\caption{QAT of the squeezed 4-bit VGG16, starting from the HW6 4-bit weights.}
+\label{fig:train}
+\vspace{-10pt}
+\end{wrapfigure}
 \textbf{Model.} Starting from a 4-bit VGG16~\cite{simonyan2015vgg} on CIFAR-10\sld{Ch4:p17} (91.61\%, PACT activations and STE
 gradients\sld{Ch6:p6--7, Ch7:p6--7}), we replace \code{features[27]} with an $8{\to}8$ $3{\times}3$ convolution followed
 directly by ReLU (no BatchNorm\sld{Ch4:p13}) and shrink its
@@ -100,13 +107,6 @@ neighbours to $256{\to}8$ and $8{\to}512$, keeping the 8 channels with the large
 $\text{ReLU}(\sum w_\text{int}x_\text{int})\Delta_w\Delta_x$\sld{Ch6:p8} matches PyTorch's input to the next layer to $3.8\times10^{-6}$, once TF32
 is disabled (TF32 alone causes a $3\times10^{-3}$ error on Ampere GPUs).
 
-\begin{wrapfigure}{r}{0.4\linewidth}
-\vspace{-12pt}\centering
-\includegraphics[width=\linewidth]{training_curve.pdf}
-\caption{QAT of the squeezed 4-bit VGG16, starting from the HW6 4-bit weights.}
-\label{fig:train}
-\vspace{-10pt}
-\end{wrapfigure}
 \textbf{Datapath.} Following the course architecture\sld{Ch7:p19, Ch8:p5--6} (Fig.~\ref{fig:block}), weights and
 activations enter the array from the west through L0, whose rows are read one cycle apart to create the diagonal
 skew\sld{Ch8:p7--21}. During kernel loading each PE keeps the first value it sees before passing the load signal
@@ -211,7 +211,9 @@ Frame & $\dX$ zero & $\dX$ saturated & max $|$err$|$ & MSE & SQNR & max $|Y_i|$ 
 sign mode or the shift breaks all of them. Every $\dX$ lies in $[-7,7]$, so none saturates and $Y_1$--$Y_3$ equal the 8-bit
 references $W*X_i$ exactly (Table~\ref{tab:p2acc}). Because each kij streams 1620 activations, the array is busy 97\% of the time, so
 the $1.60\times$ pass reduction becomes a \textbf{1.57$\times$} cycle reduction after reconstruction (Table~\ref{tab:p2cycles}).
-The 4$\times$ weight-load saving depends on batching four frames; a large delta (scene cut) would need a new key frame.
+Delta generation (\num{6144} 8-bit subtractions with saturation) runs on the host; on chip at 8 values per cycle it would add
+about 768 cycles and lower the gain to about $1.51\times$ (estimate, not simulated). The 4$\times$ weight-load saving depends on
+batching four frames; a large delta (scene cut) would need a new key frame.
 
 \section{Run-time switch between weight- and output-stationary dataflow}
 \label{sec:os}
@@ -222,7 +224,8 @@ random matrix product against the same expected files with 0 mismatches. An OS t
 weight load plus accumulation, so OS needs \textbf{5.2$\times$}, \textbf{7.3$\times$} and \textbf{5.2$\times$} fewer cycles on
 f27, f24 and f29. A model calibrated on these costs with Eyeriss's access energies~\cite{chen2016eyeriss} (buffer
 $6\times$, DRAM $200\times$ a 16-bit MAC; 4-bit MAC $1/16$\sld{Ch5:p14}) shows WS winning on conv2--5, where OS's im2col
-inputs overflow the buffer\sld{Ch8:p26}; per-layer choice gives \textbf{0.55$\times$} WS-only EDP (OS-only 0.58; Fig.~\ref{fig:wsos}).
+inputs overflow the buffer\sld{Ch8:p26}; per-layer choice gives \textbf{0.55$\times$} WS-only EDP (OS-only 0.58; Fig.~\ref{fig:wsos}). The gain is in delay: it
+spends $1.56\times$ WS-only energy for $2.9\times$ fewer cycles, but 23\% less energy than OS-only.
 
 \begin{figure}[t]
 \centering
@@ -274,7 +277,7 @@ $o_i=\phi(q_i)^\top S/\phi(q_i)^\top z$ with $S=\sum_j\phi(k_j)v_j^\top$, $z=\su
 $d{\times}d$ state that each query then reads, $2Nd^2$ MACs, $N/d$ times fewer (Table~\ref{tab:attncost}). For our heads
 ($N=64$, $d=8$) the RTL needs \textbf{8.9$\times$} fewer cycles and \textbf{64$\times$} less buffer than softmax on the same array
 (Fig.~\ref{fig:attn}a). The projections and MLP scale with $N$ either way, so a block gains $1.19\times$ at $N=64$ but
-$4.2\times$ at $N=1024$, where softmax takes 77\% of the cycles (Fig.~\ref{fig:attn}b), for 1.2 accuracy points.
+$4.2\times$ at $N=1024$, where softmax takes 77\% of the cycles (Fig.~\ref{fig:attn}b), at a cost of 1.2 accuracy points.
 
 \begin{table}[!htb]
 \centering\small
@@ -366,6 +369,7 @@ Dense random (control) & OS & 0\% & $0\%$ & $0\%$ & $0\%$ \\
  & Baseline & Differential & Final \\
 \midrule
 LEs fitted / registers / pins & \num{17326} / \num{11937} / 426 & \num{29686} / \num{12624} / 431 & \num{27782} / \num{15678} / 346 \\
+9-bit hard multipliers & 0 & 0 & 64 \\
 \textbf{Fmax} at 100\,\textdegree C ($-40$\,\textdegree C) & \textbf{75.34} (85.61) MHz & \textbf{68.34} (78.28) MHz & \textbf{50.32} (57.00) MHz \\
 \textbf{Power} @ Fmax (I/O share) & \textbf{462.96} mW (39\%) & \textbf{588.95} mW (33\%) & \textbf{429.78} mW (26\%) \\
 \bottomrule
@@ -381,7 +385,8 @@ LEs fitted / registers / pins & \num{17326} / \num{11937} / 426 & \num{29686} / 
 \end{figure}
 
 Fmax is set by paths to the output pins, which exist only because the corelet is the FPGA top level (internal limits
-$\approx$114, 118, 84\,MHz). Part 2 adds 5\% LEs after synthesis; the fitted jump is register duplication. The divider had to be
+$\approx$114, 118, 84\,MHz). Part 2 nearly doubles combinational functions (12.0k to 21.5k) for 6\% more registers, so fewer LEs pair logic with a register.
+The final design maps its MACs onto 64 hard 9-bit multipliers, so its LE count is not directly comparable. The divider had to be
 pipelined (32.3\,MHz before). The final design's lower power comes from its lower Fmax, not gating: 8.5\,nJ/cycle (Part 2: 8.6).
 \textbf{Limitations.} Small workloads; exactness needs unsaturated deltas; EDP and softmax costs are modelled; FPGA power is
 vectorless, so gating energy is modelled from toggle counts with assumed per-event costs; gating does not reduce SRAM reads.
