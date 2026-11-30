@@ -383,8 +383,10 @@ $\to$ fine-tuned 82.93\% $\to$ \textbf{4-bit HW 82.09\%}. Caveat: with no attent
 A guard bit (operand $=0$; zeros come from ReLU and quantization\sld{Ch9:p17}) rides with each operand, after Moons \& Verhelst~[5]\sld{Ch10:p3--5}. Outputs stay \textbf{bit-identical}.
 \par\medskip
 \begin{itemize}
-\item \WS: a guarded activation is not latched $\to$ the multiplier's inputs freeze.
-\item \OS: the operand is forced to 0 and the accumulator is not enabled (what clock gating would remove).
+\item \WS: the weight is stationary, so not latching a zero activation freezes both multiplier inputs.
+\item \OS: the weight streams in every cycle, so merely \emph{holding} the old activation would make the
+      multiplier switch \emph{more} (old activation $\times$ new weight), the slides' ``limitation of
+      gating''\sld{Ch10:p5}. Instead the zero enters the multiplier as a real 0 and the accumulator is not clocked.
 \end{itemize}
 \par\medskip\centering\footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -406,9 +408,6 @@ $^*$Modelled; cost sweep \WS\ $-10$ to $-24\%$, \OS\ $-19$ to $-61\%$.
 \textbf{What it is worth.} The array is only 3--6\% of on-chip energy on these memory-bound layers (Eyeriss SRAM costs), so the chip
 saves just 0.4--2.4\%; VGG f24 in \OS\ instead of \WS\ uses $4.3\times$ less energy. \textbf{Dataflow matters far more than gating.}
 \textbf{Next:} like Moons' chip\sld{Ch10:p3}, check the guard \emph{before} the SRAM fetch, so zeros are never read.
-\par\medskip\normalsize
-\textbf{Lesson: gating can backfire.} Merely \emph{holding} the OS operand raised toggles (stale activation $\times$ streaming
-weight), the slides' ``limitation of gating''\sld{Ch10:p5}; forcing it to 0 fixed it.
 \end{block}
 
 
