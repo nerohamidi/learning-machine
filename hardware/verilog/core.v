@@ -23,7 +23,7 @@
 // +alpha extension (all 0 = Part 1 / Part 2 behaviour):
 //   inst[53]    os          1 = output-stationary dataflow, 0 = weight stationary
 //   inst[54]    drain       OS: shift the PE accumulators down into the OFIFO
-//   inst[55]    zg          zero-guard operand gating enable
+//   inst[55]    zg          zero-guard operand gating enable; also enables guarded SRAM fetch (below)
 //   inst[56]    wmem_ce     wmem chip enable (active high)   inst[57] wmem_we (active high)
 //   inst[68:58] A_wmem
 //   inst[69]    rq          SFU outputs the requantised nibble word; xmem D = sfp_out[31:0] (on-chip write-back)
@@ -60,13 +60,40 @@ module core (clk, inst, ofifo_valid, D_xmem, sfp_out, reset);
   wire       wr_raw    = legacy_wr & !inst[35];
   wire [psum_bw*col-1:0] pmem_d = sfp_out;
 
+  // Guarded SRAM fetch (course Ch10 p3, Moons JSSC'17: "check the guard bit first; if zero, the bank is gated").
+  // One guard bit per xmem / wmem word (a 2048 x 1 flag file beside each SRAM), set when an all-zero word is
+  // written. With zg = 1 a write of an all-zero word only sets the flag (the SRAM is not enabled) and a read of a
+  // flagged word does not enable the SRAM; the read data is forced to 0 one cycle later (SRAM read latency).
+  // With zg = 0 the flags are still kept up to date but never used, so behaviour is identical to the plain SRAM.
+  // Flags start at 0 ("not known to be zero") so a word that was never written is read from the SRAM as before.
+  wire        xm_rd = !inst[19] &  inst[18];
+  wire        xm_wr = !inst[19] & !inst[18];
+  wire        wm_rd =  inst[56] & !inst[57];
+  wire        wm_wr =  inst[56] &  inst[57];
+  wire        xd_zero = (xmem_d == 0);
+  wire        wd_zero = (D_xmem == 0);
+  reg  [2047:0] xz = 0, wz = 0;          // guard-bit files
+  reg         xq_zero = 0, wq_zero = 0;  // last read was a gated (all-zero) word
+  wire        xm_skip = inst[55] & (xm_rd ? xz[inst[17:7]]  : xd_zero);
+  wire        wm_skip = inst[55] & (wm_rd ? wz[inst[68:58]] : wd_zero);
+  wire [bw*row-1:0] xmem_q_raw;
+  wire [bw*col-1:0] wmem_q_raw;
+  always @ (posedge clk) begin
+    if (xm_wr) xz[inst[17:7]]  <= xd_zero;
+    if (wm_wr) wz[inst[68:58]] <= wd_zero;
+    if (xm_rd) xq_zero <= xm_skip;
+    if (wm_rd) wq_zero <= wm_skip;
+  end
+  assign xmem_q = xq_zero ? {bw*row{1'b0}} : xmem_q_raw;
+  assign wmem_q = wq_zero ? {bw*col{1'b0}} : wmem_q_raw;
+
   sram_32b_w2048 xmem_instance (
-    .CLK(clk), .D(xmem_d), .Q(xmem_q),
-    .CEN(inst[19]), .WEN(inst[18]), .A(inst[17:7]));
+    .CLK(clk), .D(xmem_d), .Q(xmem_q_raw),
+    .CEN(inst[19] | xm_skip), .WEN(inst[18]), .A(inst[17:7]));
 
   sram_32b_w2048 wmem_instance (
-    .CLK(clk), .D(D_xmem), .Q(wmem_q),
-    .CEN(!inst[56]), .WEN(!inst[57]), .A(inst[68:58]));
+    .CLK(clk), .D(D_xmem), .Q(wmem_q_raw),
+    .CEN(!inst[56] | wm_skip), .WEN(!inst[57]), .A(inst[68:58]));
 
   sram_128b_w2048_1r1w pmem_instance (
     .CLK(clk), .Q(pmem_q), .CENR(pmem_cenr), .AR(pmem_ar),

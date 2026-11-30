@@ -1,5 +1,5 @@
 % ECE 284 poster presentation: speaking roles, script and Q&A prep for Team Learning Machine.
-% Goes with poster/poster.tex; merged from the earlier original and big-idea plans on 2026-11-30.
+% Goes with poster/poster.tex (readability rewrite, 2026-11-30: findings strip, no per-head log plot, reworded Big-idea boxes).
 % Build: latexmk -pdf presentation_plan.tex   (in presentation/)
 % Numbers: report/report.tex, hardware/sim/alpha_logs/ (as of 2026-11-30).
 \documentclass[11pt]{article}
@@ -42,7 +42,7 @@
 \item \textbf{3.5 min talk} without interruption, then \textbf{0.5 min Q\&A}. The next team cuts us off at \textbf{4:00} (stopwatch in the front row).
 \item Course rules: skip general motivation (``low-power ML matters''), focus on the \textbf{+alpha}, explain the idea concisely and
       \textbf{prove its efficacy}, and end with a summary of (1) frequency, power, accuracy, (2) verification, (3) advantages and impact.
-\item Budget: about 150 words per minute, so the whole script is about 500 words and no turn goes above about 150. Every speaker points at their poster block while talking.
+\item Budget: about 150 words per minute, so the whole script is about 465 words and no turn goes above about 150. Every speaker points at their poster block while talking.
 \item \textbf{Lead with the point.} Each turn opens with one sentence that states what its poster section shows; everything after it
       is evidence. On the poster that sentence is the section's gold ``Big idea'' box; point at it while saying it.
 \item Handoffs are one short sentence that names the next speaker. Never re-introduce the project after Turn 1.
@@ -58,74 +58,73 @@ Six turns, four speakers. Nero and Justin each speak twice; nobody speaks twice 
 \toprule
 \textbf{Time} & \textbf{Speaker} & \textbf{Poster block} & \textbf{Opening point} & \textbf{Proof} & \textbf{Words} \\
 \midrule
-0:00--0:35 & Nero   & title, banner, column 1 & One instruction bit switches the array between WS and OS & 91.60\% bit-exact; 1.57$\times$ fewer cycles for video; roadmap & $\sim$80 \\
-0:35--1:25 & Max    & column 2 (A, When to switch) & One bit turns hold-the-weight into hold-the-sum; neither mode always wins, so pick per layer & 5.2--7.3$\times$ fewer cycles; 0.55$\times$ EDP & $\sim$120 \\
-1:25--1:55 & Nero   & column 3, block B & Softmax compares every token with every other ($N^2$); linear attention folds them into a fixed $8{\times}8$ state first ($N$) & three phases, OS then WS, no transpose & $\sim$75 \\
-1:55--2:20 & Justin & column 3, What it buys & At 64 tokens attention is a small part of a block; the gap grows fast with $N$ & 8.9$\times$ cycles, 64$\times$ buffer per head; block 1.19$\times$ / 4.2$\times$; 82.09\% vs 83.31\% & $\sim$60 \\
-2:20--3:05 & Tong   & column 4 (C), FPGA table & 80--88\% of VGG MACs multiply by zero: a guard bit lets the PE stay still, a big saving in the array, a small one on the chip & array $-14\%$ (WS), $-46\%$ (OS); chip $\le 2.4\%$; 50.32\,MHz, 429.78\,mW & $\sim$110 \\
-3:05--3:30 & Justin & Verification, Takeaways & Every result is checked bit for bit; restate the one idea & 26/26 runs, 144/144 heads & $\sim$60 \\
+0:00--0:35 & Nero   & title, findings strip, column 1 & One instruction bit switches the array between WS and OS; the strip on top is what we found & 91.60\% bit-exact; 1.57$\times$ fewer cycles for video; roadmap = the findings & $\sim$75 \\
+0:35--1:25 & Max    & column 2 (A, When to switch) & One bit turns hold-the-weight into hold-the-sum, on wires already there; neither mode always wins, so pick per layer & 5--7$\times$ fewer cycles; memory-write table; energy$\times$delay cut 45\% & $\sim$120 \\
+1:25--1:55 & Nero   & column 3, block B & Softmax compares every token with every other ($N^2$ work); linear attention folds them into a small fixed state first ($N$ work) & three phases, OS then WS, no transpose & $\sim$75 \\
+1:55--2:20 & Justin & column 3, table + What it buys & At 64 tokens attention is a small part of the work; the advantage grows quickly with $N$ & 8.9$\times$ cycles, 64$\times$ buffer per head; block 1.19$\times$ / 4.2$\times$; 82.09\% vs 83.31\% & $\sim$50 \\
+2:20--3:05 & Tong   & column 4 (C), FPGA table (column 1) & 80--88\% of VGG multiplications involve a zero, so a guard bit lets the PE stay still & array up to $-46\%$; chip under 2.5\%; 50.32\,MHz, 429.78\,mW & $\sim$100 \\
+3:05--3:30 & Justin & Verification, Takeaways & Every result is checked bit for bit; restate the one idea & 26 runs, 144 heads & $\sim$50 \\
 3:30--4:00 & all    & --- & Q\&A, routed by topic (Section~\ref{sec:qa}); Nero moderates & & \\
 \bottomrule
 \end{tabularx}
 \end{center}
-\textcolor{mute}{\small Total $\sim$500 words in 3:30, at most about 150 words per minute in any turn. Numbers take longer to say than to read, so rehearse with a stopwatch.
+\textcolor{mute}{\small Total $\sim$465 words in 3:30, at most about 150 words per minute in any turn. Numbers take longer to say than to read, so rehearse with a stopwatch.
 Swap names if someone built a different part; the timing stays the same.}
 
 \section{Script}
 
 \subsection{Turn 1, Nero Hamidi (0:00--0:35)}
 \used{ch07_p19,ch06_p12}
-\cue{title, then the five banner numbers}
+\cue{title}
 \say{We're Learning Machine. Our idea is one PE, two dataflows: a single instruction bit switches our 8-by-8 systolic array
 between weight-stationary and output-stationary at run time.
-\cue{column 1} The required parts come first: a 4-bit VGG16 at 91.60\% runs bit-exactly on the array, and for video, sending
-4-bit frame differences cuts cycles 1.57 times with zero error.
-On top of the switch we built three things: per-layer dataflow choice, attention whose cost grows linearly with length, and
-zero-operand gating. Max.}
+\cue{column 1} First the required parts: a 4-bit VGG16 at 91.60\% runs bit-exactly, and for video, 4-bit frame
+differences cut cycles 1.57 times with zero error.
+\cue{findings strip, left to right} The strip across the top is what the switch bought us: per-layer dataflow, attention
+that scales with length, and zero-skipping that saves little alone. Max.}
 
 \subsection{Turn 2, Max Shi (0:35--1:25)}
 \used{ch07_p22,ch07_p25,ch07_p32,ch08_p26,ch05_p14}
 \cue{block A}
-\say{One bit turns the same PE from hold-the-weight into hold-the-sum. \cue{PE diagram} In weight-stationary mode the weight sits in
-the PE and partial sums flow down. In output-stationary mode the sum stays in the PE, and the weight travels down the psum wires,
-which are idle in that mode, so no new wiring; a drain shifts finished sums into the output FIFO.
-\cue{bar chart} Measured in RTL on our VGG layers, OS needs 5.2 to 7.3 times fewer cycles, because sums never round-trip through
-psum memory.
-\cue{layer strip} But neither mode always wins: on wide early layers OS's im2col inputs spill to DRAM, so WS saves energy. Picking
-per layer gives 0.55 times the energy-delay of WS alone. Nero shows a layer that needs both at once.}
+\say{One bit turns the same PE from hold-the-weight into hold-the-sum, using wires that are already there. \cue{PE diagram} In
+weight-stationary mode the weight sits in the PE and partial sums flow down. In output-stationary mode the sum stays put, and the
+weight travels down the idle partial-sum wires.
+\cue{bar chart} Measured in RTL on our small VGG layers, OS is 5 to 7 times faster. \cue{memory-write table} The reason: WS writes
+every partial sum to memory and reads it back; OS writes only finished outputs.
+\cue{layer strip} But neither mode always wins: on large early layers OS's copied inputs spill to DRAM, so WS uses less energy.
+Picking per layer cuts energy times delay by 45 percent. Nero shows a layer that needs both at once.}
 
 \subsection{Turn 3, Nero Hamidi (1:25--1:55): why linear attention, and how it maps}
 \used{ch07_p25,ch07_p22,ch09_p10}
 \cue{block B: ``Why'' paragraph and table}
-\say{Softmax attention compares every token with every other, so its compute and memory grow with N squared. Linear attention
-swaps the exponential for a ReLU feature map, so all keys and values fold into one 8-by-8 state that every query then reads.
-\cue{three phase boxes} Our array builds that state in OS mode, requantizes it, then applies it to the queries in WS mode; the
-drained rows are already WS weights, so no transpose. Justin: what it buys.}
+\say{Softmax attention compares every token with every other, so its work grows with N squared. Linear attention swaps the
+exponential for a ReLU, so keys and values first fold into one small fixed state that every query reads: work grows with N.
+\cue{three phase boxes} Our array builds that state in OS mode, requantizes it, then applies it to the queries in WS mode, with
+no transpose. Justin: what it buys.}
 
 \subsection{Turn 4, Justin Song (1:55--2:20): what it buys}
 \used{ch06_p06,ch06_p07}
-\cue{log plot}
-\say{A head takes 364 cycles, measured in RTL: 8.9 times fewer than softmax on the same array, with a 128-byte state instead of
-an 8-kilobyte score matrix, and no exponent unit.
-\cue{block bars} At 64 tokens the matrix multiplies dominate, so a whole block gains 1.19 times; at 1024 tokens, 4.2 times.
-Accuracy: 82.09\% on hardware versus 83.31\% for softmax. Tong.}
+\cue{comparison table in block B}
+\say{A head takes 364 cycles in RTL: 8.9 times fewer than softmax on the same array, with a 128-byte state
+instead of an 8-kilobyte score table.
+\cue{What it buys: block bars} At 64 tokens a whole block gains only 1.19 times, but at 1024 tokens, 4.2
+times. Accuracy: 82.09\% on hardware versus 83.31\% for softmax. Tong.}
 
 \subsection{Turn 5, Tong Linghu (2:20--3:05): gating and metrics}
 \used{ch09_p17,ch10_p03,ch10_p04,ch10_p05}
 \cue{block C}
-\say{On VGG, 80 to 88 percent of MACs multiply by zero, so each operand carries a guard bit. In WS we freeze the multiplier's inputs;
-in OS we zero the input and disable the accumulator. Outputs are bit-identical.
-\cue{array-energy column} Modelled, that cuts array energy 14\% in WS and up to 46\% in OS. But the array is only a few percent
-of on-chip energy, so the chip saves at most 2.4\%; the dataflow choice matters far more.
-\cue{FPGA table} On the Cyclone IV FPGA the final design runs at 50.32 megahertz and 429.78 milliwatts; Parts 1 and 2
+\say{In our VGG layers, 80 to 88 percent of multiplications involve a zero, so a bit marks each zero and the PE stays
+still. In OS we feed a real zero and don't clock the accumulator. Outputs don't change.
+\cue{array-energy column} Modelled, the array saves up to 46 percent. But memory costs far more than arithmetic, so the chip saves
+under 2.5 percent; the dataflow matters much more.
+\cue{FPGA table, column 1} On the Cyclone IV FPGA the final design runs at 50.32 megahertz and 429.78 milliwatts; Parts 1 and 2
 at 75.34 and 68.34. Accuracy is 91.60\% for the CNN and 82.09\% for the transformer. Justin.}
 
 \subsection{Turn 6, Justin Song (3:05--3:30): verification and impact}
 \used{ch10_p10}
 \cue{Verification block}
-\say{Every result is checked bit for bit against PyTorch: all 26 regression runs pass, all 144 tested attention heads are
-bit-exact, and injected bugs are caught. \cue{Takeaways} So, one PE, two dataflows: one bit gives per-layer choice at 0.55 times
-the energy-delay, exact attention at linear cost, and gating that never changes results. Thank you, happy to take questions.}
+\say{Every result is checked bit for bit against PyTorch: all 26 regression runs and all 144 attention heads match. \cue{Takeaways} So, one PE, two dataflows: choosing per layer cuts energy times delay 45
+percent, attention grows with N, not N squared, and memory decides the chip's energy. Thank you, happy to take questions.}
 
 \textcolor{mute}{\small Linear attention itself (Turns 3--4) is not from the slides: it follows LoLA and the papers it cites
 (Katharopoulos et al.\ 2020; LoLCATs). The slides cover the WS/OS mappings and PE accumulation it runs on.}
@@ -141,9 +140,9 @@ If a question is outside our data, say so (``we didn't measure that; what we did
 \textbf{Likely question} & \textbf{Owner} & \textbf{Answer} \\
 \midrule
 \endhead
-Is the 0.55$\times$ EDP measured? & Max &
+Is the 45\% (0.55$\times$ EDP) measured? & Max &
 No, it is modelled. The model's cycle formulas match the RTL exactly ($L{+}58$ per WS weight load, $K{+}29$ per OS tile), and energy
-uses Eyeriss's normalized access costs. The 5.2--7.3$\times$ cycle numbers are measured in RTL. \\
+uses Eyeriss's normalized access costs. The 5.2--7.3$\times$ cycle numbers are measured in RTL. ``45\% less'' on the poster is the same 0.55$\times$. \\
 Why not run OS on every layer? & Max &
 On conv2--5 OS's im2col activations (9$\times$ duplication) don't fit the buffer and are re-fetched from DRAM, 2.3--2.8$\times$ WS's
 energy. OS-only gives 0.58$\times$ EDP, the switcher 0.55$\times$. \\
@@ -193,10 +192,11 @@ OS $-19$ to $-61\%$. A worst-case charge for the guard flops leaves $-9\%$ (WS) 
 Why is the chip-level saving so small? & Tong &
 These small layers are memory-bound: SRAM accesses are 94--97\% of modelled on-chip energy, and gating doesn't change them.
 Running VGG f24 in OS instead of WS uses 4.3$\times$ less on-chip energy, far more than gating's 0.4--2.4\%. \\
-How would you get a bigger saving? & Tong &
-Gate the memory, not just the PE. Moons' chip checks the guard bit \emph{before} fetching, so zero words are never read (Ch10:p3, slide~\ref{sl:ch10_p03});
-ours still reads zeros from SRAM and only skips the work. With 76--88\% zero MACs on VGG, skipping or compressing zero words in
-SRAM would attack the 94--97\% that SRAM costs. Not built: future work. \\
+How would you get a bigger saving? Did you skip the SRAM reads? & Tong &
+We tried it, in simulation: a guard bit per 32-bit SRAM word, and all-zero words are never read or written (Moons, Ch10:p3,
+slide~\ref{sl:ch10_p03}). In WS it skips 46--49\% of activation reads, about $-5\%$ modelled on-chip energy. But 93--100\% of those
+words are the zero padding around the $4{\times}4$ maps; ReLU zeros rarely fill all 8 channels of a word. In OS the result is
+$-13$ to $+11\%$ of SRAM energy depending on the guard-bit cost. Skipping the padding by addressing gives the same gain. \\
 Would gating matter more on other layers? & Tong &
 Probably: layers that reuse each SRAM word more (bigger maps, more channels) put a bigger share of energy in the array. Our squeezed
 layers are memory-bound, and the 3--6\% array share also depends on the assumed Eyeriss SRAM-to-MAC cost; we did not measure silicon. \\
@@ -226,6 +226,8 @@ add about 768 cycles, so about $1.51\times$ instead of $1.57\times$ (estimate, n
 How did the squeezed layer keep 91.60\%? & Nero &
 The 8$\to$8 layer kept the 8 channels with the largest BN $|\gamma|$; accuracy dropped to 9.86\% and 60 epochs of QAT brought it
 back to 91.60\%. \\
+Where are the waveforms? & Justin &
+In the report (Fig.~3, Part 2 passes in GTKWave). We left them off the poster because they are unreadable at poster size. \\
 How much of the original controller did you change? & Nero &
 For Part 1, only the schedule: overlapping independent stages gives 1.9--2.0$\times$ fewer cycles with no RTL change. \\
 \bottomrule
@@ -258,7 +260,7 @@ Zero gating (modelled energy) & \multicolumn{3}{r}{array $-12$ to $-14\%$ (WS), 
 \item[$\square$] Two full rehearsals with a stopwatch; the talk must end by 3:30 and Q\&A by 4:00. If one speaker runs long, the next one drops their
       second-to-last sentence, never the summary.
 \item[$\square$] Each speaker practises pointing to their own column without blocking it (stand to the side).
-\item[$\square$] Everyone reads all four columns and Section~\ref{sec:qa}, so anyone can answer if the owner is mid-sentence.
+\item[$\square$] Everyone reads the findings strip, all four columns and Section~\ref{sec:qa}, so anyone can answer if the owner is mid-sentence.
 \item[$\square$] Bring the report PDF on a laptop or phone in case a judge asks for detail.
 \end{itemize}
 
@@ -287,7 +289,7 @@ relies on it; the same references appear on the poster as \textcolor{mute}{[1, C
 \slide{ch06_p07}{Gradient for $\alpha$ in PACT}{Resolution $\Delta=\alpha/(2^k-1)$ with STE gradients, as in our QAT.}{Turn 4}
 \par\bigskip\noindent
 \slide{ch09_p17}{Sparsity}{Zeros come from ReLU, quantization and pruning: what zero-guard gating exploits.}{Turn 5}\hfill
-\slide{ch10_p03}{Huffman Encoding-based Architecture (Moons, JSSC'17)}{Guard (sparsity) bits checked before fetching: source of our guard bit, and of the future-work idea to skip SRAM fetches of zeros.}{Turn 5}
+\slide{ch10_p03}{Huffman Encoding-based Architecture (Moons, JSSC'17)}{Guard (sparsity) bits checked before fetching: source of our guard bit, and of the guarded SRAM fetch we tried.}{Turn 5}
 \par\bigskip\noindent
 \slide{ch10_p04}{PE Design for Sparsity}{Guard bits gate a row or column in an OS array; we gate per PE, in both WS and OS.}{Turn 5}\hfill
 \slide{ch10_p05}{Limitation of Gating}{Multiplier and accumulator still toggle unless both inputs are zero: our ``gating can backfire'' lesson.}{Turn 5}

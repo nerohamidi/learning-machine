@@ -4,5 +4,6 @@ cycles: DRAM->L1 780 | phase A (OS state) 384 | requant 80 | phase B (2 WS passe
 cycles per head (on-chip, excl. DRAM): 364
 activity: MACs issued 49152, zero-guarded 0 (0.0%) | toggles: a_q 99018  b_q 34012  product 163527  c_q 198662  (sum 495219) | reg write-enable bits 1715200
 sram: xmem rd 832 wr 64 | wmem rd 256 wr 4 | pmem rd 320 wr 544 (rd/wr incl. DRAM->L1 fills)
+fetch guard: gated xmem rd 0 wr 0 | gated wmem rd 0 wr 0 | zero fields in reads (16b/8b/4b): xmem 20 60 559  wmem 0 9 191
 RESULT: PASS
-core_tb_attn.v:333: $finish called at 2271000 (1ps)
+core_tb_attn.v:335: $finish called at 2271000 (1ps)

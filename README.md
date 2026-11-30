@@ -40,7 +40,7 @@ CIFAR-10 is not in the repo either; the scripts download it into `software/data/
 | `hardware/sim/` | Testbenches (`core_tb*.v`), filelists, stimulus folders (`stim*`), regression script and logs |
 | `hardware/fpga/` | Quartus project, flow/power scripts, and timing/power reports for each part |
 | `report/` | Report source (`report.tex`), figures, figure scripts and `report.pdf` |
-| `poster/` | Poster (beamerposter, 36×27 in), `poster.pdf`; each talk section opens with a one-line "Big idea" box; uses the figures in `report/figs/` |
+| `poster/` | Poster (beamerposter, 36×27 in), `poster.pdf`; a strip of four plain-sentence findings across the top, and each talk section opens with a one-line "Big idea" box; uses the figures in `report/figs/` |
 | `presentation/` | Presentation plan: speaking turns, script, Q&A prep and the lecture slides each turn draws on (references only; slide images are not in the repo). Goes with `poster/poster.pdf` |
 
 ## How to run
@@ -60,7 +60,7 @@ iverilog -g2005 -o compiled_tiled -c filelist_tiled && vvp compiled_tiled +dir=s
 iverilog -g2005 -o compiled_p2 -c filelist_p2
 vvp compiled_p2 +mode=diff
 vvp compiled_p2 +mode=conv
-# +alpha: output-stationary mode and the attention core (+zg=1 turns on zero gating)
+# +alpha: output-stationary mode and the attention core (+zg=1 turns on zero gating and the guarded SRAM fetch)
 iverilog -g2005 -o compiled_os   -c filelist_os   && vvp compiled_os   +dir=stim_os_f24
 iverilog -g2005 -o compiled_attn -c filelist_attn && vvp compiled_attn +dir=stim_attn_l0
 # everything at once -> alpha_logs/, then the summary table

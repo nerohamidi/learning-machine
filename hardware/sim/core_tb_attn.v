@@ -274,16 +274,18 @@ endtask
 
 task check_xmem (input [8*64:1] what, input integer base, input integer n);
   integer fh, q;
+  reg [31:0] xword;
   begin
     $sformat(fname, "%0s/h%0d_%0s.txt", dir, h, what);
     open_skip3(fname, fh);
     for (q = 0; q < n; q = q + 1) begin
       r = $fscanf(fh, "%32b", answer32);
-      if (core_instance.xmem_instance.memory[base + q] !== answer32) begin
+      // the word as the core reads it: a guard-bit word (all-zero write with zg = 1, see core.v) reads as 0
+      xword = core_instance.xz[base + q] ? 32'b0 : core_instance.xmem_instance.memory[base + q];
+      if (xword !== answer32) begin
         n_mismatch = n_mismatch + 1;
         if (n_mismatch <= 6)
-          $display("head %0d %0s line %0d ERROR: xmem %32b answer %32b", h, what, q,
-                   core_instance.xmem_instance.memory[base + q], answer32);
+          $display("head %0d %0s line %0d ERROR: xmem %32b answer %32b", h, what, q, xword, answer32);
       end
     end
     $fclose(fh);

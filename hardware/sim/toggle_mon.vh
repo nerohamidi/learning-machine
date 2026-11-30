@@ -19,12 +19,38 @@ endfunction
 
 // SRAM accesses (the dominant energy term besides the array): reads / writes of xmem, wmem, pmem
 integer xm_rd = 0, xm_wr = 0, wm_rd = 0, wm_wr = 0, pm_rd = 0, pm_wr = 0;
+integer xs_rd = 0, xs_wr = 0, ws_rd = 0, ws_wr = 0;
+integer xh_z = 0, xb_z = 0, xn_z = 0, wh_z = 0, wb_z = 0, wn_z = 0;
+reg [31:0] gw;
+// number of all-zero w-bit fields (w = 4, 8, 16) in a 32-bit word
+function integer zcnt (input [31:0] v, input integer w);
+  integer q;
+  begin
+    zcnt = 0;
+    for (q = 0; q < 32; q = q + w)
+      if (((v >> q) & ((32'd1 << w) - 1)) == 0) zcnt = zcnt + 1;
+  end
+endfunction
 always @ (posedge clk) begin
   if (mon_en) begin
     if (core_instance.inst[19] === 1'b0) begin if (core_instance.inst[18]) xm_rd = xm_rd + 1; else xm_wr = xm_wr + 1; end
     if (core_instance.inst[56] === 1'b1) begin if (core_instance.inst[57]) wm_wr = wm_wr + 1; else wm_rd = wm_rd + 1; end
     if (core_instance.pmem_cenr === 1'b0) pm_rd = pm_rd + 1;
     if (core_instance.legacy_wr === 1'b1) pm_wr = pm_wr + 1;
+    // guarded fetch (core.v): accesses whose SRAM enable was gated off by the guard bit
+    if (core_instance.xm_rd === 1'b1 && core_instance.xm_skip === 1'b1) xs_rd = xs_rd + 1;
+    if (core_instance.xm_wr === 1'b1 && core_instance.xm_skip === 1'b1) xs_wr = xs_wr + 1;
+    if (core_instance.wm_rd === 1'b1 && core_instance.wm_skip === 1'b1) ws_rd = ws_rd + 1;
+    if (core_instance.wm_wr === 1'b1 && core_instance.wm_skip === 1'b1) ws_wr = ws_wr + 1;
+    // finer guards (what narrower banks could gate): zero 16b halves / 8b bytes / 4b nibbles of each word read
+    if (core_instance.xm_rd === 1'b1) begin
+      gw = core_instance.xz[core_instance.inst[17:7]] ? 32'b0 : core_instance.xmem_instance.memory[core_instance.inst[17:7]];
+      xh_z = xh_z + zcnt(gw, 16); xb_z = xb_z + zcnt(gw, 8); xn_z = xn_z + zcnt(gw, 4);
+    end
+    if (core_instance.wm_rd === 1'b1) begin
+      gw = core_instance.wz[core_instance.inst[68:58]] ? 32'b0 : core_instance.wmem_instance.memory[core_instance.inst[68:58]];
+      wh_z = wh_z + zcnt(gw, 16); wb_z = wb_z + zcnt(gw, 8); wn_z = wn_z + zcnt(gw, 4);
+    end
   end
 end
 
@@ -79,5 +105,7 @@ task mon_report;
              tog_a, tog_b, tog_p, tog_c, tog_a + tog_b + tog_p + tog_c, reg_en_bits);
     $display("sram: xmem rd %0d wr %0d | wmem rd %0d wr %0d | pmem rd %0d wr %0d (rd/wr incl. DRAM->L1 fills)",
              xm_rd, xm_wr, wm_rd, wm_wr, pm_rd, pm_wr);
+    $display("fetch guard: gated xmem rd %0d wr %0d | gated wmem rd %0d wr %0d | zero fields in reads (16b/8b/4b): xmem %0d %0d %0d  wmem %0d %0d %0d",
+             xs_rd, xs_wr, ws_rd, ws_wr, xh_z, xb_z, xn_z, wh_z, wb_z, wn_z);
   end
 endtask

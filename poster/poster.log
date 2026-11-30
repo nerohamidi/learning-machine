@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.5.7)  30 NOV 2026 10:33
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.5.7)  30 NOV 2026 11:31
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -774,14 +774,14 @@ ut line 130.
 Package beamerposter Info: finished size input check. on input line 130.
 Package beamerposter Info: custom poster width=91.44 on input line 130.
 Package beamerposter Info: custom poster height=68.58 on input line 130.
-Package beamerposter Info: myfontscale=0.84 on input line 130.
+Package beamerposter Info: myfontscale=0.79 on input line 130.
  ( FP-UPN ( FP-MUL )
 ( FP-ROUND ) ) ( FP-UPN ( FP-SUB ) ) ( FP-UPN ( FP-SUB ) )
 Package beamerposter Info: paperwidth=2601.72006pt, paperheight=1951.29004pt on
  input line 173.
 Package beamerposter Info: textwidth=2573.2673pt, textheight=1922.8373pt on inp
 ut line 174.
-Package beamerposter Info: fontscale=1.0, myfontscale=0.84 on input line 175.
+Package beamerposter Info: fontscale=1.0, myfontscale=0.79 on input line 175.
  ( FP-UPN ( FP-MUL )
 ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
 ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
@@ -1160,7 +1160,7 @@ s.misc.code.tex
 File: pgflibraryshapes.misc.code.tex 2023-01-15 v3.1.10 (3.1.10)
 ))
 Package translations Info: No language package found. I am going to use `englis
-h' as default language. on input line 79.
+h' as default language. on input line 81.
 
 (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
@@ -1170,30 +1170,30 @@ File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
 (./poster.aux)
 \openout1 = `poster.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 79.
-LaTeX Font Info:    ... okay on input line 79.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 79.
-LaTeX Font Info:    ... okay on input line 79.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 79.
-LaTeX Font Info:    ... okay on input line 79.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 79.
-LaTeX Font Info:    ... okay on input line 79.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 79.
-LaTeX Font Info:    ... okay on input line 79.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 79.
-LaTeX Font Info:    ... okay on input line 79.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 79.
-LaTeX Font Info:    ... okay on input line 79.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 79.
-LaTeX Font Info:    ... okay on input line 79.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 79.
-LaTeX Font Info:    ... okay on input line 79.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <20.9> not availabl
-e
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <19.66> not availab
+le
 (Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 79.
+t line 81.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 20.9pt on input line 79.
+(Font)              scaled to size 19.66pt on input line 81.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -1251,67 +1251,67 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Package hyperref Info: Link coloring OFF on input line 79.
+Package hyperref Info: Link coloring OFF on input line 81.
 
 (./poster.out) (./poster.out)
 \@outlinefile=\write5
 \openout5 = `poster.out'.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/lmr/m/n --> OT1/cmss/m/n on input line 79.
+(Font)                  OT1/lmr/m/n --> OT1/cmss/m/n on input line 81.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/lmr/bx/n --> OT1/cmss/b/n on input line 79.
+(Font)                  OT1/lmr/bx/n --> OT1/cmss/b/n on input line 81.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmss/m/n --> OT1/FiraSans-LF/m/n on input line 79.
+(Font)                  OT1/cmss/m/n --> OT1/FiraSans-LF/m/n on input line 81.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmss/b/n --> OT1/FiraSans-LF/b/n on input line 79.
+(Font)                  OT1/cmss/b/n --> OT1/FiraSans-LF/b/n on input line 81.
 \symnumbers=\mathgroup6
 \sympureletters=\mathgroup7
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/FiraSans-LF/m/n --> T1/lmr/m/n on input line 79.
-LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 79.
+(Font)                  OT1/FiraSans-LF/m/n --> T1/lmr/m/n on input line 81.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 81.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/lmr/bx/n --> T1/FiraSans-LF/b/n on input line 79.
+(Font)                  OT1/lmr/bx/n --> T1/FiraSans-LF/b/n on input line 81.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  OT1/lmr/bx/n --> T1/FiraSans-LF/b/n on input line 79.
-LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 79.
+(Font)                  OT1/lmr/bx/n --> T1/FiraSans-LF/b/n on input line 81.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 81.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/lmss/m/n --> T1/FiraSans-LF/m/n on input line 79.
+(Font)                  OT1/lmss/m/n --> T1/FiraSans-LF/m/n on input line 81.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/lmss/bx/n --> T1/FiraSans-LF/m/n on input line 79.
-LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 79.
+(Font)                  OT1/lmss/bx/n --> T1/FiraSans-LF/m/n on input line 81.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 81.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/lmr/m/it --> T1/FiraSans-LF/m/it on input line 79.
+(Font)                  OT1/lmr/m/it --> T1/FiraSans-LF/m/it on input line 81.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/lmr/bx/it --> T1/FiraSans-LF/m/it on input line 79.
+(Font)                  OT1/lmr/bx/it --> T1/FiraSans-LF/m/it on input line 81.
 
-LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 79.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 81.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/lmtt/m/n --> T1/FiraMono-TOsF/m/n on input line 79.
+(Font)                  OT1/lmtt/m/n --> T1/FiraMono-TOsF/m/n on input line 81.
 
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/lmtt/m/n --> T1/FiraMono-TOsF/m/n on input line 79.
+(Font)                  OT1/lmtt/m/n --> T1/FiraMono-TOsF/m/n on input line 81.
 
 LaTeX Font Info:    Overwriting symbol font `numbers' in version `bold'
 (Font)                  T1/FiraSans-LF/m/n --> T1/FiraSans-LF/b/n on input line
- 79.
+ 81.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
 (Font)                  T1/FiraSans-LF/m/it --> T1/FiraSans-LF/b/it on input li
-ne 79.
+ne 81.
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `bold'
-(Font)                  OT1/FiraSans-LF/b/n --> T1/lmr/b/n on input line 79.
+(Font)                  OT1/FiraSans-LF/b/n --> T1/lmr/b/n on input line 81.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
 (Font)                  T1/FiraSans-LF/b/n --> T1/FiraSans-LF/b/n on input line
- 79.
+ 81.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
 (Font)                  T1/FiraSans-LF/m/n --> T1/FiraSans-LF/b/n on input line
- 79.
+ 81.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
 (Font)                  T1/FiraSans-LF/m/it --> T1/FiraSans-LF/b/it on input li
-ne 79.
+ne 81.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 (Font)                  T1/FiraMono-TOsF/m/n --> T1/FiraMono-TOsF/b/n on input 
-line 79.
+line 81.
 
 (/usr/share/texlive/texmf-dist/tex/latex/translator/translator-basic-dictionary
 -English.dict
@@ -1346,36 +1346,36 @@ File: translations-basic-dictionary-english.trsl (english translation file `tra
 nslations-basic-dictionary')
 )
 Package translations Info: loading dictionary `translations-basic-dictionary' f
-or `english'. on input line 79.
+or `english'. on input line 81.
 
 Package pgfplots notification 'compat/show suggested version=true': document ha
 s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
 (./poster.nav)
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <10.08> not availab
-le
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <9.48> not availabl
+e
 (Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 79.
+t line 81.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 10.08pt on input line 79.
+(Font)              scaled to size 9.48pt on input line 81.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <76> not available
 (Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
+t line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 76.0pt on input line 447.
+(Font)              scaled to size 76.0pt on input line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/b/n' in size <76> not available
 (Font)              Font shape `T1/FiraSans-LF/bold/n' tried instead on input l
-ine 447.
+ine 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/bold/n' will be
-(Font)              scaled to size 76.0pt on input line 447.
+(Font)              scaled to size 76.0pt on input line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <38> not available
 (Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
+t line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 38.0pt on input line 447.
-LaTeX Font Info:    Calculating math sizes for size <38> on input line 447.
+(Font)              scaled to size 38.0pt on input line 458.
+LaTeX Font Info:    Calculating math sizes for size <38> on input line 458.
 LaTeX Font Info:    Trying to load font information for OT1+FiraSans-LF on inpu
-t line 447.
+t line 458.
  (/usr/share/texlive/texmf-dist/tex/latex/fira/OT1FiraSans-LF.fd
 File: OT1FiraSans-LF.fd 2019/10/10 (autoinst) Font definitions for OT1/FiraSans
 -LF.
@@ -1383,541 +1383,523 @@ File: OT1FiraSans-LF.fd 2019/10/10 (autoinst) Font definitions for OT1/FiraSans
 LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <38> not available
 
 (Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
+ut line 458.
 LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 38.0pt on input line 447.
+(Font)              scaled to size 38.0pt on input line 458.
 LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <26.59988> not ava
 ilable
 (Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
+ut line 458.
 LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 26.59988pt on input line 447.
+(Font)              scaled to size 26.59988pt on input line 458.
 LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <19> not available
 
 (Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
+ut line 458.
 LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 19.0pt on input line 447.
+(Font)              scaled to size 19.0pt on input line 458.
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 4
-47.
+58.
 (/usr/share/texmf/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-447.
+458.
 
 (/usr/share/texmf/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-447.
+458.
 
 (/usr/share/texmf/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <38> on input line 447.
+(Font)              <38> on input line 458.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <26.59988> on input line 447.
+(Font)              <26.59988> on input line 458.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <19> on input line 447.
+(Font)              <19> on input line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <26.59988> not avai
 lable
 (Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
+t line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 26.59988pt on input line 447.
+(Font)              scaled to size 26.59988pt on input line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <19> not available
 (Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
+t line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 19.0pt on input line 447.
+(Font)              scaled to size 19.0pt on input line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <38> not available
 
 (Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
+ut line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 38.0pt on input line 447.
+(Font)              scaled to size 38.0pt on input line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <26.59988> not ava
 ilable
 (Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
+ut line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 26.59988pt on input line 447.
+(Font)              scaled to size 26.59988pt on input line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <19> not available
 
 (Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
+ut line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 19.0pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <30.1> not availabl
-e
-(Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 30.1pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/b/n' in size <30.1> not availabl
-e
-(Font)              Font shape `T1/FiraSans-LF/bold/n' tried instead on input l
-ine 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/bold/n' will be
-(Font)              scaled to size 30.1pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <60> not available
-(Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 60.0pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/b/n' in size <60> not available
-(Font)              Font shape `T1/FiraSans-LF/bold/n' tried instead on input l
-ine 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/bold/n' will be
-(Font)              scaled to size 60.0pt on input line 447.
-LaTeX Font Info:    Calculating math sizes for size <60> on input line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <60> not available
-
-(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 60.0pt on input line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <41.99982> not ava
-ilable
-(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 41.99982pt on input line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <30> not available
-
-(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 30.0pt on input line 447.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <60> on input line 447.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <41.99982> on input line 447.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <30> on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <41.99982> not avai
-lable
-(Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 41.99982pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <30> not available
-(Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 30.0pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <60> not available
-
-(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 60.0pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <41.99982> not ava
-ilable
-(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 41.99982pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <30> not available
-
-(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 30.0pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/b/n' in size <20.9> not availabl
-e
-(Font)              Font shape `T1/FiraSans-LF/bold/n' tried instead on input l
-ine 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/bold/n' will be
-(Font)              scaled to size 20.9pt on input line 447.
-LaTeX Font Info:    Calculating math sizes for size <20.9> on input line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <20.9> not availab
+(Font)              scaled to size 19.0pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <28.31> not availab
 le
-(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 20.9pt on input line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <14.62993> not ava
-ilable
-(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 14.62993pt on input line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <10.45> not availa
+(Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
+t line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 28.31pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/b/n' in size <28.31> not availab
+le
+(Font)              Font shape `T1/FiraSans-LF/bold/n' tried instead on input l
+ine 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/bold/n' will be
+(Font)              scaled to size 28.31pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <23.59> not availab
+le
+(Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
+t line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 23.59pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/b/n' in size <23.59> not availab
+le
+(Font)              Font shape `T1/FiraSans-LF/bold/n' tried instead on input l
+ine 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/bold/n' will be
+(Font)              scaled to size 23.59pt on input line 458.
+LaTeX Font Info:    Calculating math sizes for size <23.59> on input line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <23.59> not availa
 ble
 (Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
+ut line 458.
 LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 10.45pt on input line 447.
+(Font)              scaled to size 23.59pt on input line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <16.51292> not ava
+ilable
+(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 16.51292pt on input line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <11.795> not avail
+able
+(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 11.795pt on input line 458.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <20.9> on input line 447.
+(Font)              <23.59> on input line 458.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.62993> on input line 447.
+(Font)              <16.51292> on input line 458.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.45> on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <14.62993> not avai
+(Font)              <11.795> on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <16.51292> not avai
 lable
 (Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
+t line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 14.62993pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <10.45> not availab
-le
+(Font)              scaled to size 16.51292pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <11.795> not availa
+ble
 (Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
+t line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 10.45pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <20.9> not availab
-le
-(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 20.9pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <14.62993> not ava
-ilable
-(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 14.62993pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <10.45> not availa
+(Font)              scaled to size 11.795pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <23.59> not availa
 ble
 (Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
+ut line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 10.45pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <17.42> not availab
-le
+(Font)              scaled to size 23.59pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <16.51292> not ava
+ilable
+(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
+(Font)              scaled to size 16.51292pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <11.795> not avail
+able
+(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
+(Font)              scaled to size 11.795pt on input line 458.
+LaTeX Font Info:    Calculating math sizes for size <28.31> on input line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <28.31> not availa
+ble
+(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 28.31pt on input line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <19.81691> not ava
+ilable
+(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 19.81691pt on input line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <14.155> not avail
+able
+(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 14.155pt on input line 458.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <28.31> on input line 458.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <19.81691> on input line 458.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <14.155> on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <19.81691> not avai
+lable
 (Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
+t line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 17.42pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <12.1> not availabl
+(Font)              scaled to size 19.81691pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <14.155> not availa
+ble
+(Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
+t line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 14.155pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <28.31> not availa
+ble
+(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
+(Font)              scaled to size 28.31pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <19.81691> not ava
+ilable
+(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
+(Font)              scaled to size 19.81691pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <14.155> not avail
+able
+(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
+(Font)              scaled to size 14.155pt on input line 458.
+LaTeX Font Info:    Calculating math sizes for size <19.66> on input line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <19.66> not availa
+ble
+(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 19.66pt on input line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <13.76193> not ava
+ilable
+(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 13.76193pt on input line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <9.83> not availab
+le
+(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 9.83pt on input line 458.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <19.66> on input line 458.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <13.76193> on input line 458.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <9.83> on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <13.76193> not avai
+lable
+(Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
+t line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 13.76193pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <9.83> not availabl
 e
 (Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
+t line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 12.1pt on input line 447.
-LaTeX Font Info:    Calculating math sizes for size <17.42> on input line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <17.42> not availa
+(Font)              scaled to size 9.83pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <19.66> not availa
+ble
+(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
+(Font)              scaled to size 19.66pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <13.76193> not ava
+ilable
+(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
+(Font)              scaled to size 13.76193pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <9.83> not availab
+le
+(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
+(Font)              scaled to size 9.83pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/b/n' in size <19.66> not availab
+le
+(Font)              Font shape `T1/FiraSans-LF/bold/n' tried instead on input l
+ine 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/bold/n' will be
+(Font)              scaled to size 19.66pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <16.38> not availab
+le
+(Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
+t line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 16.38pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <11.38> not availab
+le
+(Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
+t line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 11.38pt on input line 458.
+LaTeX Font Info:    Calculating math sizes for size <16.38> on input line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <16.38> not availa
 ble
 (Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
+ut line 458.
 LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 17.42pt on input line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <12.19394> not ava
+(Font)              scaled to size 16.38pt on input line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <11.46594> not ava
 ilable
 (Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
+ut line 458.
 LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 12.19394pt on input line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <8.70999> not avai
-lable
+(Font)              scaled to size 11.46594pt on input line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <8.19> not availab
+le
 (Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
+ut line 458.
 LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 8.70999pt on input line 447.
+(Font)              scaled to size 8.19pt on input line 458.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <17.42> on input line 447.
+(Font)              <16.38> on input line 458.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12.19394> on input line 447.
+(Font)              <11.46594> on input line 458.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8.70999> on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <12.19394> not avai
+(Font)              <8.19> on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <11.46594> not avai
 lable
 (Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
+t line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 12.19394pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <8.70999> not avail
+(Font)              scaled to size 11.46594pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <8.19> not availabl
+e
+(Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
+t line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 8.19pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <16.38> not availa
+ble
+(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
+(Font)              scaled to size 16.38pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <11.46594> not ava
+ilable
+(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
+(Font)              scaled to size 11.46594pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <8.19> not availab
+le
+(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
+(Font)              scaled to size 8.19pt on input line 458.
+LaTeX Font Info:    Calculating math sizes for size <11.38> on input line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <11.38> not availa
+ble
+(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 11.38pt on input line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <7.96596> not avai
+lable
+(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 7.96596pt on input line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <5.69> not availab
+le
+(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 5.69pt on input line 458.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <11.38> on input line 458.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7.96596> on input line 458.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5.69> on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <7.96596> not avail
 able
 (Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
+t line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 8.70999pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <17.42> not availa
-ble
-(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 17.42pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <12.19394> not ava
-ilable
-(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 12.19394pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <8.70999> not avai
-lable
-(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 8.70999pt on input line 447.
-LaTeX Font Info:    Calculating math sizes for size <12.1> on input line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <12.1> not availab
-le
-(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 12.1pt on input line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <8.46996> not avai
-lable
-(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 8.46996pt on input line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <6.05> not availab
-le
-(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 6.05pt on input line 447.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12.1> on input line 447.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8.46996> on input line 447.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6.05> on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <8.46996> not avail
-able
-(Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 8.46996pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <6.05> not availabl
+(Font)              scaled to size 7.96596pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <5.69> not availabl
 e
 (Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
+t line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 6.05pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <12.1> not availab
-le
+(Font)              scaled to size 5.69pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <11.38> not availa
+ble
 (Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
+ut line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 12.1pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <8.46996> not avai
+(Font)              scaled to size 11.38pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <7.96596> not avai
 lable
 (Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
+ut line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 8.46996pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <6.05> not availab
+(Font)              scaled to size 7.96596pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <5.69> not availab
 le
 (Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
+ut line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 6.05pt on input line 447.
+(Font)              scaled to size 5.69pt on input line 458.
 LaTeX Font Info:    Trying to load font information for T1+FiraMono-TOsF on inp
-ut line 447.
+ut line 458.
 
 (/usr/share/texlive/texmf-dist/tex/latex/fira/T1FiraMono-TOsF.fd
 File: T1FiraMono-TOsF.fd 2019/10/10 (autoinst) Font definitions for T1/FiraMono
 -TOsF.
 )
-LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/m/n' in size <20.9> not availa
-ble
-(Font)              Font shape `T1/FiraMono-TOsF/regular/n' tried instead on in
-put line 447.
-LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/regular/n' will be
-(Font)              scaled to size 18.80986pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/m/n' in size <17.42> not avail
+LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/m/n' in size <19.66> not avail
 able
 (Font)              Font shape `T1/FiraMono-TOsF/regular/n' tried instead on in
-put line 447.
+put line 458.
 LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/regular/n' will be
-(Font)              scaled to size 15.67789pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/b/n' in size <17.42> not availab
+(Font)              scaled to size 17.69388pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/m/n' in size <16.38> not avail
+able
+(Font)              Font shape `T1/FiraMono-TOsF/regular/n' tried instead on in
+put line 458.
+LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/regular/n' will be
+(Font)              scaled to size 14.7419pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/b/n' in size <16.38> not availab
 le
 (Font)              Font shape `T1/FiraSans-LF/bold/n' tried instead on input l
-ine 447.
+ine 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/bold/n' will be
-(Font)              scaled to size 17.42pt on input line 447.
-<../report/figs/gtk_part2_kij0.png, id=13, 1472.50125pt x 371.3875pt>
-File: ../report/figs/gtk_part2_kij0.png Graphic file (type png)
-<use ../report/figs/gtk_part2_kij0.png>
-Package pdftex.def Info: ../report/figs/gtk_part2_kij0.png  used on input line 
-447.
-(pdftex.def)             Requested size: 611.40579pt x 154.20793pt.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <14.52> not availab
+(Font)              scaled to size 16.38pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <13.65> not availab
 le
 (Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
+t line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 14.52pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/m/n' in size <14.52> not avail
-able
-(Font)              Font shape `T1/FiraMono-TOsF/regular/n' tried instead on in
-put line 447.
-LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/regular/n' will be
-(Font)              scaled to size 13.0679pt on input line 447.
-LaTeX Font Info:    Calculating math sizes for size <14.52> on input line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <14.52> not availa
-ble
-(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 14.52pt on input line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <10.16396> not ava
-ilable
-(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 10.16396pt on input line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <7.26> not availab
-le
-(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 7.26pt on input line 447.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.52> on input line 447.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.16396> on input line 447.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7.26> on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <10.16396> not avai
-lable
-(Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 10.16396pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <7.26> not availabl
-e
-(Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 7.26pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <14.52> not availa
-ble
-(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 14.52pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <10.16396> not ava
-ilable
-(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 10.16396pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <7.26> not availab
-le
-(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 7.26pt on input line 447.
+(Font)              scaled to size 13.65pt on input line 458.
 LaTeX Font Info:    Trying to load font information for TS1+FiraSans-LF on inpu
-t line 447.
+t line 458.
 
 (/usr/share/texlive/texmf-dist/tex/latex/fira/TS1FiraSans-LF.fd
 File: TS1FiraSans-LF.fd 2019/10/10 (autoinst) Font definitions for TS1/FiraSans
 -LF.
 )
-LaTeX Font Info:    Font shape `TS1/FiraSans-LF/m/n' in size <14.52> not availa
+LaTeX Font Info:    Font shape `TS1/FiraSans-LF/m/n' in size <13.65> not availa
 ble
 (Font)              Font shape `TS1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
+ut line 458.
 LaTeX Font Info:    Font shape `TS1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 14.52pt on input line 447.
-LaTeX Font Info:    Calculating math sizes for size <30.1> on input line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <30.1> not availab
-le
-(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 30.1pt on input line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <21.0699> not avai
-lable
-(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 21.0699pt on input line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <15.05> not availa
-ble
-(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 15.05pt on input line 447.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <30.1> on input line 447.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <21.0699> on input line 447.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <15.05> on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <21.0699> not avail
-able
-(Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 21.0699pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <15.05> not availab
-le
-(Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 15.05pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <30.1> not availab
-le
-(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 30.1pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <21.0699> not avai
-lable
-(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 21.0699pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <15.05> not availa
-ble
-(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
-ut line 447.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
-(Font)              scaled to size 15.05pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/b/n' in size <20.9> not availa
-ble
-(Font)              Font shape `T1/FiraMono-TOsF/bold/n' tried instead on input
- line 447.
-LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/bold/n' will be
-(Font)              scaled to size 18.80986pt on input line 447.
-LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/b/n' in size <17.42> not avail
+(Font)              scaled to size 13.65pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/b/n' in size <19.66> not avail
 able
 (Font)              Font shape `T1/FiraMono-TOsF/bold/n' tried instead on input
- line 447.
+ line 458.
 LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/bold/n' will be
-(Font)              scaled to size 15.67789pt on input line 447.
-Package pgfplots info on input line 447: Using 'lua backend=false' for axis: ym
+(Font)              scaled to size 17.69388pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/b/n' in size <16.38> not avail
+able
+(Font)              Font shape `T1/FiraMono-TOsF/bold/n' tried instead on input
+ line 458.
+LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/bold/n' will be
+(Font)              scaled to size 14.7419pt on input line 458.
+Package pgfplots info on input line 458: Using 'lua backend=false' for axis: ym
 ode=log unsupported (yet).
-Package pgfplots info on input line 447: Using 'lua backend=false' for axis: x 
+Package pgfplots info on input line 458: Using 'lua backend=false' for axis: x 
 coord trafo unsupported.
-LaTeX Font Info:    Font shape `T1/FiraSans-LF/b/n' in size <14.52> not availab
+LaTeX Font Info:    Calculating math sizes for size <13.65> on input line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <13.65> not availa
+ble
+(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 13.65pt on input line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <9.55495> not avai
+lable
+(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 9.55495pt on input line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/m/n' in size <6.825> not availa
+ble
+(Font)              Font shape `OT1/FiraSans-LF/regular/n' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `OT1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 6.825pt on input line 458.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <13.65> on input line 458.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <9.55495> on input line 458.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <6.825> on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <9.55495> not avail
+able
+(Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
+t line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 9.55495pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <6.825> not availab
+le
+(Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
+t line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
+(Font)              scaled to size 6.825pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <13.65> not availa
+ble
+(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
+(Font)              scaled to size 13.65pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <9.55495> not avai
+lable
+(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
+(Font)              scaled to size 9.55495pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/it' in size <6.825> not availa
+ble
+(Font)              Font shape `T1/FiraSans-LF/regular/it' tried instead on inp
+ut line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/it' will be
+(Font)              scaled to size 6.825pt on input line 458.
+LaTeX Font Info:    Font shape `T1/FiraSans-LF/b/n' in size <13.65> not availab
 le
 (Font)              Font shape `T1/FiraSans-LF/bold/n' tried instead on input l
-ine 447.
+ine 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/bold/n' will be
-(Font)              scaled to size 14.52pt on input line 447.
+(Font)              scaled to size 13.65pt on input line 458.
 
-Overfull \hbox (13.35776pt too wide) in paragraph at lines 447--447
+Overfull \hbox (9.18848pt too wide) in paragraph at lines 458--458
  [][] 
  []
 
-Package pgfplots info on input line 447: Using 'lua backend=false' for axis: xm
-ode=log unsupported (yet).
-Package pgfplots info on input line 447: Using 'lua backend=false' for axis: ym
-ode=log unsupported (yet).
-Package pgfplots info on input line 447: Using 'lua backend=false' for axis: st
+Package pgfplots info on input line 458: Using 'lua backend=false' for axis: st
 acked plots unsupported (yet).
-
-Overfull \hbox (2.76537pt too wide) in paragraph at lines 447--447
- [][] 
- []
-
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/m/n' in size <4> not available
 (Font)              Font shape `T1/FiraSans-LF/regular/n' tried instead on inpu
-t line 447.
+t line 458.
 LaTeX Font Info:    Font shape `T1/FiraSans-LF/regular/n' will be
-(Font)              scaled to size 4.0pt on input line 447.
+(Font)              scaled to size 4.0pt on input line 458.
 [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-di
@@ -1925,8 +1907,7 @@ st/fonts/enc/dvips/fira/fir_tz2nek.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-
 mathsy.enc}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/fira/fir_ugbesn.enc}{
 /usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texlive/texmf-dis
 t/fonts/enc/dvips/fira/fir_d4q673.enc}{/usr/share/texlive/texmf-dist/fonts/enc/
-dvips/fira/fir_d67aat.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc} <
-../report/figs/gtk_part2_kij0.png (PNG copy)>]
+dvips/fira/fir_d67aat.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}]
 \tf@nav=\write6
 \openout6 = `poster.nav'.
 
@@ -1945,11 +1926,11 @@ Package rerunfilecheck Info: File `poster.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 42195 strings out of 474222
- 1024649 string characters out of 5748734
- 2159975 words of memory out of 5000000
- 63661 multiletter control sequences out of 15000+600000
- 1442316 words of font info for 229 fonts, out of 8000000 for 9000
+ 42148 strings out of 474222
+ 1023667 string characters out of 5748734
+ 2142975 words of memory out of 5000000
+ 63615 multiletter control sequences out of 15000+600000
+ 1442437 words of font info for 229 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  128i,22n,123p,763b,2920s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/fira/FiraMono-Bold.pfb></us
@@ -1960,10 +1941,10 @@ ve/texmf-dist/fonts/type1/public/fira/FiraSans-Regular.pfb></usr/share/texmf/fo
 nts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi12.p
 fb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texlive/texmf
 -dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on poster.pdf (1 page, 300365 bytes).
+Output written on poster.pdf (1 page, 240708 bytes).
 PDF statistics:
- 82 PDF objects out of 1000 (max. 8388607)
+ 81 PDF objects out of 1000 (max. 8388607)
  51 compressed objects within 1 object stream
  3 named destinations out of 1000 (max. 500000)
- 48 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 43 words of extra memory for PDF output out of 10000 (max. 10000000)
 
