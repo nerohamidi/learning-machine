@@ -105,6 +105,29 @@ def attention_model():
               f'{N * N * 2 / 1024:,.0f} kB |')
 
 
+def lin_head(N):
+    return (N + 32) + 20 + 2 * (N + OVH_WS + 1) + 2   # measured 364 at N = 64
+
+
+def smx_head(N):
+    return ceil8(N) * (N + OVH_WS) + 3 * N * ceil8(N) + ceil8(N) * (N + OVH_OS)
+
+
+def attention_block_model():
+    """one ViT block (GEMMs on the faster dataflow per layer + 8 attention heads): linear vs softmax attention."""
+    print('\n### One ViT block (8 heads, D = 128, MLP 256): linear vs softmax attention\n')
+    print('| N | GEMM cycles (qkv, proj, fc1, fc2) | MACs/head softmax vs linear | block, linear | block, softmax |'
+          ' block speedup | attention share (linear / softmax) |')
+    print('|---|---|---|---|---|---|---|')
+    for N in (64, 256, 1024, 4096):
+        h = math.isqrt(N)
+        g = sum(min(ws(ci, co, h, 1)[0], os_(ci, co, h, 1)[0])
+                for ci, co in ((128, 184), (56, 128), (128, 256), (256, 128)))
+        L, S = g + 8 * lin_head(N), g + 8 * smx_head(N)
+        print(f'| {N} | {g:,} | {2 * N * N * 8:,} vs {2 * N * 8 * 8:,} ({N // 8}×) | {L:,} | {S:,} | {S / L:.2f}× | '
+              f'{800 * lin_head(N) / L:.1f}% / {800 * smx_head(N) / S:.1f}% |')
+
+
 if __name__ == '__main__':
     print('## Dataflow model: weight stationary vs output stationary (8x8 array, 4-bit)')
     vgg = [('conv1', 3, 64, 32, 3), ('conv2', 64, 64, 32, 3), ('conv3', 64, 128, 16, 3), ('conv4', 128, 128, 16, 3),
@@ -116,3 +139,4 @@ if __name__ == '__main__':
            ('fc2', 256, 128, 8, 1)]
     table('Tiny ViT, one block, one image (N = 64 tokens = 8×8 "pixels", 1×1 GEMMs)', vit)
     attention_model()
+    attention_block_model()

@@ -40,7 +40,7 @@
 \item \textbf{3.5 min talk} without interruption, then \textbf{0.5 min Q\&A}. The next team cuts us off at \textbf{4:00} (stopwatch in the front row).
 \item Course rules: skip general motivation (``low-power ML matters''), focus on the \textbf{+alpha}, explain the idea concisely and
       \textbf{prove its efficacy}, and end with a summary of (1) frequency, power, accuracy, (2) verification, (3) advantages and impact.
-\item Budget: about 150 words per minute, so the whole script is about 515 words and no turn goes above about 150. Every speaker points at their poster block while talking.
+\item Budget: about 150 words per minute, so the whole script is about 520 words and no turn goes above about 150. Every speaker points at their poster block while talking.
 \item Handoffs are one short sentence that names the next speaker. Never re-introduce the project after Turn 1.
 \end{itemize}
 
@@ -55,15 +55,15 @@ Six turns, four speakers. Nero and Justin each speak twice; nobody speaks twice 
 \midrule
 0:00--0:35 & Nero Hamidi  & title, banner, column 1 & The idea in one sentence, the verified baseline in two, the roadmap & $\sim$90 \\
 0:35--1:25 & Max Shi      & column 2 (A, When to switch) & WS$\rightleftarrows$OS switch and its proof: 5.2--7.3$\times$ cycles, 0.55$\times$ EDP & $\sim$125 \\
-1:25--1:55 & Nero Hamidi  & column 3, block B & How linear attention maps onto the array (three phases, the tricks) & $\sim$75 \\
-1:55--2:20 & Justin Song  & column 3, Scaling and accuracy & What it buys: 364 cycles/head, linear in $N$, 82.09\% vs.\ 83.31\% & $\sim$60 \\
+1:25--1:55 & Nero Hamidi  & column 3, block B & Why linear attention ($N$, not $N^2$), then how it maps onto the array & $\sim$75 \\
+1:55--2:20 & Justin Song  & column 3, What it buys & 8.9$\times$ cycles and 64$\times$ buffer per head; block 1.19$\times$ at 64 tokens, 4.2$\times$ at 1024; 82.09\% vs.\ 83.31\% & $\sim$60 \\
 2:20--3:05 & Tong Linghu  & column 4 (C), FPGA table & Zero-guard gating; summary part 1: frequency, power, accuracy & $\sim$110 \\
 3:05--3:30 & Justin Song  & Verification, Takeaways & Summary part 2: verification outcomes, advantages and impact; close & $\sim$60 \\
 3:30--4:00 & all          & --- & Q\&A, routed by topic (Section~\ref{sec:qa}); Nero moderates & \\
 \bottomrule
 \end{tabularx}
 \end{center}
-\textcolor{mute}{\small Total $\sim$515 words in 3:30, at most about 150 words per minute in any turn. Numbers take longer to say than to read, so rehearse with a stopwatch.
+\textcolor{mute}{\small Total $\sim$520 words in 3:30, at most about 150 words per minute in any turn. Numbers take longer to say than to read, so rehearse with a stopwatch.
 Swap names if someone built a different part; the timing stays the same.}
 
 \section{Script}
@@ -75,7 +75,7 @@ Swap names if someone built a different part; the timing stays the same.}
 between weight-stationary and output-stationary at run time.
 \cue{column 1} The required parts are done and verified first: a 4-bit VGG16 at 91.60\% runs bit-exactly on the array, and for
 video, sending 4-bit frame differences cuts cycles 1.57 times with zero error.
-On top of the switch we built three things: per-layer dataflow choice, a linear-attention transformer that needs both modes, and
+On top of the switch we built three things: per-layer dataflow choice, a transformer whose attention cost grows linearly with length, and
 zero-operand gating. Max will start with the switch.}
 
 \subsection{Turn 2, Max Shi (0:35--1:25)}
@@ -91,19 +91,19 @@ is cheaper in energy. Picking per layer gives 0.55 times the energy-delay produc
 
 \subsection{Turn 3, Nero Hamidi (1:25--1:55): how it works}
 \used{ch07_p25,ch07_p22,ch09_p10}
-\cue{equation and three phase boxes in block B}
-\say{Our small 4-bit vision transformer replaces softmax with ReLU linear attention, so each head needs only
-an 8-by-8 state. One head runs in three phases: build the state in OS mode, requantize it in the SFU, then apply it to the
-queries in WS mode. The drained OS rows are already the WS kernel words, so no transpose, and a constant-one lane computes the
-normalizer in the same pass. Justin: what it buys.}
+\cue{``Why'' paragraph and table in block B}
+\say{Softmax attention compares every token with every other, so its compute and memory grow with N squared. Linear attention
+swaps the exponential for a ReLU feature map, so all keys and values fold into one 8-by-8 state that every query then reads.
+\cue{three phase boxes} Our array builds that state in OS mode, requantizes it, then applies it to the queries in WS mode; the
+drained rows are already WS weights, so no transpose. Justin: what it buys.}
 
 \subsection{Turn 4, Justin Song (1:55--2:20): what it buys}
 \used{ch06_p06,ch06_p07}
 \cue{log plot}
-\say{A whole head takes 364 cycles, measured in RTL: nine times fewer than softmax on the same array, and it grows linearly with
-sequence length instead of quadratically, with a 128-byte state instead of an N-squared score matrix.
-\cue{accuracy bars} Accuracy is 82.09\% on the bit-exact hardware, versus 83.31\% for the softmax teacher. Tong will cover gating
-and our FPGA numbers.}
+\say{A head takes 364 cycles, measured in RTL: 8.9 times fewer than softmax on the same array, with a 128-byte state instead of
+an 8-kilobyte score matrix, and no exponent unit.
+\cue{block bars} At 64 tokens the matrix multiplies dominate, so a whole block gains 1.19 times; at 1024 tokens, 4.2 times.
+Accuracy: 82.09\% on hardware versus 83.31\% for softmax. Tong.}
 
 \subsection{Turn 5, Tong Linghu (2:20--3:05): gating and metrics}
 \used{ch09_p17,ch10_p03,ch10_p04,ch10_p05}
@@ -121,7 +121,7 @@ at 75.34 and 68.34. Accuracy is 91.60\% for the CNN and 82.09\% for the transfor
 \say{Verification: all 26 regression runs pass against PyTorch golden files, all 144 attention heads we tested are bit-exact,
 and injected bugs are caught.
 \cue{Takeaways} The impact: one bit on the same PE gives both dataflows, which brings VGG16's energy-delay to 0.55 times WS alone and
-makes attention exact and cheap on a CNN accelerator. Thank you, we're happy to take questions.}
+runs attention exactly, at a cost linear in sequence length. Thank you, we're happy to take questions.}
 
 \textcolor{mute}{\small Linear attention itself (Turns 3--4) is not from the slides: it follows LoLA and the papers it cites
 (Katharopoulos et al.\ 2020; LoLCATs). The slides cover the WS/OS mappings and PE accumulation it runs on.}
@@ -149,6 +149,15 @@ weight SRAM, an IFIFO and a 74-bit instruction instead of 53. \\
 Who decides the mode? & Max &
 Chosen per layer offline by the model, applied at run time by one instruction bit (\texttt{inst[53]}). \\
 \midrule
+What is the point of linear attention? & Nero &
+Softmax builds an $N{\times}N$ score matrix ($2N^2d$ MACs, $N^2$ buffer, exp unit). Linear attention regroups the sum so keys and values
+fold into a $d{\times}d$ state first ($2Nd^2$ MACs, 128\,B, a divider): $N/d = 8\times$ fewer MACs at $N{=}64$, and the gap grows with $N$. \\
+Why is the whole-block gain only 1.19$\times$? & Justin &
+At $N{=}64$ softmax attention is only 18\% of a block; the projections and MLP are GEMMs that grow with $N$ either way. Modelled: 1.74$\times$
+at 256 tokens, 4.2$\times$ at 1024, where softmax would take 77\% of the block and linear attention 2\%. \\
+How is this different from LoLA? & Nero &
+We use the linear attention LoLA builds on and its LoLCATs-style attention transfer. LoLA's own contribution, a sliding window plus a sparse
+cache of the key-value pairs the state recalls worst, is for long causal LLM contexts; we run plain non-causal linear attention at $N{=}64$. \\
 Does CIFAR-10 even need attention? & Justin &
 Honestly, not much: with attention removed the ViT gets 81.89\%. Our claim is that the mapping is exact and cheap; the gap to
 softmax grows with sequence length (845$\times$ fewer cycles at $N{=}4096$, modelled). \\
@@ -203,6 +212,8 @@ Power at Fmax (mW) & 462.96 & 588.95 & 429.78 \\
 Accuracy & 91.60\% (VGG16) & $Y_1$--$Y_3$ exact & 82.09\% (ViT) \\
 Verification & 0 mismatches & 0/1024 mismatched & 144/144 heads; 26/26 runs \\
 Key speedup & 1.9--2.0$\times$ (controller) & 1.57$\times$ (17,842 vs 28,081) & OS 5.2--7.3$\times$; 364 cyc/head \\
+Linear vs.\ softmax, per head & \multicolumn{3}{r}{8.9$\times$ fewer cycles (364 vs 3,256); 64$\times$ less buffer (128\,B vs 8\,kB)} \\
+Linear vs.\ softmax, whole ViT block & \multicolumn{3}{r}{1.19$\times$ at $N{=}64$; 1.74$\times$ at 256; 4.2$\times$ at 1024 (modelled)} \\
 \bottomrule
 \end{tabular}
 \end{center}

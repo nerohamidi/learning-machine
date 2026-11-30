@@ -101,7 +101,7 @@ that runs 4-bit CNNs, differential video and linear attention bit-exactly}\\[1.2
 \stat{5.2--7.3$\times$}{oscol}{fewer cycles in \OS\ than optimized \WS\ on the squeezed VGG16 layers (RTL)}\hfill
 \stat{0.55$\times$}{oscol}{energy\,$\times$\,delay on VGG16 when the dataflow is picked per layer}\hfill
 \stat{82.09\%}{grn}{CIFAR-10, 4-bit linear-attention ViT on the bit-exact hardware core}\hfill
-\stat{364}{grn}{cycles per attention head at $N{=}64$: $9\times$ fewer than softmax, linear in $N$}\hfill
+\stat{8.9$\times$}{grn}{fewer cycles per attention head than softmax (364 vs.\ 3256), 64$\times$ less buffer; cost linear in $N$}\hfill
 \stat{144/144}{navy}{attention heads bit-exact in RTL; 26/26 regression runs pass}
 \end{minipage}
 \end{center}
@@ -118,10 +118,10 @@ that runs 4-bit CNNs, differential video and linear attention bit-exactly}\\[1.2
 A systolic array\sld{Ch7:p12--20} is only useful if the whole chain (trained model $\to$ RTL datapath $\to$ controller) agrees to the last bit,
 and if its dataflow fits the layer. \textbf{Weight stationary (WS)} reuses a loaded kernel but pays a weight load and a
 psum round trip per tile; \textbf{output stationary (OS)} keeps the sum in the PE but must stream weights\sld{Ch7:p22--32}. Neither wins on
-every layer, and attention needs \emph{both} inside one layer.
+every layer, and softmax attention costs $N^2$ for $N$ tokens.
 \par\smallskip
 \textbf{Our idea:} make the dataflow a \emph{run-time bit} on the same PE, then use it for (A) per-layer dataflow choice,
-(B) linear attention, and (C) zero-operand gating.
+(B) linear attention ($N$, not $N^2$), and (C) zero-operand gating.
 \end{block}
 
 \begin{block}{Baseline: Parts 1 \& 2}
@@ -290,17 +290,31 @@ DRAM ($2.3$--$2.8\times$ WS energy). \textbf{Deep, narrow maps $\to$ \OS:} far f
 % ---------------------------------------------------------------- column 3
 \begin{column}{0.245\paperwidth}
 
-\begin{block}{\badge{B} Linear attention on the array}
-\bigidea{Linear attention is two matrix products that want \textbf{opposite dataflows}; the switch chains them with no transpose.}
-Tiny 4-bit ViT on CIFAR-10: $4{\times}4$ patches $\to$ $N{=}64$ tokens (= FIFO depth), 6 blocks, 8 heads,
-$d_{qk}{=}8$, $d_v{=}7$. Softmax is replaced by ReLU linear attention, so a head needs only an $8{\times}8$ state:
+\begin{block}{\badge{B} Linear attention: $O(N)$, not $O(N^2)$}
+\bigidea{Softmax attention compares every token with every other ($N^2$). Linear attention first folds all tokens into a fixed $8{\times}8$ \textbf{state}, then each query reads it ($N$).}
+Softmax needs an $N{\times}N$ score matrix plus $\exp$/max/sum over it. Replacing $\exp(q^{\top}k)$ by $\phi(q)^{\top}\phi(k)$ lets the sum regroup:
 \[
-o_i=\frac{\phi(q_i)^{\!\top} S}{\phi(q_i)^{\!\top} z},\qquad S=\sum_j \phi(k_j)\,v_j^{\top},\qquad z=\sum_j\phi(k_j)
+o_i=\frac{\phi(q_i)^{\!\top} S}{\phi(q_i)^{\!\top} z},\qquad S=\sum_j \phi(k_j)\,v_j^{\top},\qquad z=\sum_j\phi(k_j),\qquad \phi=\text{ReLU}
 \]
-with $\phi=\text{ReLU}$, so every operand is unsigned 4-bit.
+\par\smallskip
+{\centering\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+one head, $d{=}8$ & softmax & \textbf{linear (ours)} & gain \\
+\midrule
+MACs & $2N^2d$ & $2Nd^2$ & $N/d$ \\
+cycles, $N{=}64$ & $\approx$3256 & \textbf{364} (RTL) & \textbf{8.9$\times$} \\
+buffer & $N^2$ scores, 8\,kB & $8{\times}8$ state, 128\,B & \textbf{64$\times$} \\
+extra hardware & $\exp$, max, sum & 4-bit divider & \\
+ViT block, $N{=}64$ / 1024 & & & 1.19$\times$ / \textbf{4.2$\times$} \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+Tiny 4-bit ViT: $4{\times}4$ patches $\to$ $N{=}64$ tokens (= FIFO depth), 6 blocks, 8 heads, $d_{qk}{=}8$, $d_v{=}7$;
+ReLU makes every operand unsigned 4-bit. One head runs in three phases on the array:
 \par\medskip
 \centering
-\resizebox{0.98\linewidth}{!}{%
+\resizebox{0.85\linewidth}{!}{%
 \begin{tikzpicture}[font=\small, >={Stealth[length=9pt]}, line width=1.4pt,
   ph/.style={draw, rounded corners=6pt, minimum height=4.6cm, text width=5.6cm, align=center, inner sep=6pt}]
   \node[ph, draw=oscol, fill=oscol!12] (a) {\textbf{\textcolor{oscol}{A $\cdot$ OS}}\\ state $S=\phi(K)^{\!\top}[V\,|\,1]$\\ 64 reduction steps\\[3pt] \textbf{96 cyc}};
@@ -312,17 +326,16 @@ with $\phi=\text{ReLU}$, so every operand is unsigned 4-bit.
 \par\medskip\raggedright
 \begin{itemize}
 \item \textbf{No transpose.} A drained OS row of $S$ is already a WS kernel word for phase B: why one layer needs both modes.
-\item \textbf{Free normalizer.} A constant-1 value lane makes one PE row accumulate $z$ in the same pass.
-\item \textbf{Block floating point.} One shared exponent per head (OR-reduce during drain); it cancels in num/den.
+\item \textbf{Free normalizer.} A constant-1 value lane accumulates $z$ in the same pass; one shared exponent per head cancels in num/den.
 \item \textbf{4-step divider.} $\phi\ge0$ makes $o_i$ a convex mix of 4-bit $V$ rows, so the quotient needs only 4 bits.
 \end{itemize}
 \end{block}
 
-\begin{block}{Scaling and accuracy}
-\bigidea{Cost grows \textbf{linearly} in sequence length instead of quadratically, for about one point of accuracy.}
+\begin{block}{What it buys: scaling with sequence length}
+\bigidea{At 64 tokens attention is a small part of a block; the gap explodes as $N$ grows, for about one point of accuracy.}
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=0.93\linewidth, height=9cm, xmode=log, ymode=log, log basis x=2,
+\begin{axis}[width=0.93\linewidth, height=6.4cm, xmode=log, ymode=log, log basis x=2,
   xtick={64,256,1024,4096}, xticklabels={64,256,1024,4096}, xlabel={tokens $N$}, ylabel={cycles per head},
   label style={font=\small}, tick label style={font=\small}, axis lines*=left, grid=major, grid style={rule},
   legend style={at={(0.03,0.97)}, anchor=north west, draw=none, font=\small, fill=white}, legend cell align=left,
@@ -335,24 +348,28 @@ with $\phi=\text{ReLU}$, so every operand is unsigned 4-bit.
 \end{axis}
 \end{tikzpicture}
 \par\smallskip\raggedright\footnotesize
-$N{=}64$ measured; larger $N$ from the RTL-calibrated model. State buffer: 128\,B vs.\ an $N^2$ score matrix
-(8\,kB at $N{=}64$). WS-only / OS-only would need 796 / 716 cycles per head.
+Per head. $N{=}64$ measured; larger $N$ from the RTL-calibrated model.
 \par\medskip\centering\normalsize
 \begin{tikzpicture}
-\begin{axis}[xbar, width=0.6\linewidth, height=8.5cm, bar width=0.75cm, bar shift=0pt, xmin=50, xmax=88,
-  ymin=0.4, ymax=6.6, ytick={1,...,6},
-  yticklabels={\textbf{4-bit, bit-exact HW},4-bit QAT,fine-tune (float),attention transfer,linear swap (untrained),softmax teacher},
-  yticklabel style={font=\small}, axis x line=none, axis y line*=left, y axis line style={draw=none}, major tick length=0pt,
-  nodes near coords, nodes near coords style={font=\small, anchor=west},
-  point meta=explicit symbolic, title={\small ViT CIFAR-10 accuracy (\%) by training stage}]
-\addplot[fill=mute!50, draw=none] coordinates {(83.31,6)[83.31] (56.05,5)[56.05] (80.48,4)[80.48] (82.93,3)[82.93] (82.40,2)[82.40]};
-\addplot[fill=grn, draw=none] coordinates {(82.09,1)[\textbf{82.09}]};
+\begin{axis}[xbar stacked, width=0.86\linewidth, height=6.6cm, bar width=0.5cm, xmin=0, xmax=5.2,
+  ytick={1,2,3.5,4.5,6,7}, yticklabels={$N{=}1024$ softmax, linear, $N{=}256$ softmax, linear, $N{=}64$ softmax, linear},
+  yticklabel style={font=\small}, tick label style={font=\small}, axis x line*=bottom, axis y line*=left,
+  xlabel={\small cycles of one ViT block (linear $=1$)}, ymin=0.3, ymax=7.7,
+  legend style={at={(0.98,0.97)}, anchor=north east, draw=none, font=\small, fill=white}, legend cell align=left]
+\addplot[fill=mute!35, draw=none] coordinates {(0.984,1) (0.984,2) (0.984,3.5) (0.984,4.5) (0.976,6) (0.976,7)};
+\addplot[fill=oscol, draw=none] coordinates {(3.225,1) (0,2) (0.753,3.5) (0,4.5) (0.218,6) (0,7)};
+\addplot[fill=grn, draw=none] coordinates {(0,1) (0.016,2) (0,3.5) (0.016,4.5) (0,6) (0.024,7)};
+\legend{{GEMMs (qkv, proj, MLP)}, {softmax attention}, {linear attention}}
+\node[font=\small\bfseries, anchor=west] at (axis cs:4.25,1) {4.21$\times$};
+\node[font=\small\bfseries, anchor=west] at (axis cs:1.78,3.5) {1.74$\times$};
+\node[font=\small\bfseries, anchor=west] at (axis cs:1.24,6) {1.19$\times$};
 \end{axis}
 \end{tikzpicture}
 \par\smallskip\raggedright\footnotesize
-Attention transfer (LoLCATs-style, as in LoLA~[3,4]) trains only $W_q,W_k$ to mimic the softmax teacher; 4-bit QAT learns a PACT-style clipping scale\sld{Ch6:p6--7}.
-\textbf{Caveat:} with no attention the ViT still gets 81.89\%, so attention adds only $\sim$1\,pt here.
-The claim is an \emph{exact, cheap mapping}, not that CIFAR-10 needs attention.
+The projections and MLP grow with $N$ either way; softmax attention grows with $N^2$ and takes 18\% of a block at $N{=}64$,
+77\% at $N{=}1024$. Linear attention stays at ${\approx}2\%$.
+\textbf{Accuracy:} softmax 83.31\% $\to$ linear, untrained 56.05\% $\to$ attention transfer (LoLCATs-style, as in LoLA~[3,4]) 80.48\%
+$\to$ fine-tuned 82.93\% $\to$ \textbf{4-bit HW 82.09\%}. Caveat: with no attention the ViT still gets 81.89\%; we claim an \emph{exact, cheap mapping}, not that CIFAR-10 needs attention.
 \end{block}
 
 \end{column}
@@ -412,7 +429,7 @@ Golden files come from the trained PyTorch model (integer math, TF32 off)\sld{Ch
 \begin{alertblock}{Takeaways}
 \begin{enumerate}
 \item[\textbf{1}] Dataflow is a \textbf{per-layer} choice: neither WS nor OS wins everywhere, and one bit on the same PE gets both ($0.55\times$ EDP).
-\item[\textbf{2}] Linear attention needs \textbf{both modes inside one layer}; the switch removes the transpose between them (364 cyc/head, linear in $N$).
+\item[\textbf{2}] Linear attention makes attention \textbf{linear in $N$} (8.9$\times$ fewer cycles, 64$\times$ less buffer per head) and needs \textbf{both modes in one layer}.
 \item[\textbf{3}] Everything is \textbf{bit-exact} from PyTorch to RTL, and gating cuts up to 72\% of register enables for free.
 \end{enumerate}
 \end{alertblock}
