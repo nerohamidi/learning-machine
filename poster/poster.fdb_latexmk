@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796067063.90871 "poster.tex" "poster.pdf" "poster" 1796067065.36521 0
+["pdflatex"] 1796093778.83428 "poster.tex" "poster.pdf" "poster" 1796093780.59294 0
   "/etc/texmf/web2c/texmf.cnf" 1777881908.42043 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/fira/fir_d4q673.enc" 1570828436 2978 6d777d1174162fa94ff58f36782f4570 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/fira/fir_d67aat.enc" 1570828436 3385 21a7e8c8dac3c39de5acda2c56e7bd7e ""
@@ -314,10 +314,11 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1778221011.41881 5472669 54eaf61a88b6b7896ebd0dac973cb29c ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1778221049 8215938 ea9f400a5fc031477c2d970d908ea8bd ""
-  "poster.aux" 1796067065.22842 595 0c4a8a6d3317b7b34d7da3e30267e179 "pdflatex"
-  "poster.nav" 1796067065.22842 307 9e520c26371a1250ff9fc1fe87f9c655 "pdflatex"
-  "poster.out" 1796067064.64776 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "poster.tex" 1796067061.05843 25976 33fbd6f13d3fed92b16d43120615f0e1 ""
+  "poster.aux" 1796093780.45369 595 0c4a8a6d3317b7b34d7da3e30267e179 "pdflatex"
+  "poster.nav" 1796093780.45369 307 9e520c26371a1250ff9fc1fe87f9c655 "pdflatex"
+  "poster.out" 1796093779.63903 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "poster.tex" 1796093778.73841 26242 df0d5998c21c73e7133500e465acfe15 ""
+  "ucsd_seal.png" 1796093749.18725 414711 d73560f195695202ff65f60f94e474bb ""
   (generated)
   "poster.aux"
   "poster.log"
