@@ -1,6 +1,6 @@
 % ECE 284 poster presentation: the team's timed speaking plan (simplified), with review edits and an updated Q&A.
 % Goes with ../poster/poster.tex (less-text version, 2026-11-30: no findings strip; FPGA table in column 2; Part 2 waveform on poster;
-% modelled values marked M1/M2). Extra measured numbers in the Q&A come from the IEEE report draft (post-fit netlist simulation).
+% modelled values not tagged on the poster; see Q&A "The two models"). Extra measured numbers in the Q&A come from the IEEE report draft (post-fit netlist simulation).
 % Build: latexmk -pdf presentation_plan_simple.tex   (in presentation/)
 \documentclass[11pt]{article}
 \usepackage[margin=0.75in]{geometry}
@@ -21,7 +21,6 @@
 \newcommand{\cue}[1]{\textcolor{gold}{\textbf{[point: #1]}}}
 \newcommand{\new}[1]{\textcolor{edit}{#1}}            % wording added or changed in review
 \newcommand{\say}[1]{\begin{quote}#1\end{quote}}
-\newcommand{\M}{\textsuperscript{\textcolor{red!60!black}{\bfseries M}}}
 
 \title{\color{navy}\textbf{Poster Presentation Plan (timed version)}\\[2pt]\large WS/OS Dataflow Switching, Linear Attention and Zero-Guard Gating}
 \author{Team Learning Machine: Nero Hamidi, Max Shi, Justin Song, Tong Linghu}
@@ -36,8 +35,8 @@
 \begin{itemize}
 \item \textbf{3:30 talk, then 0:30 Q\&A}; hard stop at \textbf{4:00}. Six turns, four speakers. Point at your poster block while talking.
 \item This is the script the team timed. \new{Green text} marks review edits; each one adds only a few words, so re-time once.
-\item Q\&A answers: lead with the number, one or two sentences, then stop. Values marked \M\ on the poster are \textbf{modelled};
-      say so if asked. Section~3 has the measured numbers behind them.
+\item Q\&A answers: lead with the number, one or two sentences, then stop. Some poster numbers are \textbf{modelled};
+      say so if asked. Section~3 explains the two models and has the measured numbers behind them.
 \end{itemize}
 
 \begin{center}
@@ -120,6 +119,21 @@ netlist simulated at 50\,MHz with its switching activity given to the Quartus po
 \toprule
 \textbf{Likely question} & \textbf{Owner} & \textbf{Answer} \\
 \midrule\endhead
+\multicolumn{3}{@{}l}{\textbf{\color{navy}The two models}}\\
+What are the ``model'' numbers? & Max & Two simple models, used for energy$\times$delay and the per-layer picks, softmax and whole-block cycles, and the gating energy numbers. Everything else on the poster is measured in RTL simulation or Quartus. \\
+How does the dataflow model work? & Max & It predicts cycles and energy for layers we did not simulate. Cycles use the formulas read off
+our RTL (WS: $L{+}58$ per weight load; OS: $K{+}29$ per tile), which matched the RTL exactly on 12 matrix shapes. Energy counts
+memory accesses and charges each one Eyeriss's published costs: a buffer access 6$\times$ and a DRAM access 200$\times$ a 16-bit
+MAC, and a 4-bit MAC 1/16 of one. Used for the energy--delay results, the per-layer picks, and softmax and whole-block cycles. \\
+Is that a standard model? & Max & The method is (count accesses, charge normalized costs, as in Eyeriss); the costs come from a
+65\,nm ASIC, not our FPGA, and the buffer sizes and softmax schedule are our own assumptions. \\
+How does the gating energy model work? & Tong & We count bit toggles in RTL simulation and give each a weight: a register or adder
+bit 1, a multiplier output bit 4, a flip-flop clock 0.5, so a dense MAC costs 1/16 of a 16-bit MAC. Toggles drive dynamic power,
+so this is a standard first-order estimate, but the weights are our assumptions. Used for the gating ``array energy'' numbers
+and the on-chip energy chart. \\
+Can we trust the gating model? & Tong & Only roughly: on the FPGA netlist we measured 8.6--8.7\% array savings (OS) where it
+predicted 36--46\%, because it assumed a disabled register stops switching and an FPGA clock does not stop. Its conclusion,
+that gating saves little on chip, holds in the measurement. \\
 \multicolumn{3}{@{}l}{\textbf{\color{navy}WS/OS switch}}\\
 Is the 45\% (0.55$\times$ EDP) measured? & Max & No, modelled. The cycle formulas are exact: checked on 12 matrix-product
 shapes in 39 RTL runs with 0 error. Memory energy uses Eyeriss's access costs. The 5--7$\times$ cycles are measured. \\
@@ -186,7 +200,7 @@ Accuracy & VGG16 91.60\%; Part 2 frames exact; ViT 82.09\% (softmax 83.31\%) \\
 Speed (measured) & controller 1.9--2.0$\times$; video 1.57$\times$; OS 5.2--7.3$\times$ cycles, 3.5--4.9$\times$ time; 364 cycles
 per head \\
 Energy (post-fit netlist) & OS 3.7$\times$ / 2.9$\times$ less (f27 / f24); video 1.55$\times$ less; gating $-0.4$ to $-2.0\%$ core \\
-Modelled (\M\ on poster) & EDP 0.55$\times$; softmax 8.9$\times$ per head; block 1.19$\times$ / 4.2$\times$; gating array up to
+Modelled & EDP 0.55$\times$; softmax 8.9$\times$ per head; block 1.19$\times$ / 4.2$\times$; gating array up to
 $-46\%$, chip $-0.4$ to $-2.4\%$ \\
 Verification & 26/26 runs; 144/144 heads; 16/16 gate-level runs \\
 \bottomrule

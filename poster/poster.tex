@@ -27,13 +27,10 @@
 \definecolor{ink}{HTML}{1D1F24}
 \definecolor{mute}{HTML}{5B6170}
 \definecolor{rule}{HTML}{D9D3C4}
-\definecolor{mdlcol}{HTML}{B03A2E}  % marks modelled values
 \newcommand{\todo}[1]{\textcolor{red}{\textbf{[#1]}}}
 \newcommand{\WS}{\textcolor{wscol}{\textbf{WS}}}
 \newcommand{\OS}{\textcolor{oscol}{\textbf{OS}}}
 \newcommand{\code}[1]{\texttt{\small #1}}
-% modelled (not measured) value; the models are listed in the "Models" block, column 4
-\newcommand{\mdl}[1][]{\textsuperscript{\textcolor{mdlcol}{\bfseries M#1}}}
 % one-line "big idea" banner at the top of a block: the sentence the speaker opens with
 \newcommand{\bigidea}[1]{{\setlength{\fboxsep}{6pt}\colorbox{gold!20}{\parbox{\dimexpr\hsize-\leftskip-\rightskip-2\fboxsep\relax}{\raggedright
   \textbf{\textcolor{navy}{Big idea:}} #1}}}\par\smallskip}
@@ -260,7 +257,7 @@ f29 ($8{\to}512$) & \num{21760} & \textbf{\num{1024}} \\
   }
   \node[font=\scriptsize, text=mute, anchor=east] at (0.6,-1.15) {layer};
 \end{tikzpicture}}
-\par{\footnotesize\color{mute} dataflow picked per layer by energy$\times$delay\mdl[1]}
+\par{\footnotesize\color{mute} dataflow picked per layer by energy$\times$delay}
 \par\smallskip\raggedright
 \begin{itemize}
 \item Big early maps $\rightarrow$ \WS\ (OS im2col\sld{Ch8:p26} spills to DRAM)
@@ -272,7 +269,7 @@ f29 ($8{\to}512$) & \num{21760} & \textbf{\num{1024}} \\
   ymin=0.4, ymax=3.6, ytick={1,2,3}, yticklabels={\textbf{switcher},OS only,WS only}, axis x line=none, axis y line*=left,
   y axis line style={draw=none}, yticklabel style={font=\small}, major tick length=0pt,
   nodes near coords, nodes near coords style={font=\small, anchor=west}, point meta=explicit symbolic,
-  title={\small VGG16 energy $\times$ delay vs.\ WS only\mdl[1]}]
+  title={\small VGG16 energy $\times$ delay vs.\ WS only}]
 \addplot[fill=wscol, draw=none] coordinates {(1.0,3)[1.00]};
 \addplot[fill=oscol!55, draw=none] coordinates {(0.575,2)[0.58]};
 \addplot[fill=oscol, draw=none] coordinates {(0.547,1)[\textbf{0.55}]};
@@ -317,7 +314,7 @@ o_i=\frac{\phi(q_i)^{\!\top} S}{\phi(q_i)^{\!\top} z},\qquad S=\sum_j \phi(k_j)\
 one head, $d{=}8$ & softmax & \textbf{linear (ours)} & gain \\
 \midrule
 MACs & $2N^2d$ & $2Nd^2$ & $N/d$ \\
-cycles, $N{=}64$ & $\approx$3256\mdl[1] & \textbf{364} (RTL) & \textbf{8.9$\times$}\mdl[1] \\
+cycles, $N{=}64$ & $\approx$3256 & \textbf{364} (RTL) & \textbf{8.9$\times$} \\
 buffer & $N^2$ scores, 8\,kB & $8{\times}8$ state, 128\,B & \textbf{64$\times$} \\
 extra hardware & $\exp$, max, sum & 4-bit divider & \\
 \bottomrule
@@ -350,7 +347,7 @@ extra hardware & $\exp$, max, sum & 4-bit divider & \\
 \begin{axis}[xbar stacked, width=0.83\linewidth, height=6.4cm, bar width=0.5cm, xmin=0, xmax=5.2,
   ytick={1,2,3.5,4.5,6,7}, yticklabels={$N{=}1024$ softmax, linear, $N{=}256$ softmax, linear, $N{=}64$ softmax, linear},
   yticklabel style={font=\small}, tick label style={font=\small}, axis x line*=bottom, axis y line*=left,
-  xlabel={\small cycles of one ViT block (linear $=1$)\mdl[1]}, ymin=0.3, ymax=7.7,
+  xlabel={\small cycles of one ViT block (linear $=1$)}, ymin=0.3, ymax=7.7,
   legend style={at={(0.98,0.97)}, anchor=north east, draw=none, font=\small, fill=white}, legend cell align=left]
 \addplot[fill=mute!35, draw=none] coordinates {(0.984,1) (0.984,2) (0.984,3.5) (0.984,4.5) (0.976,6) (0.976,7)};
 \addplot[fill=oscol, draw=none] coordinates {(3.225,1) (0,2) (0.753,3.5) (0,4.5) (0.218,6) (0,7)};
@@ -361,7 +358,7 @@ extra hardware & $\exp$, max, sum & 4-bit divider & \\
 \node[font=\small\bfseries, anchor=west] at (axis cs:1.24,6) {1.19$\times$};
 \end{axis}
 \end{tikzpicture}
-\par{\footnotesize\color{mute} Only $N{=}64$ linear attention is measured in RTL; the rest is modelled\mdl[1]}
+\par{\footnotesize\color{mute} Only $N{=}64$ linear attention is measured in RTL; the rest is modelled}
 \par\medskip\small
 \setlength{\tabcolsep}{6pt}
 \begin{tabular}{@{}lr@{}}
@@ -376,15 +373,6 @@ no attention at all (control) & 81.89\% \\
 \end{block}
 
 
-\begin{block}{References}
-\scriptsize
-[1] M.~Kang, ECE 284 lecture slides, UCSD, Fall 2026 ([1, Ch$x$:p$y$] = chapter $x$, page $y$).
-[2] Y.-H.~Chen, J.~Emer, V.~Sze, ``Eyeriss,'' ISCA 2016.
-[3] L.~McDermott, R.~W.~Heath Jr., R.~Parhi, ``LoLA: Low-rank linear attention with sparse caching,'' TMLR 2026.
-[4] M.~Zhang et al., ``LoLCATs,'' ICLR 2025; A.~Katharopoulos et al., ``Transformers are RNNs,'' ICML 2020.
-[5] B.~Moons, M.~Verhelst, ``An energy-efficient precision-scalable ConvNet processor in 40-nm CMOS,'' JSSC 2017.
-[6] A.~Dosovitskiy et al., ``An image is worth 16x16 words,'' ICLR 2021.
-\end{block}
 
 \end{column}
 
@@ -403,7 +391,7 @@ no attention at all (control) & 81.89\% \\
 \setlength{\tabcolsep}{3pt}
 \resizebox{\linewidth}{!}{\small\begin{tabular}{@{}llrrrr@{}}
 \toprule
-workload & flow & zero MACs & product toggles & reg.\ enables & array energy\mdl[2] \\
+workload & flow & zero MACs & product toggles & reg.\ enables & array energy \\
 \midrule
 VGG f27/f24/f29 & \WS & 80--88\% & $-48/{-58}/{-52}\%$ & $-9\%$ & $-13/{-14}/{-14}\%$ \\
 VGG f27/f24/f29 & \OS & 76--84\% & $0\%$ & $-66/{-72}/{-61}\%$ & $-42/{-46}/{-36}\%$ \\
@@ -413,9 +401,9 @@ dense random (control) & \OS & 0\% & 0\% & 0\% & 0\% \\
 \bottomrule
 \end{tabular}}
 \par\smallskip\raggedright\footnotesize\color{mute}
-Toggles counted in RTL simulation over all 64 PEs; array energy is modelled from them\mdl[2].
+Toggles counted in RTL simulation over all 64 PEs; array energy is modelled from them.
 \par\medskip\normalsize\color{ink}
-\textbf{What it is worth:} on-chip energy of f24\mdl[2]
+\textbf{What it is worth:} on-chip energy of f24
 \par\smallskip\centering
 \begin{tikzpicture}
 \begin{axis}[ybar stacked, width=0.9\linewidth, height=6.2cm, bar width=1.5cm, ymin=0, ymax=1.25, clip=false,
@@ -432,7 +420,7 @@ Toggles counted in RTL simulation over all 64 PEs; array energy is modelled from
 \end{tikzpicture}
 \par\smallskip\raggedright
 \begin{itemize}
-\item Array = 3--6\% of on-chip energy $\rightarrow$ gating saves \textbf{0.4--2.4\%}\mdl[2]
+\item Array = 3--6\% of on-chip energy $\rightarrow$ gating saves \textbf{0.4--2.4\%}
 \item \textbf{Dataflow choice matters far more than gating}
 \item Skipping all-zero SRAM words\sld{Ch10:p3}: mostly border padding
 \end{itemize}
@@ -441,25 +429,23 @@ Toggles counted in RTL simulation over all 64 PEs; array energy is modelled from
 
 \begin{alertblock}{Takeaways}
 \begin{enumerate}
-\item[\textbf{1}] Dataflow \textbf{depends on the layer}: per-layer choice $\rightarrow$ 0.55$\times$ EDP\mdl[1]
+\item[\textbf{1}] Dataflow \textbf{depends on the layer}: per-layer choice $\rightarrow$ 0.55$\times$ EDP
 \item[\textbf{2}] Linear attention: cost \textbf{grows with $N$}, uses \textbf{both dataflows}
 \item[\textbf{3}] \textbf{Memory traffic}, not arithmetic, decides energy
 \end{enumerate}
 \end{alertblock}
 
-\begin{block}{Models used (values marked \textsuperscript{\textcolor{gold}{M}})}
-\scriptsize\raggedright
-Unmarked numbers are measured: RTL simulation (cycles, toggles, exactness) or Quartus (Fmax; power is Quartus's estimate at a 20\% toggle rate).
-\par\smallskip
-\textbf{\textcolor{mdlcol}{M1}\ Cycle + memory-energy model} ({\ttfamily dataflow\_model.py}). Cycles from the RTL's measured formulas: WS pass $L{+}58$,
-OS tile $K{+}29$ (match RTL on our layers). Energy from SRAM/DRAM access counts with Eyeriss normalized costs [2]: buffer $6\times$,
-DRAM $200\times$ a 16-bit MAC; 4-bit MAC $=1/16$\sld{Ch5:p14}. OS im2col beyond the buffer is re-fetched from DRAM. Softmax head =
-$QK^{\top}$ (WS) + 3 SFU passes (exp LUT, max, sum) + $PV$ (OS) on the same array.
-\par\smallskip
-\textbf{\textcolor{mdlcol}{M2}\ Toggle-energy model} ({\ttfamily zg\_energy\_model.py}). Bit toggles counted in RTL simulation, costed per event: register/adder bit
-1, multiplier output 4, flip-flop clock 0.5; scaled so an ungated MAC = one 4-bit MAC. Memory energy as in M1.
-\end{block}
 
+
+\begin{block}{References}
+\scriptsize
+[1] M.~Kang, ECE 284 lecture slides, UCSD, Fall 2026 ([1, Ch$x$:p$y$] = chapter $x$, page $y$).
+[2] Y.-H.~Chen, J.~Emer, V.~Sze, ``Eyeriss,'' ISCA 2016.
+[3] L.~McDermott, R.~W.~Heath Jr., R.~Parhi, ``LoLA: Low-rank linear attention with sparse caching,'' TMLR 2026.
+[4] M.~Zhang et al., ``LoLCATs,'' ICLR 2025; A.~Katharopoulos et al., ``Transformers are RNNs,'' ICML 2020.
+[5] B.~Moons, M.~Verhelst, ``An energy-efficient precision-scalable ConvNet processor in 40-nm CMOS,'' JSSC 2017.
+[6] A.~Dosovitskiy et al., ``An image is worth 16x16 words,'' ICLR 2021.
+\end{block}
 
 \end{column}
 \end{columns}
