@@ -225,6 +225,9 @@ INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/fira/FiraSans-Regular-lf-t1.
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/fira/FiraSans-Regular-lf-t1--base.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/fira/FiraSans-Bold-lf-t1.vf
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/fira/FiraSans-Bold-lf-t1--base.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/fira/FiraSans-Italic-lf-t1.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/fira/FiraSans-Italic-lf-t1.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/fira/FiraSans-Italic-lf-t1--base.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/fira/FiraSans-Regular-lf-ts1.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/fira/FiraSans-Regular-lf-ts1.vf
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/fira/FiraSans-Regular-lf-ts1--base.tfm
@@ -232,8 +235,9 @@ INPUT presentation_plan_simple.aux
 INPUT ./presentation_plan_simple.out
 INPUT ./presentation_plan_simple.out
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/fira/FiraSans-Bold.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/fira/FiraSans-Italic.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/fira/FiraSans-Regular.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb
-INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb

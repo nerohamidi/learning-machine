@@ -13,14 +13,12 @@
 \definecolor{navy}{HTML}{182B49}
 \definecolor{gold}{HTML}{C69214}
 \definecolor{mute}{HTML}{5B6170}
-\definecolor{edit}{HTML}{1F7A5C}
 \titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\large\bfseries\color{navy}}{}{0em}{}
 \titlespacing*{\subsection}{0pt}{1.0em}{0.2em}
 \setlist{nosep,leftmargin=1.3em}
 \setlength{\parindent}{0pt}\setlength{\parskip}{0.45em}
 \newcommand{\cue}[1]{\textcolor{gold}{\textbf{[point: #1]}}}
-\newcommand{\new}[1]{\textcolor{edit}{#1}}            % wording added or changed in review
 \newcommand{\say}[1]{\begin{quote}#1\end{quote}}
 
 \title{\color{navy}\textbf{Poster Presentation Plan (timed version)}\\[2pt]\large WS/OS Dataflow Switching, Linear Attention and Zero-Guard Gating}
@@ -35,9 +33,9 @@
 \section{Format}
 \begin{itemize}
 \item \textbf{3:30 talk, then 0:30 Q\&A}; hard stop at \textbf{4:00}. Six turns, four speakers. Point at your poster block while talking.
-\item This is the script the team timed. \new{Green text} marks review edits; each one adds only a few words, so re-time once.
+\item This is the script the team timed.
 \item Q\&A answers: lead with the number, one or two sentences, then stop. Some poster numbers are \textbf{modelled};
-      say so if asked. Section~3 is a one-glance cheat sheet.
+      say so if asked. Section~3 is the Q\&A cheat sheet.
 \end{itemize}
 
 \begin{center}
@@ -61,48 +59,40 @@
 \subsection{Turn 1 --- Nero}
 \cue{title}
 \say{Hi, I'm Nero, and we're Learning Machine. Our group focused on three things: a switcher between weight-stationary and
-output-stationary dataflow, mapping linear attention onto the hardware, and zero-guard gating. \new{Max.}}
+output-stationary dataflow, mapping linear attention onto the hardware, and zero-guard gating.}
 
 \subsection{Turn 2 --- Max}
 \cue{block A, PE diagram}
 \begin{itemize}
 \item Weight-stationary mode: the weight stays in the PE, partial sums flow through the wires.
-\item Output-stationary mode is the other way around: the sum stays in the PE \new{and the weight travels on the idle psum wires}.
+\item Output-stationary mode is the other way around: the sum stays in the PE.
 \item We swap between them with one instruction bit.
-\item \cue{bar chart} Output stationary is 5--7$\times$ faster than weight stationary \new{on our small VGG layers, measured in RTL}.
-\item \cue{layer strip} But on wide \new{early} layers, output-stationary activations overflow the buffer and need more memory
-      accesses, so output stationary is worse for energy \new{there}.
-\item \cue{EDP bars} Switching between the two \new{per layer} gives about half the energy--delay product of weight stationary alone.
-      \new{Nero.}
+\item \cue{bar chart} Output stationary is 5--7$\times$ faster than weight stationary.
+\item \cue{layer strip} But on wide layers, output-stationary activations overflow the buffer and need more memory
+      accesses, so output stationary is worse for energy.
+\item \cue{EDP bars} Switching between the two gives about half the energy--delay product of weight stationary alone.
 \end{itemize}
 
 \subsection{Turn 3 --- Nero}
 \cue{block B}
-\say{What is linear attention in this project? \new{Softmax attention compares every token with every other token, so its cost grows
-with $N$ squared; linear attention folds all tokens into one small state first, so it grows with $N$.} We compare linear attention
+\say{What is linear attention in this project? We compare linear attention
 with standard softmax attention in a ViT, a vision transformer. A softmax ``teacher'' reaches a certain test accuracy. The linear,
 ReLU-based version has poor accuracy when simply dropped in, so we train it to mimic the softmax outputs. That way we get attention
-in a much more computationally efficient way. \new{Justin.}}
-{\small\color{mute} The green sentence (+32 words) gives Turn 4's table its ``why''. Drop it if the turn runs long.}
+in a much more computationally efficient way.}
 
 \subsection{Turn 4 --- Justin}
 \cue{comparison table in block B}
-\say{Here, one attention head takes 364 cycles in our RTL, which is 8.9 times fewer than softmax would need on the same array
-\new{by our model}. It also needs far less memory: a 128-byte state instead of an 8-kilobyte score table.
+\say{Here, one attention head takes 364 cycles in our RTL, which is 8.9 times fewer than softmax would need on the same array. It also needs far less memory: a 128-byte state instead of an 8-kilobyte score table.
 \cue{What it buys: block bars} Across a whole transformer block, the gain at 64 tokens is small, about 1.2 times, but at 1,024
 tokens it grows to 4.2 times. The accuracy stays close: 82.09\% on the hardware versus 83.31\% for softmax. Over to Tong.}
 
 \subsection{Turn 5 --- Tong}
 \cue{block C}
-\say{In \new{our} VGG layers, about 80 percent of multiplications have a zero \new{operand}, so we \new{added} gating. In OS we feed
-a real zero and don't clock the accumulator. \cue{array-energy column} \new{Our model says the array saves up to 46 percent; measured
-on the FPGA netlist it is about 9 percent, because an FPGA clock enable doesn't stop the clock.} And memory costs more than
+\say{In VGG layers, about 80 percent of multiplications have a zero, so we use gating. In OS we feed
+a real zero and don't clock the accumulator. \cue{array-energy column} And memory costs more than
 arithmetic, so the chip saves under 2.5 percent.
-\cue{FPGA table, \new{column 2}} On the Cyclone IV FPGA the final design runs at 50.3 megahertz and 429.8 milliwatts; Parts 1 and 2
+\cue{FPGA table, column 2} On the Cyclone IV FPGA the final design runs at 50.3 megahertz and 429.8 milliwatts; Parts 1 and 2
 at 75.3 and 68.3. Accuracy is 91.60\% for the CNN and 82.1\% for the transformer. Justin.}
-{\small\color{mute} Why the change: the 46\% is modelled, and we have since measured 8.6--8.7\% (OS) on the post-fit netlist. The
-conclusion is the same (gating saves little; dataflow matters more), but a judge who asks ``is that measured?'' should hear the
-measured number from us first.}
 
 \subsection{Turn 6 --- Justin}
 \cue{Verification block, column 1}
@@ -112,65 +102,140 @@ cuts energy times delay by 45 percent. Second, linear attention grows with $N$ i
 decides the chip's energy. Thank you, we're happy to take questions.}
 
 \section{Q\&A cheat sheet}
-Say the \textbf{bold} part first, then stop. Owner answers; anyone may add one sentence.
-\textbf{M} = modelled; everything else is measured (RTL simulation, Quartus, or the post-fit FPGA netlist simulated at 50\,MHz).
+How to use this: find the question, say the \textbf{bold} sentence first, and stop there unless they want more. The rest of the
+answer is there if they follow up. The owner answers; anyone may add one sentence.
 
-\newcommand{\grp}[1]{\multicolumn{3}{@{}>{\columncolor{gold!18}}l@{}}{\rule{0pt}{1.1em}\textbf{\color{navy}#1}}\\}
-\renewcommand{\arraystretch}{1.18}\small
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth} >{\centering\arraybackslash}p{0.06\linewidth} >{\raggedright\arraybackslash}p{0.65\linewidth}@{}}
+Most numbers are \emph{measured} (RTL simulation, Quartus, or the post-fit FPGA netlist simulated at 50\,MHz). A few come from our
+models; those are marked \textbf{(modelled)}, and it is fine to say so.
+
+\newcommand{\grp}[1]{\multicolumn{3}{@{}>{\columncolor{gold!18}}l@{}}{\rule{0pt}{1.2em}\textbf{\color{navy}#1}}\\[2pt]}
+\renewcommand{\arraystretch}{1.3}\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth} >{\centering\arraybackslash}p{0.06\linewidth} >{\raggedright\arraybackslash}p{0.64\linewidth}@{}}
 \toprule
 \textbf{If they ask\ldots} & \textbf{Who} & \textbf{Say} \\
 \midrule\endhead
+%
 \grp{How we got the numbers}
-How did you count cycles (the 364)? & Justin & \textbf{A cycle counter in the testbench.} The testbench drives the chip one clock
-at a time, a counter goes up every clock, and we read it at the start and end of each phase:
-96 + 20 + 248 = \textbf{364}. Same for every head (fixed schedule), on-chip only, and the outputs are checked bit for bit. \\
-Why 96 / 20 / 248? & Nero & \textbf{Load, compute, drain in each phase.} A (OS): 64 tokens in, about 16 cycles to finish, 8 rows out = 96.
-R: 2 nibbles $\times$ 8 rows = 20. B (WS): 2 passes (high and low nibble) of about 122 each, plus the divider = 248. \\
-Which numbers are modelled? & Max & \textbf{EDP 0.55$\times$, softmax cycles, the block bars, gating energy.} Cycles, accuracy and
-FPGA numbers are measured. \\
-How does the dataflow model work? & Max & \textbf{Our RTL cycle formulas plus Eyeriss energy costs.} WS $= L{+}58$, OS $= K{+}29$;
-exact on 39 RTL runs. Energy = memory accesses $\times$ cost (buffer 6$\times$, DRAM 200$\times$ a MAC). \\
-How does the gating model work? & Tong & \textbf{Counts bit toggles in RTL, weighted by our guesses.} It overestimates: predicted
-36--46\%, measured about 9\% (the FPGA clock keeps running). Same conclusion: gating saves little. \\
+How did you count the cycles, like the 364? & Justin &
+\textbf{With a cycle counter in our Verilog testbench.} The testbench drives the chip one clock at a time, and a counter goes up
+by one every clock. We read the counter when each phase starts and ends: phase A takes 96 cycles, the requantizer 20, and phase B
+248, so 364 in total. Every head takes exactly the same number, because the schedule never depends on the data. It counts on-chip
+work only (not loading from DRAM), and the outputs of those same runs are checked bit for bit. \\
+Where do the 96, 20 and 248 come from? & Nero &
+\textbf{Each phase loads data, computes, then drains the results.}
+Phase A: 64 tokens stream in, about 16 more cycles for the last sums to finish, then 8 rows drain out (96).
+Requantizer: 8 rows, done twice, once per 4-bit half (20).
+Phase B: two passes of about 122 cycles each (one per 4-bit half of the state), plus the divider (248). \\
+Which numbers are modelled? & Max &
+\textbf{The energy--delay result (0.55$\times$), the softmax cycle counts, the ``What it buys'' bars, and the gating energy.}
+Everything else (cycles, accuracy, all FPGA numbers) is measured. \\
+How does the dataflow model work? & Max &
+\textbf{It uses the cycle formulas from our RTL plus Eyeriss's energy costs.} A weight-stationary pass takes $L{+}58$ cycles and
+an output-stationary tile takes $K{+}29$; we checked these against 39 RTL runs and they were exact. For energy it counts memory
+accesses and charges each one the published Eyeriss cost: a buffer access is about 6$\times$ a multiply--add, a DRAM access about
+200$\times$. \\
+How does the gating model work? & Tong &
+\textbf{It counts bit flips in RTL simulation and weights them with our own estimates.} It turned out to overestimate: it predicted
+36--46\% array savings, but the FPGA netlist measurement gives about 9\%, because the FPGA clock keeps running. The conclusion is
+the same either way: gating saves little. \\
+%
 \grp{WS/OS switch}
-Is 0.55$\times$ EDP measured? & Max & \textbf{No, modelled.} The 5--7$\times$ fewer cycles are measured. \\
-Slower clock, still faster? & Max & \textbf{Yes, 3.5--4.9$\times$ in time} (OS at 50\,MHz vs.\ WS at 75\,MHz). f24 with im2col loads: 1.7$\times$. \\
-Is OS better in energy? & Max & \textbf{On narrow layers, 3.7$\times$ / 2.9$\times$ less} (f27 / f24). Wide early layers: no, inputs
-spill to DRAM (M). \\
-Why not OS everywhere? & Max & \textbf{OS-only uses about 2$\times$ the energy.} Switching: 0.55$\times$ EDP at 1.56$\times$ energy (M). \\
-What does the switch cost? & Max & \textbf{+6,198 LEs (29\%), +2,473 registers, clock $-$4\%.} With the bit at 0, Parts 1 and 2
-run cycle-identical. \\
-Who picks the mode? & Max & \textbf{The model, offline, per layer;} one instruction bit applies it at run time. \\
-\grp{Linear attention}
-How does a head map? & Nero & \textbf{OS builds the state, SFU requantizes, WS applies it and divides.} The OS output is already
-a WS weight word: no transpose. \\
-Is 8.9$\times$ measured? & Justin & \textbf{The 364 is; softmax is partly modelled} (no exp unit). Its two matrix products alone take
-1,720 cycles in RTL, so at least 4.7$\times$ (20$\times$ at 256 tokens). \\
-Why only 1.2$\times$ per block? & Justin & \textbf{At 64 tokens the MLP and projections dominate.} Softmax is 77\% of the block at
-1,024 tokens (M). \\
-Does CIFAR-10 need attention? & Justin & \textbf{Not much: 81.89\% without it.} Our claim is an exact, cheap mapping that matters
-at long sequences. \\
-Different from LoLA? & Nero & \textbf{Same linear attention and LoLCATs training;} LoLA adds a sliding window and sparse cache for
-long LLM contexts. \\
-Why is a 4-bit divider enough? & Nero & \textbf{ReLU is $\geq 0$}, so each output is a weighted average of 4-bit values. \\
+Is the 0.55$\times$ energy--delay measured? & Max &
+\textbf{No, that one is modelled.} The 5--7$\times$ fewer cycles that it builds on are measured in RTL. \\
+Your clock is slower; is OS still faster? & Max &
+\textbf{Yes, 3.5--4.9$\times$ faster in real time.} That compares OS at 50\,MHz with weight-stationary at Part 1's 75\,MHz.
+For features[24], if you also count the extra input loads OS needs, it is still 1.7$\times$ faster. \\
+Does OS also save energy? & Max &
+\textbf{On our narrow layers yes: 3.7$\times$ less (f27) and 2.9$\times$ less (f24), measured.} On wide early layers no: OS needs
+copies of the inputs, they do not fit on chip and spill to DRAM (modelled). \\
+Why not just use OS everywhere? & Max &
+\textbf{OS-only uses about twice the energy of WS-only.} Choosing per layer gets the best of both: 0.55$\times$ the energy--delay
+product at 1.56$\times$ the energy (modelled). \\
+What does the switch cost in hardware? & Max &
+\textbf{About 29\% more logic (+6,198 logic elements) and a 4\% slower clock.} About half of it is the new input FIFO. With the
+mode bit at 0, Parts 1 and 2 run with exactly the same cycle counts as before. \\
+Who decides which mode each layer uses? & Max &
+\textbf{We pick it offline per layer with the model;} one instruction bit applies it at run time. \\
+%
+\grp{Linear attention: the basics}
+What is a head? & Nero &
+\textbf{One independent copy of attention, small enough to fit our array.} Instead of one big attention over all 128 numbers per
+token, each layer splits the work into 8 heads that run separately, each looking at 8 numbers per token. The chip runs one head
+at a time, 364 cycles each. The ``144 heads'' we checked = 6 layers $\times$ 3 test images $\times$ 8 heads. \\
+Where do the 64 tokens come from? Does softmax use them too? & Nero &
+\textbf{Yes. The 64 tokens come from the ViT, not from the attention type.} A 32$\times$32 image cut into 4$\times$4 patches gives
+64 patches, and both the softmax teacher and our linear version see the same 64. The difference is what they do with them:
+softmax compares every token with every other and builds a 64$\times$64 score table; linear attention adds all 64 into one small
+8$\times$8 summary. 64 also matches the depth of our on-chip input buffers, so one head's tokens fit on chip at once. \\
+Why is the state 8$\times$8? & Nero &
+\textbf{Because we chose 8-wide heads to match the 8$\times$8 array the course gave us.} Linear attention makes the stored summary
+$d\times d$ instead of $N\times N$, where $d$ is the head width. We set $d=8$, so the summary is exactly one array's worth and each
+head runs in one pass. A larger $d$ would still work, just split into 8$\times$8 tiles. The cost of small heads: 82.09\% vs.\
+83.31\% for softmax. \\
+Why does linear attention scale better? & Justin &
+\textbf{Softmax's score table grows with $N^2$; our 8$\times$8 summary never grows.} At 64 tokens the softmax table is already
+64$\times$ bigger than our state (8\,kB vs.\ 128 bytes). At 1,024 tokens it would be 1,024$\times$1,024. \\
+%
+\grp{Linear attention: on the hardware}
+How does one head run on the array? & Nero &
+\textbf{In three steps: build the summary in OS mode, shrink it to 8 bits, then apply it to the queries in WS mode.} Phase A
+(OS) adds up all 64 tokens into the 8$\times$8 state. The requantizer squeezes it to 8 bits. Phase B (WS) loads the state as
+weights, runs the queries through, and the divider normalizes each output. \\
+What does ``no transpose'' mean? & Nero &
+\textbf{The summary comes out of phase A already in the order phase B needs to load it.} Usually the result of one matrix
+multiply comes out row by row, while the next one wants it column by column, so you would have to flip it in memory first. We
+chose which data goes on which side of the array in phase A, so row 0 that drains out is exactly the weights for column 0 in
+phase B, row 1 for column 1, and so on. Nothing gets rearranged. \\
+Is the 8.9$\times$ measured? & Justin &
+\textbf{The 364 is measured; the softmax side is partly modelled,} since we did not build an exponent unit. We did simulate
+softmax's two matrix multiplies on their own: 1,720 cycles, so softmax is at least 4.7$\times$ slower even before the exponent
+work, and at least 20$\times$ at 256 tokens. \\
+Why only 1.2$\times$ for a whole block? & Justin &
+\textbf{At 64 tokens, attention is a small part of the block.} Most of the time goes into the projections and the MLP, which
+cost the same either way. At 1,024 tokens softmax becomes 77\% of the block, and the gain is 4.2$\times$ (modelled). \\
+Does CIFAR-10 even need attention? & Justin &
+\textbf{Not much: without attention the ViT still gets 81.89\%.} Our claim is that the mapping is exact and cheap, and it matters
+more for longer sequences. \\
+How is this different from LoLA? & Nero &
+\textbf{We use the same linear attention and the LoLCATs-style training that LoLA builds on.} LoLA adds a sliding window and a
+sparse cache for very long language-model contexts; we run plain linear attention on 64 tokens. \\
+Why is a 4-bit divider enough? & Nero &
+\textbf{Because ReLU outputs are never negative,} each output is a weighted average of 4-bit values, so it also fits in 4 bits. \\
+%
 \grp{Zero gating and FPGA}
-Did you measure gating? & Tong & \textbf{Yes: array $-$8.6\% (OS), $-$2.1 to $-$2.4\% (WS); whole core $-$0.4 to $-$2.0\%.}
-Dense data: 0\%. \\
-Why below the model? & Tong & \textbf{An FPGA clock enable doesn't stop the clock tree} (36--47\% of core energy). An ASIC clock
-gate would save more. \\
-Where does energy go? & Tong & \textbf{Clock and wiring 36--47\%,} array 15--32\%, output FIFO 16--28\%. \\
-Skip zero SRAM reads? & Tong & \textbf{Tried in sim: about 5\% on chip (M),} but 93--100\% of the skipped words are border padding. \\
-Why only 50.32\,MHz? & Tong & \textbf{Output-pin paths} (the corelet is the FPGA top level). Register to register: \textbf{80.54\,MHz}. \\
-Why less power than Part 2? & Tong & \textbf{Reported at a lower Fmax with fewer I/O pins.} Not gating. \\
+Did you measure the gating savings? & Tong &
+\textbf{Yes, on the post-fit FPGA netlist: the array saves 8.6\% in OS and 2.1--2.4\% in WS; the whole core only 0.4--2.0\%.}
+With dense data (no zeros) it saves nothing, as expected. \\
+Why is the measurement so far below the model? & Tong &
+\textbf{On an FPGA, a clock enable does not stop the clock itself.} The clock network keeps toggling and is 36--47\% of the
+core's energy. A real clock gate on an ASIC would save more. \\
+Where does the energy actually go? & Tong &
+\textbf{Mostly the clock and wiring (36--47\%).} Then the array (15--32\%) and the output FIFO (16--28\%). \\
+Did you try skipping zero memory reads? & Tong &
+\textbf{Yes, in simulation: about 5\% on-chip savings (modelled),} but almost all of the skipped words (93--100\%) are just the zero
+padding around the image border, which simpler addressing could skip anyway. \\
+Why is Fmax only 50.32\,MHz? & Tong &
+\textbf{The slowest path goes to the output pins,} which only exist because our corelet is the FPGA's top level. Between
+registers inside the design it runs at 80.54\,MHz. \\
+Why is final power lower than Part 2? & Tong &
+\textbf{Power is reported at each design's own Fmax, and ours is lower;} it also has fewer I/O pins. It is not from gating. \\
+%
 \grp{Baseline, Part 2, verification}
-How do you know it's bit-exact? & Justin & \textbf{Golden files from PyTorch integer math.} 26/26 runs, 144/144 heads, 120 OS runs on
-50 images, 16/16 gate-level; injected bugs caught. \\
-Does video save energy? & Nero & \textbf{Yes, 1.55$\times$ less core energy,} 1.57$\times$ fewer cycles, exact outputs. \\
-Who computes the differences? & Nero & \textbf{The host.} On chip: about +768 cycles, so about 1.51$\times$ (estimate). \\
-Scene cut? & Nero & \textbf{Send a new key frame.} Our differences all fit in $[-7,7]$: no saturation. \\
-How did the squeezed layer keep 91.60\%? & Nero & \textbf{Kept the 8 channels with the largest BN scale,} then 60 epochs of
-quantization-aware training (it had fallen to 9.86\%). \\
+How do you know it is bit-exact? & Justin &
+\textbf{We compare every output against golden files from the PyTorch model computed in integer math.} 26/26 regression runs and
+144/144 attention heads match, OS matches on 120 runs over 50 test images, and the post-fit netlist passes all 16 gate-level
+tests. When we inject bugs on purpose, the tests catch them. \\
+Does the differential video save energy? & Nero &
+\textbf{Yes, 1.55$\times$ less core energy, measured,} with 1.57$\times$ fewer cycles and exactly the same outputs. \\
+Who computes the frame differences? & Nero &
+\textbf{The host (our testbench).} Doing it on chip would add about 768 cycles, so the speedup would be about 1.51$\times$ instead
+of 1.57$\times$ (estimate). \\
+What about a scene cut? & Nero &
+\textbf{We would send a new key frame,} because big differences no longer fit in 4 bits. In the given frames every difference fits
+in $[-7,7]$, so nothing saturates. \\
+How did the squeezed layer keep 91.60\%? & Nero &
+\textbf{We kept the 8 channels with the largest batch-norm scale, then retrained.} Accuracy first fell to 9.86\%; 60 epochs of
+quantization-aware training brought it back. \\
 \bottomrule
 \end{longtable}
 \normalsize
@@ -192,13 +257,5 @@ Verification & 26/26 runs; 144/144 heads; 16/16 gate-level runs \\
 \bottomrule
 \end{tabularx}
 \end{center}
-
-\section{Checklist}
-\begin{itemize}[label=$\square$]
-\item Re-time the script once with the green edits; if over 3:30, drop Turn 3's green sentence first.
-\item Each speaker knows where their block is on the poster (the FPGA table is now in column 2, Verification in column 1).
-\item Everyone reads the Section 3 cheat sheet so anyone can answer if the owner is mid-sentence.
-\item Arrive 10 minutes early; bring the report PDF on a laptop or phone.
-\end{itemize}
 
 \end{document}
