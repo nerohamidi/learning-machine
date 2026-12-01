@@ -304,9 +304,12 @@ Slow 100\,\textdegree C corner; 20\% toggle rate. Fmax limited by output-pin pat
 \begin{block}{\badge{B} Linear attention: $O(N)$, not $O(N^2)$}
 \bigidea{Softmax compares every token with every other ($N^2$ work); linear attention first folds all tokens into a small
 fixed \textbf{state} that each query then reads ($N$ work).}
-\[
-o_i=\frac{\phi(q_i)^{\!\top} S}{\phi(q_i)^{\!\top} z},\qquad S=\sum_j \phi(k_j)\,v_j^{\top},\qquad z=\sum_j\phi(k_j),\qquad \phi=\text{ReLU}
-\]
+\begin{align*}
+\text{softmax:}\quad O &= \operatorname{softmax}\!\big(QK^{\top}/\sqrt{d}\,\big)\,V\\[4pt]
+\text{linear:}\quad O &= \phi(Q)\,S \;\div\; \phi(Q)\,z\\[2pt]
+S &= \phi(K)^{\top}V,\quad z=\phi(K)^{\top}\mathbf{1},\quad \phi=\text{ReLU}
+\end{align*}
+{\centering\small\color{mute} $Q,K,V = XW_q,\,XW_k,\,XW_v$; computing $\phi(K)^{\top}V$ first avoids the $N{\times}N$ table.\par}
 \par\smallskip
 {\centering\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.3}
 \begin{tabular}{@{}lccc@{}}
@@ -334,9 +337,9 @@ extra hardware & $\exp$, max, sum & 4-bit divider & \\
 \end{tikzpicture}}
 \par\medskip\raggedright
 \begin{itemize}
-\item \textbf{Both dataflows in one layer}; OS drain is already a WS weight word (no transpose)
-\item Constant 1 appended to $v$ $\rightarrow$ \textbf{$z$ for free}
-\item $\phi\ge0$ $\rightarrow$ output fits 4 bits $\rightarrow$ \textbf{4-step divider}
+\item \OS\ \textbf{builds} $S$ (sum over 64 tokens), \WS\ \textbf{applies} it to all 64 queries; no transpose between
+\item A column of 1s appended to $V$ $\rightarrow$ same pass gives \textbf{$z$ for free}
+\item $\phi\ge0$ $\rightarrow$ weighted average $\rightarrow$ fits 4 bits $\rightarrow$ \textbf{4-step divider}
 \end{itemize}
 \end{block}
 
@@ -344,7 +347,7 @@ extra hardware & $\exp$, max, sum & 4-bit divider & \\
 \bigidea{At 64 tokens attention is a small part of the work; the advantage \textbf{grows quickly with $N$}, for 1.2 points of accuracy.}
 \centering
 \begin{tikzpicture}
-\begin{axis}[xbar stacked, width=0.83\linewidth, height=12.5cm, bar width=0.95cm, xmin=0, xmax=5.2,
+\begin{axis}[xbar stacked, width=0.83\linewidth, height=10.4cm, bar width=0.95cm, xmin=0, xmax=5.2,
   ytick={1,2,3.5,4.5,6,7}, yticklabels={$N{=}1024$ softmax, linear, $N{=}256$ softmax, linear, $N{=}64$ softmax, linear},
   yticklabel style={font=\small}, tick label style={font=\small}, axis x line*=bottom, axis y line*=left,
   xlabel={\small cycles of one ViT block (linear $=1$)}, ymin=0.3, ymax=7.7,
@@ -406,7 +409,7 @@ Toggles counted in RTL simulation over all 64 PEs; array energy is modelled from
 \textbf{What it is worth:} on-chip energy of f24
 \par\smallskip\centering
 \begin{tikzpicture}
-\begin{axis}[ybar stacked, width=0.9\linewidth, height=14.2cm, bar width=2.0cm, ymin=0, ymax=1.25, clip=false,
+\begin{axis}[ybar stacked, width=0.82\linewidth, height=11.5cm, bar width=1.8cm, ymin=0, ymax=1.25, clip=false,
   symbolic x coords={WS off,WS on,OS off,OS on}, xtick=data, tick label style={font=\small},
   ylabel={\small on-chip energy (WS off $=1$)}, axis lines*=left, ymajorgrids, grid style={rule}, area legend,
   legend style={at={(0.75,0.98)}, anchor=north, draw=none, font=\small, fill=white}, legend cell align=left]
