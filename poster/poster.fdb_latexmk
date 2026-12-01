@@ -1,5 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1796093778.83428 "poster.tex" "poster.pdf" "poster" 1796093780.59294 0
+["pdflatex"] 1796102976.24288 "poster.tex" "poster.pdf" "poster" 1796102978.37685 0
+  "../report/figs/gtk_part2_kij0.png" 1796062462.91741 30502 15a7082f780d6b268c13d0665d8af37f ""
   "/etc/texmf/web2c/texmf.cnf" 1777881908.42043 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/fira/fir_d4q673.enc" 1570828436 2978 6d777d1174162fa94ff58f36782f4570 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/fira/fir_d67aat.enc" 1570828436 3385 21a7e8c8dac3c39de5acda2c56e7bd7e ""
@@ -297,11 +298,9 @@
   "/usr/share/texmf/fonts/tfm/public/lm/lmex10.tfm" 1148093231 992 ce925c9346c7613270a79afbee98c070 ""
   "/usr/share/texmf/fonts/tfm/public/lm/lmmi10.tfm" 1148093231 1528 6d36b2385e0ca062a654de6ac59cb34f ""
   "/usr/share/texmf/fonts/tfm/public/lm/lmmi12.tfm" 1148093231 1524 753b192b18f2991794f9d41a8228510b ""
-  "/usr/share/texmf/fonts/tfm/public/lm/lmmi6.tfm" 1148093231 1512 94a3fd88c6f27dbd9ecb46987e297a4e ""
   "/usr/share/texmf/fonts/tfm/public/lm/lmmi7.tfm" 1148093231 1528 d5b028dd23da623848ef0645c96a1ed7 ""
   "/usr/share/texmf/fonts/tfm/public/lm/lmmi8.tfm" 1148093231 1520 a3fe5596932db2db2cbda300920dd4e9 ""
   "/usr/share/texmf/fonts/tfm/public/lm/lmsy10.tfm" 1148093231 1308 02cc510f9dd6012e5815d0c0ffbf6869 ""
-  "/usr/share/texmf/fonts/tfm/public/lm/lmsy6.tfm" 1148093231 1300 b0605d44c16c22d99dc001808e4f24ea ""
   "/usr/share/texmf/fonts/tfm/public/lm/lmsy7.tfm" 1148093231 1304 32f22a15acc296b2a4e15698403dcb88 ""
   "/usr/share/texmf/fonts/tfm/public/lm/lmsy8.tfm" 1148093231 1304 cdc9a17df9ef0d2dc320eff37bbab1c4 ""
   "/usr/share/texmf/fonts/type1/public/lm/lmex10.pfb" 1254269338 23055 2e5b42921de910eaa97b85df04ca4891 ""
@@ -314,10 +313,10 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1778221011.41881 5472669 54eaf61a88b6b7896ebd0dac973cb29c ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1778221049 8215938 ea9f400a5fc031477c2d970d908ea8bd ""
-  "poster.aux" 1796093780.45369 595 0c4a8a6d3317b7b34d7da3e30267e179 "pdflatex"
-  "poster.nav" 1796093780.45369 307 9e520c26371a1250ff9fc1fe87f9c655 "pdflatex"
-  "poster.out" 1796093779.63903 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "poster.tex" 1796093778.73841 26242 df0d5998c21c73e7133500e465acfe15 ""
+  "poster.aux" 1796102978.2085 595 0c4a8a6d3317b7b34d7da3e30267e179 "pdflatex"
+  "poster.nav" 1796102978.2085 307 9e520c26371a1250ff9fc1fe87f9c655 "pdflatex"
+  "poster.out" 1796102977.17549 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "poster.tex" 1796102976.13427 24094 275c3867540d875ce5ca1b16d7b3e6ec ""
   "ucsd_seal.png" 1796093749.18725 414711 d73560f195695202ff65f60f94e474bb ""
   (generated)
   "poster.aux"

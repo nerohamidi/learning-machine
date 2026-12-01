@@ -1,0 +1,204 @@
+% ECE 284 poster presentation: the team's timed speaking plan (simplified), with review edits and an updated Q&A.
+% Goes with ../poster/poster.tex (less-text version, 2026-11-30: no findings strip; FPGA table in column 2; Part 2 waveform on poster;
+% modelled values marked M1/M2). Extra measured numbers in the Q&A come from the IEEE report draft (post-fit netlist simulation).
+% Build: latexmk -pdf presentation_plan_simple.tex   (in presentation/)
+\documentclass[11pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault,lining]{FiraSans}
+\usepackage{booktabs,tabularx,array,longtable,enumitem,xcolor,amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\definecolor{navy}{HTML}{182B49}
+\definecolor{gold}{HTML}{C69214}
+\definecolor{mute}{HTML}{5B6170}
+\definecolor{edit}{HTML}{1F7A5C}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.2em}
+\setlist{nosep,leftmargin=1.3em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.45em}
+\newcommand{\cue}[1]{\textcolor{gold}{\textbf{[point: #1]}}}
+\newcommand{\new}[1]{\textcolor{edit}{#1}}            % wording added or changed in review
+\newcommand{\say}[1]{\begin{quote}#1\end{quote}}
+\newcommand{\M}{\textsuperscript{\textcolor{red!60!black}{\bfseries M}}}
+
+\title{\color{navy}\textbf{Poster Presentation Plan (timed version)}\\[2pt]\large WS/OS Dataflow Switching, Linear Attention and Zero-Guard Gating}
+\author{Team Learning Machine: Nero Hamidi, Max Shi, Justin Song, Tong Linghu}
+\date{Poster session: Dec 1 (Day 1) / Dec 3 (Day 2), Henry Booker Room, Jacobs Hall 2nd floor}
+
+\hyphenation{data-flow data-flows}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\section{Format}
+\begin{itemize}
+\item \textbf{3:30 talk, then 0:30 Q\&A}; hard stop at \textbf{4:00}. Six turns, four speakers. Point at your poster block while talking.
+\item This is the script the team timed. \new{Green text} marks review edits; each one adds only a few words, so re-time once.
+\item Q\&A answers: lead with the number, one or two sentences, then stop. Values marked \M\ on the poster are \textbf{modelled};
+      say so if asked. Section~3 has the measured numbers behind them.
+\end{itemize}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}\small
+\begin{tabularx}{\linewidth}{@{}c l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Turn} & \textbf{Speaker} & \textbf{Poster block} & \textbf{Point} \\
+\midrule
+1 & Nero   & title, Motivation (column 1)            & our three extensions \\
+2 & Max    & column 2: A and ``When to switch?''     & one bit switches WS/OS; pick per layer \\
+3 & Nero   & column 3: block B (equation, phases)    & what linear attention is and how we trained it \\
+4 & Justin & column 3: table in B, ``What it buys''  & 364 cycles per head; gain grows with $N$ \\
+5 & Tong   & column 4: block C; FPGA table (column 2) & gating saves little on chip; frequency, power, accuracy \\
+6 & Justin & Verification (column 1), Takeaways (column 4) & bit-exact; three takeaways \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Script}
+
+\subsection{Turn 1 --- Nero}
+\cue{title}
+\say{Hi, I'm Nero, and we're Learning Machine. Our group focused on three things: a switcher between weight-stationary and
+output-stationary dataflow, mapping linear attention onto the hardware, and zero-guard gating. \new{Max.}}
+
+\subsection{Turn 2 --- Max}
+\cue{block A, PE diagram}
+\begin{itemize}
+\item Weight-stationary mode: the weight stays in the PE, partial sums flow through the wires.
+\item Output-stationary mode is the other way around: the sum stays in the PE \new{and the weight travels on the idle psum wires}.
+\item We swap between them with one instruction bit.
+\item \cue{bar chart} Output stationary is 5--7$\times$ faster than weight stationary \new{on our small VGG layers, measured in RTL}.
+\item \cue{layer strip} But on wide \new{early} layers, output-stationary activations overflow the buffer and need more memory
+      accesses, so output stationary is worse for energy \new{there}.
+\item \cue{EDP bars} Switching between the two \new{per layer} gives about half the energy--delay product of weight stationary alone.
+      \new{Nero.}
+\end{itemize}
+
+\subsection{Turn 3 --- Nero}
+\cue{block B}
+\say{What is linear attention in this project? \new{Softmax attention compares every token with every other token, so its cost grows
+with $N$ squared; linear attention folds all tokens into one small state first, so it grows with $N$.} We compare linear attention
+with standard softmax attention in a ViT, a vision transformer. A softmax ``teacher'' reaches a certain test accuracy. The linear,
+ReLU-based version has poor accuracy when simply dropped in, so we train it to mimic the softmax outputs. That way we get attention
+in a much more computationally efficient way. \new{Justin.}}
+{\small\color{mute} The green sentence (+32 words) gives Turn 4's table its ``why''. Drop it if the turn runs long.}
+
+\subsection{Turn 4 --- Justin}
+\cue{comparison table in block B}
+\say{Here, one attention head takes 364 cycles in our RTL, which is 8.9 times fewer than softmax would need on the same array
+\new{by our model}. It also needs far less memory: a 128-byte state instead of an 8-kilobyte score table.
+\cue{What it buys: block bars} Across a whole transformer block, the gain at 64 tokens is small, about 1.2 times, but at 1,024
+tokens it grows to 4.2 times. The accuracy stays close: 82.09\% on the hardware versus 83.31\% for softmax. Over to Tong.}
+
+\subsection{Turn 5 --- Tong}
+\cue{block C}
+\say{In \new{our} VGG layers, about 80 percent of multiplications have a zero \new{operand}, so we \new{added} gating. In OS we feed
+a real zero and don't clock the accumulator. \cue{array-energy column} \new{Our model says the array saves up to 46 percent; measured
+on the FPGA netlist it is about 9 percent, because an FPGA clock enable doesn't stop the clock.} And memory costs more than
+arithmetic, so the chip saves under 2.5 percent.
+\cue{FPGA table, \new{column 2}} On the Cyclone IV FPGA the final design runs at 50.3 megahertz and 429.8 milliwatts; Parts 1 and 2
+at 75.3 and 68.3. Accuracy is 91.60\% for the CNN and 82.1\% for the transformer. Justin.}
+{\small\color{mute} Why the change: the 46\% is modelled, and we have since measured 8.6--8.7\% (OS) on the post-fit netlist. The
+conclusion is the same (gating saves little; dataflow matters more), but a judge who asks ``is that measured?'' should hear the
+measured number from us first.}
+
+\subsection{Turn 6 --- Justin}
+\cue{Verification block, column 1}
+\say{For verification, we check every result bit for bit against PyTorch, and all 26 regression runs and all 144 attention heads
+match. \cue{Takeaways, column 4} So, our three takeaways. First, one PE can run two dataflows, and choosing the dataflow per layer
+cuts energy times delay by 45 percent. Second, linear attention grows with $N$ instead of $N$ squared. And third, memory is what
+decides the chip's energy. Thank you, we're happy to take questions.}
+
+\section{Q\&A preparation}
+Owner answers first; anyone may add one sentence. Numbers not on the poster come from our follow-up measurements: the post-fit FPGA
+netlist simulated at 50\,MHz with its switching activity given to the Quartus power analyzer (energy of the corelet only).
+
+\renewcommand{\arraystretch}{1.25}\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth} l >{\raggedright\arraybackslash}p{0.6\linewidth}@{}}
+\toprule
+\textbf{Likely question} & \textbf{Owner} & \textbf{Answer} \\
+\midrule\endhead
+\multicolumn{3}{@{}l}{\textbf{\color{navy}WS/OS switch}}\\
+Is the 45\% (0.55$\times$ EDP) measured? & Max & No, modelled. The cycle formulas are exact: checked on 12 matrix-product
+shapes in 39 RTL runs with 0 error. Memory energy uses Eyeriss's access costs. The 5--7$\times$ cycles are measured. \\
+Your clock is slower; is OS still faster? & Max & Yes, 3.5--4.9$\times$ faster in time (OS at 50\,MHz vs.\ WS at Part 1's
+75\,MHz). Counting features[24]'s im2col loads: 2.5$\times$ in cycles, 1.7$\times$ in time. \\
+Is OS better in energy too? & Max & On our narrow layers yes, measured: 3.7$\times$ (f27) and 2.9$\times$ (f24) less core energy.
+On wide early layers no: its copied inputs spill to DRAM (model). \\
+Why not OS on every layer? & Max & OS-only is 0.58$\times$ EDP but uses about 2$\times$ WS-only's energy; switching per layer gives
+0.55$\times$ at 1.56$\times$ the energy. \\
+What does the switch cost? & Max & +6,198 logic elements (29\%) and +2,473 registers (19\%), about half in the new input FIFO. The
+register-to-register clock drops only 4\% (83.6 to 80.5\,MHz). With the bit at 0, Parts 1 and 2 run with identical cycle counts. \\
+Who picks the mode? & Max & Chosen per layer offline by the model, applied at run time by one instruction bit. \\
+\multicolumn{3}{@{}l}{\textbf{\color{navy}Linear attention}}\\
+How does a head map onto the array? & Nero & Three phases: build the state in OS (96 cycles), requantize it in the SFU (20), apply it
+to the queries in WS and divide (248): 364 in total. The OS output is already a WS weight word, so no transpose. \\
+Is the 8.9$\times$ measured? & Justin & The 364 is. We did not build an exponent unit, so softmax is partly modelled. Its two matrix
+products alone take 1,720 cycles in RTL, so softmax is at least 4.7$\times$ slower measured, and at least 20$\times$ at 256 tokens. \\
+Why only 1.2$\times$ for a whole block? & Justin & At 64 tokens the projections and MLP dominate and cost the same either way.
+Softmax is 77\% of the block at 1,024 tokens (model). \\
+Does CIFAR-10 even need attention? & Justin & Not much: without attention the ViT gets 81.89\%. Our claim is that the mapping is exact
+and cheap; the gap grows with sequence length. \\
+How is this different from LoLA? & Nero & We use the linear attention LoLA builds on and its LoLCATs-style training. LoLA's sliding
+window and sparse cache target long causal LLM contexts; we run plain linear attention at 64 tokens. \\
+Why is a 4-bit divider enough? & Nero & ReLU features are non-negative, so each output is a weighted average of 4-bit values and fits
+in 4 bits. \\
+\multicolumn{3}{@{}l}{\textbf{\color{navy}Zero gating and FPGA}}\\
+Did you measure the gating energy? & Tong & Yes, on the post-fit netlist: the array saves 8.6--8.7\% in OS and 2.1--2.4\% in WS;
+the whole core 0.4--2.0\%. Dense data with no zeros: 0\%. \\
+Why is the measurement so far below the model? & Tong & The model assumed a disabled register stops switching. On an FPGA a clock
+enable only selects the old value; the clock tree keeps running, and it is 36--47\% of core energy. An ASIC clock gate would get
+more. \\
+Where does the energy go? & Tong & Clock tree and wiring 36--47\%, array 15--32\%, output FIFO 16--28\% of core dynamic energy. \\
+Did you skip zero SRAM reads? & Tong & Tried in simulation: WS skips 46--49\% of activation reads, about 5\% on-chip (model), but
+93--100\% of those words are border padding, which plain addressing could skip. \\
+Why did Fmax drop to 50.32\,MHz? & Tong & The limit is the path to the output pins, which exist only because the corelet is the
+FPGA's top level. Register to register the final design runs at 80.54\,MHz, limited by the path from the output FIFO through the
+SFU into the attention requantizer. \\
+Why is final power lower than Part 2? & Tong & It is reported at each design's own Fmax, which is lower, and it has fewer I/O pins.
+Not a gating effect. \\
+\multicolumn{3}{@{}l}{\textbf{\color{navy}Baseline, Part 2, verification}}\\
+How do you know it is bit-exact? & Justin & Golden files from the trained PyTorch model in integer math. 26/26 regression runs, 144/144
+heads; OS matches on 120 runs over 50 test images; injected bugs are caught. The post-fit netlist itself passes all 16 gate-level
+tests. \\
+Does differential video save energy? & Nero & Yes, measured: 1.55$\times$ less core energy (77.3 vs.\ 119.5\,\textmu J), with
+1.57$\times$ fewer cycles and exact outputs. \\
+Who computes the frame differences? & Nero & The host (the testbench). On chip at 8 values per cycle it would add about 768 cycles:
+about 1.51$\times$ instead of 1.57$\times$ (estimate). \\
+What about a scene cut? & Nero & The differences would saturate in 4 bits, so we would send a new key frame. In the given frames
+every difference is in $[-7,7]$: no saturation, zero error. \\
+How did the squeezed layer keep 91.60\%? & Nero & We kept the 8 channels with the largest batch-norm scale; accuracy fell to
+9.86\% and 60 epochs of quantization-aware training restored it. \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Numbers to know}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.3\linewidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+FPGA (slow 100\,\textdegree C, 20\% toggle) & Part 1 75.34\,MHz, 462.96\,mW; Part 2 68.34\,MHz, 588.95\,mW; final 50.32\,MHz,
+429.78\,mW (80.54\,MHz register to register) \\
+Accuracy & VGG16 91.60\%; Part 2 frames exact; ViT 82.09\% (softmax 83.31\%) \\
+Speed (measured) & controller 1.9--2.0$\times$; video 1.57$\times$; OS 5.2--7.3$\times$ cycles, 3.5--4.9$\times$ time; 364 cycles
+per head \\
+Energy (post-fit netlist) & OS 3.7$\times$ / 2.9$\times$ less (f27 / f24); video 1.55$\times$ less; gating $-0.4$ to $-2.0\%$ core \\
+Modelled (\M\ on poster) & EDP 0.55$\times$; softmax 8.9$\times$ per head; block 1.19$\times$ / 4.2$\times$; gating array up to
+$-46\%$, chip $-0.4$ to $-2.4\%$ \\
+Verification & 26/26 runs; 144/144 heads; 16/16 gate-level runs \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Checklist}
+\begin{itemize}[label=$\square$]
+\item Re-time the script once with the green edits; if over 3:30, drop Turn 3's green sentence first.
+\item Each speaker knows where their block is on the poster (the FPGA table is now in column 2, Verification in column 1).
+\item Everyone reads Section 3 so anyone can answer if the owner is mid-sentence.
+\item Arrive 10 minutes early; bring the report PDF on a laptop or phone.
+\end{itemize}
+
+\end{document}

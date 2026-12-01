@@ -1,10 +1,10 @@
 % ECE 284 final-project poster, 36 x 27 in landscape (course "preferred size").
-% Readability rewrite (2026-11-30): plain-sentence findings banner instead of big-number tiles, rewritten block text,
-% waveform and per-head scaling plot dropped, scale 0.84 -> 0.79. Gold "Big idea" lines open each talk turn (presentation_plan.tex).
+% Less-text pass (2026-11-30): like the course sample poster -- short bullets, tables and figures; findings banner removed,
+% Part 2 waveform + on-chip energy bars added. Same numbers as before. Gold "Big idea" lines open each talk turn (presentation_plan.tex).
 % Build: latexmk -pdf poster.tex   (in poster/)
 % Numbers: report/report.tex, hardware/sim/alpha_logs/{summary,dataflow_model,zg_energy_model}.md (2026-11-30).
 \documentclass[final]{beamer}
-\usepackage[size=custom,width=91.44,height=68.58,scale=0.79]{beamerposter}
+\usepackage[size=custom,width=91.44,height=68.58,scale=0.95]{beamerposter}
 
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -27,10 +27,13 @@
 \definecolor{ink}{HTML}{1D1F24}
 \definecolor{mute}{HTML}{5B6170}
 \definecolor{rule}{HTML}{D9D3C4}
+\definecolor{mdlcol}{HTML}{B03A2E}  % marks modelled values
 \newcommand{\todo}[1]{\textcolor{red}{\textbf{[#1]}}}
 \newcommand{\WS}{\textcolor{wscol}{\textbf{WS}}}
 \newcommand{\OS}{\textcolor{oscol}{\textbf{OS}}}
 \newcommand{\code}[1]{\texttt{\small #1}}
+% modelled (not measured) value; the models are listed in the "Models" block, column 4
+\newcommand{\mdl}[1][]{\textsuperscript{\textcolor{mdlcol}{\bfseries M#1}}}
 % one-line "big idea" banner at the top of a block: the sentence the speaker opens with
 \newcommand{\bigidea}[1]{{\setlength{\fboxsep}{6pt}\colorbox{gold!20}{\parbox{\dimexpr\hsize-\leftskip-\rightskip-2\fboxsep\relax}{\raggedright
   \textbf{\textcolor{navy}{Big idea:}} #1}}}\par\smallskip}
@@ -100,22 +103,7 @@ transformer bit-exactly}\\[1.2ex]
 \vspace{-0.2ex}
 {\color{gold}\rule{\paperwidth}{10pt}}
 
-% ================= WHAT WE FOUND (plain-sentence findings) =================
-\vspace{1.0ex}
-\begin{center}
-\begin{minipage}{0.975\paperwidth}
-\finding{oscol}{Pick the dataflow per layer}{Neither weight- nor output-stationary wins everywhere. Letting one instruction
-bit choose for each layer of VGG16 cuts \textbf{energy\,$\times$\,delay by 45\%} compared with always using weight-stationary.}\hfill
-\finding{grn}{Attention that scales with $N$}{The same switch runs linear attention, whose cost grows with the number of tokens
-$N$ instead of $N^2$. At 64 tokens a head needs \textbf{9$\times$ fewer cycles} than softmax; at 1024 tokens a whole transformer
-block is \textbf{4.2$\times$ faster}.}\hfill
-\finding{navy}{Zeros save little on their own}{Skipping zero operands cuts the array's energy by up to \textbf{46\%}, but the
-chip's by under \textbf{2.5\%}, because reading memory costs far more than the arithmetic.}\hfill
-\finding{gold}{Checked bit for bit}{Every result, from the 4-bit CNN to video frames to attention heads, produces exactly the
-same integers in RTL as in our PyTorch model.}
-\end{minipage}
-\end{center}
-\vspace{0.3ex}
+\vspace{0.6ex}
 
 % ================= COLUMNS =================
 \begin{columns}[t,totalwidth=0.975\paperwidth]
@@ -125,13 +113,12 @@ same integers in RTL as in our PyTorch model.}
 
 \begin{block}{Motivation}
 \bigidea{One instruction bit switches the same PE between \textbf{weight- and output-stationary} at run time.}
-A systolic array\sld{Ch7:p12--20} can keep either the weights or the sums in place. In \textbf{weight stationary (WS)} each PE keeps one weight
-and partial sums flow through the array, so every new tile of weights must be loaded and its sums stored and added up later.
-In \textbf{output stationary (OS)} each PE keeps one running sum, so nothing is stored until the sum is finished, but weights
-must stream in every cycle\sld{Ch7:p22--32}. Neither is best for every layer.
-\par\smallskip
-\textbf{Our idea:} make the dataflow a bit in each instruction, on the same PE, and use it for (A) choosing the dataflow per
-layer, (B) running linear attention, whose cost grows with $N$ rather than $N^2$, and (C) skipping zero operands.
+\begin{itemize}
+\item \WS: PE holds a weight; psums round-trip through memory\sld{Ch7:p12--20}
+\item \OS: PE holds a sum; weights stream in every cycle\sld{Ch7:p22--32}
+\item Neither wins on every layer $\rightarrow$ make it a bit per instruction
+\item Uses: \textbf{(A)} per-layer dataflow, \textbf{(B)} linear attention, \textbf{(C)} zero gating
+\end{itemize}
 \end{block}
 
 \begin{block}{Baseline: Parts 1 \& 2}
@@ -151,57 +138,48 @@ layer, (B) running linear attention, whose cost grows with $N$ rather than $N^2$
   \draw[<->] (sfu) -- (pmem);
   \draw[->, oscol] (wm) -- (arr);
 \end{tikzpicture}}
+\par\smallskip\raggedright
+\textbf{Part 1:} 4-bit VGG16, \code{features[27]} squeezed to $8{\to}8$\sld{Ch7:p19, Ch8:p5--21}
+\par\smallskip\centering\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+CIFAR-10 accuracy (4-bit) & \textbf{91.60\%} \\
+psum.txt mismatches & \textbf{0} of 16 \\
+faster controller\sld{Ch9:p2--4} & \textbf{1.9--2.0$\times$} fewer cycles \\
+\bottomrule
+\end{tabular}
 \par\medskip\raggedright
-\textbf{Part 1.} We shrink one layer of a 4-bit VGG16, \code{features[27]}, to 8 input and 8 output channels so it fits the
-$8{\times}8$ array\sld{Ch7:p19, Ch8:p5--21}. After retraining, the network reaches \textbf{91.60\%} on CIFAR-10, and the RTL
-matches the model's integers with \textbf{no mismatches}. Rewriting only the controller to overlap independent
-stages\sld{Ch9:p2--4} makes it \textbf{1.9--2.0$\times$} faster.
-\par\medskip
-\textbf{Part 2 (video).} Frames change little, so we send the key frame $X_0$ as two 4-bit halves and the later frames as 4-bit
-differences $\Delta X_i = X_i - X_0$, and rebuild $Y_i = Y_0 + W\!*\!\Delta X_i$. The weights are loaded once for all five
-passes, using a PE that handles signed and unsigned inputs\sld{Ch6:p12}. Every difference fits in 4 bits, so the result is
-exact.
+\textbf{Part 2 (video):} $X_0$ as two 4-bit nibbles, then $\Delta X_i = X_i - X_0$; \;$Y_i = Y_0 + W\!*\!\Delta X_i$
+\par\smallskip\centering
+\includegraphics[width=\linewidth]{gtk_part2_kij0.png}
+\par{\footnotesize\color{mute} One weight load, then 5 passes: $X_0^{hi}$, $X_0^{lo}$, $\Delta X_{1..3}$}
 \par\smallskip
-\centering
 \begin{tikzpicture}
 \begin{axis}[xbar, width=0.78\linewidth, height=4.0cm, bar width=0.9cm, bar shift=0pt, xmin=0, xmax=40000,
   ymin=0.4, ymax=2.6, ytick={1,2}, yticklabels={differential,conventional}, axis x line=none, axis y line*=left,
   y axis line style={draw=none}, yticklabel style={font=\small}, major tick length=0pt,
   nodes near coords, nodes near coords style={font=\small, anchor=west}, point meta=explicit symbolic]
-\addplot[fill=navy!55, draw=none] coordinates {(28081,2) [\num{28081} cyc $\cdot$ 72 passes]};
+\addplot[fill=navy!55, draw=none] coordinates {(28081,2) [\num{28081} $\cdot$ 72 passes]};
 \addplot[fill=gold, draw=none] coordinates {(17842,1) [\textbf{\num{17842}} $\cdot$ 45 $\cdot$ \textbf{1.57$\times$}]};
 \end{axis}
 \end{tikzpicture}
-
+\par\raggedright\small
+\textbf{Exact:} all $\Delta X \in [-7,7]$, 0 saturated; $Y_0$--$Y_3$: 0 of 256 mismatched each
 \end{block}
 
-\begin{block}{FPGA: Cyclone IV GX (Quartus Lite 20.1)}
+
+\begin{block}{Verification}
+\bigidea{Every result is checked \textbf{bit for bit} against PyTorch.}
 \centering\small
 \setlength{\tabcolsep}{6pt}
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabular}{@{}lr@{}}
 \toprule
- & Part 1 & Part 2 & \textbf{Final ($+\alpha$)} \\
-\midrule
-Fmax (MHz) & 75.34 & 68.34 & \textbf{50.32} \\
-Power @ Fmax (mW) & 462.96 & 588.95 & \textbf{429.78} \\
-Logic elements & \num{17326} & \num{29686} & \num{27782} \\
-Registers & \num{11937} & \num{12624} & \num{15678} \\
-Hard multipliers (not in LEs) & 0 & 0 & 64 \\
-I/O pins & 426 & 431 & 346 \\
+regression runs (WS, OS, video, attention; gating on/off) & \textbf{26/26} \\
+attention heads (6 layers $\times$ 3 images $\times$ 8) & \textbf{144/144} \\
+injected bugs caught & \textbf{all} \\
 \bottomrule
 \end{tabular}
-\par\smallskip\raggedright\footnotesize
-Slow 100\,\textdegree C corner; power at Fmax, 20\% toggle rate. Fmax is set by paths to the output pins, which exist
-only because the corelet is the FPGA's top level.
-\end{block}
-
-
-
-
-\begin{block}{Hardware added for $+\alpha$}
-\small
-A weight memory and input FIFO, a MAC for signed and unsigned inputs, and an SFU that can requantize and divide. With the new
-instruction bits at zero, the design behaves exactly as in Parts 1 and 2.
 \end{block}
 
 \end{column}
@@ -211,9 +189,10 @@ instruction bits at zero, the design behaves exactly as in Parts 1 and 2.
 
 \begin{block}{\badge{A} WS $\rightleftarrows$ OS on the same PE}
 \bigidea{One bit turns the PE from \emph{hold the weight} into \emph{hold the sum}, using wires that are already there.}
-One instruction bit selects the dataflow at run time, as in the programmable-dataflow chip shown in class\sld{Ch7:p32}. In OS
-mode\sld{Ch7:p25--31} the partial-sum wires between PEs are idle, so the weights travel on them and \textbf{no new wiring} is
-needed. When a tile is finished, each column of sums shifts down into the output FIFO.
+\begin{itemize}
+\item Run-time dataflow bit, like the programmable chip from class\sld{Ch7:p32}
+\item \OS: weights ride the idle psum wires $\rightarrow$ \textbf{no new wiring}
+\end{itemize}
 \par\medskip\centering
 \resizebox{0.86\linewidth}{!}{%
 \begin{tikzpicture}[font=\small, >={Stealth[length=8pt]}, line width=1.4pt]
@@ -238,10 +217,9 @@ needed. When a tile is finished, each column of sums shifts down into the output
   \node[above=1.7cm of os, font=\normalsize\bfseries, text=oscol] {OS (\code{os}=1)};
   \end{scope}
 \end{tikzpicture}}
-\par\medskip\raggedright
-\textbf{Measured in RTL.} Both modes give identical outputs. On our layers the feature maps are only $4{\times}4$, so WS
-spends most of its time loading weights and moving partial sums, and OS is 5--7$\times$ faster:
-\par\smallskip\centering
+\par\medskip
+\textbf{Cycles, measured in RTL} (identical outputs)
+\par\smallskip
 \begin{tikzpicture}
 \begin{axis}[ybar, width=0.98\linewidth, height=7.4cm, bar width=1.4cm, ymode=log, ymin=100, ymax=300000,
   symbolic x coords={f27,f24,f29}, xtick=data, enlarge x limits=0.25,
@@ -255,27 +233,24 @@ spends most of its time loading weights and moving partial sums, and OS is 5--7$
 \legend{WS (optimized ctrl.), OS}
 \end{axis}
 \end{tikzpicture}
-\par\smallskip\raggedright
-The reason shows in memory traffic. WS writes every partial sum to memory and reads it back to add it up; OS keeps the sum
-inside the PE and writes only finished outputs:
-\par\smallskip\centering\small
+\par\smallskip\small
 \setlength{\tabcolsep}{8pt}
 \begin{tabular}{@{}lrr@{}}
 \toprule
-partial-sum memory writes & \WS & \OS \\
+psum memory writes & \WS & \OS \\
 \midrule
 f27 ($8{\to}8$) & 340 & \textbf{16} \\
 f24 ($256{\to}8$) & \num{10880} & \textbf{16} \\
 f29 ($8{\to}512$) & \num{21760} & \textbf{\num{1024}} \\
 \bottomrule
 \end{tabular}
+\par\smallskip\raggedright
+\textbf{Why:} $4{\times}4$ maps $\rightarrow$ WS time goes to weight loads and psum traffic
 \end{block}
 
 \begin{block}{When to switch? VGG16, per layer}
 \bigidea{Neither mode always wins: \textbf{pick per layer}.}
-A model of all of VGG16, calibrated on the RTL cycle counts and using Eyeriss's memory energy costs~[2]\sld{Ch5:p14},
-picks:
-\par\medskip\centering
+\centering
 \resizebox{0.98\linewidth}{!}{%
 \begin{tikzpicture}[cell/.style={minimum width=1.55cm, minimum height=1.5cm, font=\small\bfseries, text=white, inner sep=0}]
   \foreach \l/\m [count=\i] in {1/OS,2/WS,3/WS,4/WS,5/WS,6/OS,7/OS,{24}/OS,{27}/OS,{29}/OS,11/OS,12/OS,13/OS}{
@@ -285,25 +260,43 @@ picks:
   }
   \node[font=\scriptsize, text=mute, anchor=east] at (0.6,-1.15) {layer};
 \end{tikzpicture}}
+\par{\footnotesize\color{mute} dataflow picked per layer by energy$\times$delay\mdl[1]}
 \par\smallskip\raggedright
-\textbf{Large early feature maps $\to$ \WS.} OS needs each input copied up to nine times (im2col\sld{Ch8:p26}); here that no
-longer fits in the on-chip buffer and must be fetched again from DRAM, costing 2.3--2.8$\times$ the energy of WS.
-\textbf{Small deep feature maps $\to$ \OS}, which needs far fewer cycles.
-\par\medskip\centering
+\begin{itemize}
+\item Big early maps $\rightarrow$ \WS\ (OS im2col\sld{Ch8:p26} spills to DRAM)
+\item Small deep maps $\rightarrow$ \OS\ (far fewer cycles)
+\end{itemize}
+\par\smallskip\centering
 \begin{tikzpicture}
 \begin{axis}[xbar, width=0.8\linewidth, height=4.2cm, bar width=0.75cm, bar shift=0pt, xmin=0, xmax=1.2,
   ymin=0.4, ymax=3.6, ytick={1,2,3}, yticklabels={\textbf{switcher},OS only,WS only}, axis x line=none, axis y line*=left,
   y axis line style={draw=none}, yticklabel style={font=\small}, major tick length=0pt,
   nodes near coords, nodes near coords style={font=\small, anchor=west}, point meta=explicit symbolic,
-  title={\small VGG16 energy $\times$ delay, normalized to WS only}]
+  title={\small VGG16 energy $\times$ delay vs.\ WS only\mdl[1]}]
 \addplot[fill=wscol, draw=none] coordinates {(1.0,3)[1.00]};
 \addplot[fill=oscol!55, draw=none] coordinates {(0.575,2)[0.58]};
 \addplot[fill=oscol, draw=none] coordinates {(0.547,1)[\textbf{0.55}]};
 \end{axis}
 \end{tikzpicture}
-\par\smallskip\raggedright
-Choosing per layer beats both fixed choices. Most of the gain is speed: $2.9\times$ fewer cycles than WS everywhere, for
-$1.56\times$ its energy.
+\end{block}
+
+\begin{block}{FPGA: Cyclone IV GX (Quartus Lite 20.1)}
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Part 1 & Part 2 & \textbf{Final ($+\alpha$)} \\
+\midrule
+Fmax (MHz) & 75.34 & 68.34 & \textbf{50.32} \\
+Power @ Fmax (mW) & 462.96 & 588.95 & \textbf{429.78} \\
+Logic elements & \num{17326} & \num{29686} & \num{27782} \\
+Registers & \num{11937} & \num{12624} & \num{15678} \\
+Hard multipliers & 0 & 0 & 64 \\
+I/O pins & 426 & 431 & 346 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\raggedright\footnotesize\color{mute}
+Slow 100\,\textdegree C corner; 20\% toggle rate. Fmax limited by output-pin paths.
 \end{block}
 
 \end{column}
@@ -314,9 +307,6 @@ $1.56\times$ its energy.
 \begin{block}{\badge{B} Linear attention: $O(N)$, not $O(N^2)$}
 \bigidea{Softmax compares every token with every other ($N^2$ work); linear attention first folds all tokens into a small
 fixed \textbf{state} that each query then reads ($N$ work).}
-\textbf{Why.} Softmax attention builds an $N{\times}N$ table of scores $QK^{\top}$ and needs an exponential, a maximum and a sum
-over all of it. Replacing $\exp(q^{\top}k)$ with $\phi(q)^{\top}\phi(k)$ lets the sums be regrouped, so keys and values are
-combined once into $S$ and $z$:
 \[
 o_i=\frac{\phi(q_i)^{\!\top} S}{\phi(q_i)^{\!\top} z},\qquad S=\sum_j \phi(k_j)\,v_j^{\top},\qquad z=\sum_j\phi(k_j),\qquad \phi=\text{ReLU}
 \]
@@ -327,15 +317,13 @@ o_i=\frac{\phi(q_i)^{\!\top} S}{\phi(q_i)^{\!\top} z},\qquad S=\sum_j \phi(k_j)\
 one head, $d{=}8$ & softmax & \textbf{linear (ours)} & gain \\
 \midrule
 MACs & $2N^2d$ & $2Nd^2$ & $N/d$ \\
-cycles, $N{=}64$ & $\approx$3256 & \textbf{364} (RTL) & \textbf{8.9$\times$} \\
+cycles, $N{=}64$ & $\approx$3256\mdl[1] & \textbf{364} (RTL) & \textbf{8.9$\times$}\mdl[1] \\
 buffer & $N^2$ scores, 8\,kB & $8{\times}8$ state, 128\,B & \textbf{64$\times$} \\
 extra hardware & $\exp$, max, sum & 4-bit divider & \\
-ViT block, $N{=}64$ / 1024 & & & 1.19$\times$ / \textbf{4.2$\times$} \\
 \bottomrule
 \end{tabular}\par}
-\smallskip
-We train a small 4-bit vision transformer on CIFAR-10: 64 tokens ($4{\times}4$-pixel patches), 6 blocks, 8 heads. With
-$\phi=$ ReLU every operand is an unsigned 4-bit number. One head runs in three phases on the array:
+\medskip
+\textbf{One head on the array} (4-bit ViT, 64 tokens, 6 blocks, 8 heads)
 \par\medskip
 \centering
 \resizebox{0.85\linewidth}{!}{%
@@ -349,22 +337,20 @@ $\phi=$ ReLU every operand is an unsigned 4-bit number. One head runs in three p
 \end{tikzpicture}}
 \par\medskip\raggedright
 \begin{itemize}
-\item \textbf{Both modes in one layer.} Each row of $S$ that drains out in OS mode is already laid out as a WS weight word
-for phase B, so no transpose is needed.
-\item \textbf{Normalizer for free.} Appending a constant 1 to each value makes the array compute $z$ in the same pass as $S$.
-\item \textbf{Small divider.} Because $\phi\ge0$, each output is a weighted average of 4-bit values, so the quotient fits in 4
-bits and the divider needs only 4 steps.
+\item \textbf{Both dataflows in one layer}; OS drain is already a WS weight word (no transpose)
+\item Constant 1 appended to $v$ $\rightarrow$ \textbf{$z$ for free}
+\item $\phi\ge0$ $\rightarrow$ output fits 4 bits $\rightarrow$ \textbf{4-step divider}
 \end{itemize}
 \end{block}
 
-\begin{block}{What it buys: scaling with sequence length}
+\begin{block}{What it buys: scaling with $N$}
 \bigidea{At 64 tokens attention is a small part of the work; the advantage \textbf{grows quickly with $N$}, for 1.2 points of accuracy.}
 \centering
 \begin{tikzpicture}
 \begin{axis}[xbar stacked, width=0.83\linewidth, height=6.4cm, bar width=0.5cm, xmin=0, xmax=5.2,
   ytick={1,2,3.5,4.5,6,7}, yticklabels={$N{=}1024$ softmax, linear, $N{=}256$ softmax, linear, $N{=}64$ softmax, linear},
   yticklabel style={font=\small}, tick label style={font=\small}, axis x line*=bottom, axis y line*=left,
-  xlabel={\small cycles of one ViT block (linear $=1$)}, ymin=0.3, ymax=7.7,
+  xlabel={\small cycles of one ViT block (linear $=1$)\mdl[1]}, ymin=0.3, ymax=7.7,
   legend style={at={(0.98,0.97)}, anchor=north east, draw=none, font=\small, fill=white}, legend cell align=left]
 \addplot[fill=mute!35, draw=none] coordinates {(0.984,1) (0.984,2) (0.984,3.5) (0.984,4.5) (0.976,6) (0.976,7)};
 \addplot[fill=oscol, draw=none] coordinates {(3.225,1) (0,2) (0.753,3.5) (0,4.5) (0.218,6) (0,7)};
@@ -375,77 +361,20 @@ bits and the divider needs only 4 steps.
 \node[font=\small\bfseries, anchor=west] at (axis cs:1.24,6) {1.19$\times$};
 \end{axis}
 \end{tikzpicture}
-\par\smallskip\raggedright\small
-Cycles of one block; $N{=}64$ attention is measured in RTL, the rest comes from our RTL-calibrated model. The projections
-and MLP cost the same either way. Softmax attention is 18\% of a block at
-64 tokens but 77\% at 1024; linear attention stays near 2\%.
-\par\smallskip
-\textbf{Accuracy.} The softmax model reaches 83.31\%. We convert it to linear attention by training it to imitate the softmax
-attention, as in LoLCATs and LoLA~[3,4], and then quantize it: \textbf{82.09\%} on the bit-exact hardware. A version with no
-attention at all still gets 81.89\%, so we claim an exact, cheap mapping, not that CIFAR-10 needs attention.
-\end{block}
-
-
-
-\end{column}
-
-% ---------------------------------------------------------------- column 4
-\begin{column}{0.235\paperwidth}
-
-\begin{block}{\badge{C} Zero-guard gating}
-\bigidea{80--88\% of the multiplications in our VGG layers involve a zero, so a guard bit lets the PE \textbf{stay still}.}
-After ReLU and quantization many operands are zero\sld{Ch9:p17}. As in Moons \& Verhelst~[5]\sld{Ch10:p3--5}, each operand
-carries a bit that marks it as zero, and the PE uses it to avoid switching. The outputs do not change.
-\par\medskip
-\begin{itemize}
-\item In \WS\ the weight never changes, so ignoring a zero activation keeps the multiplier completely still.
-\item In \OS\ a new weight arrives every cycle. Keeping the old activation would multiply it by the new weight and make the
-      multiplier switch \emph{more}, the ``limitation of gating'' from class\sld{Ch10:p5}. Instead we feed a real 0 and do not
-      clock the accumulator.
-\end{itemize}
-\par\medskip\centering\footnotesize
-\setlength{\tabcolsep}{3pt}
-\resizebox{\linewidth}{!}{\begin{tabular}{@{}llrrrr@{}}
+\par{\footnotesize\color{mute} Only $N{=}64$ linear attention is measured in RTL; the rest is modelled\mdl[1]}
+\par\medskip\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lr@{}}
 \toprule
-workload & flow & zero MACs & product toggles & reg.\ enables & array energy$^*$ \\
+ViT on CIFAR-10 & accuracy \\
 \midrule
-VGG f27/f24/f29 & \WS & 80--88\% & $-48/{-58}/{-52}\%$ & $-9\%$ & $-13/{-14}/{-14}\%$ \\
-VGG f27/f24/f29 & \OS & 76--84\% & $0\%$ & $-66/{-72}/{-61}\%$ & $-42/{-46}/{-36}\%$ \\
-Part 2 $\Delta X$ frames & \WS & 34\% & $-22\%$ & $-6\%$ & $-12\%$ \\
-ViT attention, L0 & both & 45\% & $-17\%$ & $-14\%$ & $-14\%$ \\
-dense random (control) & \OS & 0\% & 0\% & 0\% & 0\% \\
+softmax teacher & 83.31\% \\
+linear, 4-bit, bit-exact hardware (LoLCATs/LoLA recipe [3,4]) & \textbf{82.09\%} \\
+no attention at all (control) & 81.89\% \\
 \bottomrule
-\end{tabular}}
-\par\smallskip\raggedright\footnotesize
-Bit toggles counted in simulation over all 64 PEs, gating on versus off. WS saves mostly in the multiplier, OS mostly in
-register clocking. $^*$Energy from a toggle-cost model; with costs halved or doubled, \WS\ saves 10--24\% and \OS\ 19--61\%.
-\par\medskip\normalsize
-\textbf{What it is worth.} On these layers the array uses only 3--6\% of the chip's energy; reading and writing memory uses
-the rest. Gating therefore saves just 0.4--2.4\% of the chip's energy, while running f24 in \OS\ instead of \WS\ uses
-$4.3\times$ less. \textbf{The choice of dataflow matters far more than gating.} We also tried skipping memory reads of
-all-zero words, as Moons' chip does\sld{Ch10:p3}: it skips about half the WS reads, but nearly all of them are border padding,
-which plain addressing could skip anyway.
+\end{tabular}
 \end{block}
 
-
-
-
-\begin{block}{Verification}
-\bigidea{Every result is checked \textbf{bit for bit} against PyTorch.}
-Expected outputs come from the trained PyTorch models, computed in integers\sld{Ch10:p9--11}. All 26 regression runs pass,
-covering WS, OS, video frames and attention with gating on and off. All 144 attention heads we tested (6 layers, 3 images,
-8 heads) match exactly, and bugs we injected on purpose are caught.
-\end{block}
-
-\begin{alertblock}{Takeaways}
-\begin{enumerate}
-\item[\textbf{1}] The best dataflow \textbf{depends on the layer}. One bit on the same PE gives both, and choosing per layer
-cuts VGG16's energy $\times$ delay by 45\%.
-\item[\textbf{2}] Linear attention makes attention cost \textbf{grow with $N$}, not $N^2$, and it uses \textbf{both dataflows
-within one layer}.
-\item[\textbf{3}] Skipping zeros saves energy inside the array, but \textbf{memory traffic decides} what the chip uses.
-\end{enumerate}
-\end{alertblock}
 
 \begin{block}{References}
 \scriptsize
@@ -456,6 +385,81 @@ within one layer}.
 [5] B.~Moons, M.~Verhelst, ``An energy-efficient precision-scalable ConvNet processor in 40-nm CMOS,'' JSSC 2017.
 [6] A.~Dosovitskiy et al., ``An image is worth 16x16 words,'' ICLR 2021.
 \end{block}
+
+\end{column}
+
+% ---------------------------------------------------------------- column 4
+\begin{column}{0.235\paperwidth}
+
+\begin{block}{\badge{C} Zero-guard gating}
+\bigidea{80--88\% of the multiplications in our VGG layers involve a zero, so a guard bit lets the PE \textbf{stay still}.}
+\begin{itemize}
+\item Guard bit marks zero operands, as in Moons \& Verhelst [5]\sld{Ch10:p3--5}
+\item \WS: zero activation not latched $\rightarrow$ multiplier still
+\item \OS: feed a real 0, skip the accumulator clock (holding would toggle \emph{more}\sld{Ch10:p5})
+\item Outputs unchanged
+\end{itemize}
+\par\medskip\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\small\begin{tabular}{@{}llrrrr@{}}
+\toprule
+workload & flow & zero MACs & product toggles & reg.\ enables & array energy\mdl[2] \\
+\midrule
+VGG f27/f24/f29 & \WS & 80--88\% & $-48/{-58}/{-52}\%$ & $-9\%$ & $-13/{-14}/{-14}\%$ \\
+VGG f27/f24/f29 & \OS & 76--84\% & $0\%$ & $-66/{-72}/{-61}\%$ & $-42/{-46}/{-36}\%$ \\
+Part 2 $\Delta X$ frames & \WS & 34\% & $-22\%$ & $-6\%$ & $-12\%$ \\
+ViT attention, L0 & both & 45\% & $-17\%$ & $-14\%$ & $-14\%$ \\
+dense random (control) & \OS & 0\% & 0\% & 0\% & 0\% \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\raggedright\footnotesize\color{mute}
+Toggles counted in RTL simulation over all 64 PEs; array energy is modelled from them\mdl[2].
+\par\medskip\normalsize\color{ink}
+\textbf{What it is worth:} on-chip energy of f24\mdl[2]
+\par\smallskip\centering
+\begin{tikzpicture}
+\begin{axis}[ybar stacked, width=0.9\linewidth, height=6.2cm, bar width=1.5cm, ymin=0, ymax=1.25, clip=false,
+  symbolic x coords={WS off,WS on,OS off,OS on}, xtick=data, tick label style={font=\small},
+  ylabel={\small on-chip energy (WS off $=1$)}, axis lines*=left, ymajorgrids, grid style={rule}, area legend,
+  legend style={at={(0.75,0.98)}, anchor=north, draw=none, font=\small, fill=white}, legend cell align=left]
+\addplot[fill=mute!35, draw=none] coordinates {(WS off,0.960) (WS on,0.960) (OS off,0.224) (OS on,0.224)};
+\addplot[fill=oscol, draw=none] coordinates {(WS off,0.040) (WS on,0.034) (OS off,0.009) (OS on,0.005)};
+\legend{memory, array}
+\node[font=\small\bfseries, anchor=south] at (axis cs:WS on,1.0) {$-0.6\%$};
+\node[font=\small\bfseries, anchor=south] at (axis cs:OS off,0.24) {$4.3\times$ less};
+\node[font=\small\bfseries, anchor=south] at (axis cs:OS on,0.24) {$-1.8\%$};
+\end{axis}
+\end{tikzpicture}
+\par\smallskip\raggedright
+\begin{itemize}
+\item Array = 3--6\% of on-chip energy $\rightarrow$ gating saves \textbf{0.4--2.4\%}\mdl[2]
+\item \textbf{Dataflow choice matters far more than gating}
+\item Skipping all-zero SRAM words\sld{Ch10:p3}: mostly border padding
+\end{itemize}
+\end{block}
+
+
+\begin{alertblock}{Takeaways}
+\begin{enumerate}
+\item[\textbf{1}] Dataflow \textbf{depends on the layer}: per-layer choice $\rightarrow$ 0.55$\times$ EDP\mdl[1]
+\item[\textbf{2}] Linear attention: cost \textbf{grows with $N$}, uses \textbf{both dataflows}
+\item[\textbf{3}] \textbf{Memory traffic}, not arithmetic, decides energy
+\end{enumerate}
+\end{alertblock}
+
+\begin{block}{Models used (values marked \textsuperscript{\textcolor{gold}{M}})}
+\scriptsize\raggedright
+Unmarked numbers are measured: RTL simulation (cycles, toggles, exactness) or Quartus (Fmax; power is Quartus's estimate at a 20\% toggle rate).
+\par\smallskip
+\textbf{\textcolor{mdlcol}{M1}\ Cycle + memory-energy model} ({\ttfamily dataflow\_model.py}). Cycles from the RTL's measured formulas: WS pass $L{+}58$,
+OS tile $K{+}29$ (match RTL on our layers). Energy from SRAM/DRAM access counts with Eyeriss normalized costs [2]: buffer $6\times$,
+DRAM $200\times$ a 16-bit MAC; 4-bit MAC $=1/16$\sld{Ch5:p14}. OS im2col beyond the buffer is re-fetched from DRAM. Softmax head =
+$QK^{\top}$ (WS) + 3 SFU passes (exp LUT, max, sum) + $PV$ (OS) on the same array.
+\par\smallskip
+\textbf{\textcolor{mdlcol}{M2}\ Toggle-energy model} ({\ttfamily zg\_energy\_model.py}). Bit toggles counted in RTL simulation, costed per event: register/adder bit
+1, multiplier output 4, flip-flop clock 0.5; scaled so an ungated MAC = one 4-bit MAC. Memory energy as in M1.
+\end{block}
+
 
 \end{column}
 \end{columns}
