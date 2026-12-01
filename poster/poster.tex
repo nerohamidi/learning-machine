@@ -138,7 +138,7 @@ transformer bit-exactly}\\[1.2ex]
 \par\smallskip\raggedright
 \textbf{Part 1:} 4-bit VGG16, \code{features[27]} squeezed to $8{\to}8$\sld{Ch7:p19, Ch8:p5--21}
 \par\smallskip\centering\small
-\setlength{\tabcolsep}{6pt}
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.3}
 \begin{tabular}{@{}lr@{}}
 \toprule
 CIFAR-10 accuracy (4-bit) & \textbf{91.60\%} \\
@@ -153,7 +153,7 @@ faster controller\sld{Ch9:p2--4} & \textbf{1.9--2.0$\times$} fewer cycles \\
 \par{\footnotesize\color{mute} One weight load, then 5 passes: $X_0^{hi}$, $X_0^{lo}$, $\Delta X_{1..3}$}
 \par\smallskip
 \begin{tikzpicture}
-\begin{axis}[xbar, width=0.78\linewidth, height=4.0cm, bar width=0.9cm, bar shift=0pt, xmin=0, xmax=40000,
+\begin{axis}[xbar, width=0.78\linewidth, height=6.4cm, bar width=1.2cm, bar shift=0pt, xmin=0, xmax=40000,
   ymin=0.4, ymax=2.6, ytick={1,2}, yticklabels={differential,conventional}, axis x line=none, axis y line*=left,
   y axis line style={draw=none}, yticklabel style={font=\small}, major tick length=0pt,
   nodes near coords, nodes near coords style={font=\small, anchor=west}, point meta=explicit symbolic]
@@ -169,7 +169,7 @@ faster controller\sld{Ch9:p2--4} & \textbf{1.9--2.0$\times$} fewer cycles \\
 \begin{block}{Verification}
 \bigidea{Every result is checked \textbf{bit for bit} against PyTorch.}
 \centering\small
-\setlength{\tabcolsep}{6pt}
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.4}
 \begin{tabular}{@{}lr@{}}
 \toprule
 regression runs (WS, OS, video, attention; gating on/off) & \textbf{26/26} \\
@@ -218,7 +218,7 @@ injected bugs caught & \textbf{all} \\
 \textbf{Cycles, measured in RTL} (identical outputs)
 \par\smallskip
 \begin{tikzpicture}
-\begin{axis}[ybar, width=0.98\linewidth, height=7.4cm, bar width=1.4cm, ymode=log, ymin=100, ymax=300000,
+\begin{axis}[ybar, width=0.98\linewidth, height=6.7cm, bar width=1.4cm, ymode=log, ymin=100, ymax=300000,
   symbolic x coords={f27,f24,f29}, xtick=data, enlarge x limits=0.25,
   xticklabels={{f27\\[-2pt]\footnotesize $8{\to}8$},{f24\\[-2pt]\footnotesize $256{\to}8$},{f29\\[-2pt]\footnotesize $8{\to}512$}},
   xticklabel style={align=center}, ylabel={cycles (log)}, ylabel style={font=\small},
@@ -308,7 +308,7 @@ fixed \textbf{state} that each query then reads ($N$ work).}
 o_i=\frac{\phi(q_i)^{\!\top} S}{\phi(q_i)^{\!\top} z},\qquad S=\sum_j \phi(k_j)\,v_j^{\top},\qquad z=\sum_j\phi(k_j),\qquad \phi=\text{ReLU}
 \]
 \par\smallskip
-{\centering\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}
+{\centering\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.3}
 \begin{tabular}{@{}lccc@{}}
 \toprule
 one head, $d{=}8$ & softmax & \textbf{linear (ours)} & gain \\
@@ -323,7 +323,7 @@ extra hardware & $\exp$, max, sum & 4-bit divider & \\
 \textbf{One head on the array} (4-bit ViT, 64 tokens, 6 blocks, 8 heads)
 \par\medskip
 \centering
-\resizebox{0.85\linewidth}{!}{%
+\resizebox{0.98\linewidth}{!}{%
 \begin{tikzpicture}[font=\small, >={Stealth[length=9pt]}, line width=1.4pt,
   ph/.style={draw, rounded corners=6pt, minimum height=4.6cm, text width=5.6cm, align=center, inner sep=6pt}]
   \node[ph, draw=oscol, fill=oscol!12] (a) {\textbf{\textcolor{oscol}{A $\cdot$ OS}}\\ state $S=\phi(K)^{\!\top}[V\,|\,1]$\\ 64 reduction steps\\[3pt] \textbf{96 cyc}};
@@ -344,7 +344,7 @@ extra hardware & $\exp$, max, sum & 4-bit divider & \\
 \bigidea{At 64 tokens attention is a small part of the work; the advantage \textbf{grows quickly with $N$}, for 1.2 points of accuracy.}
 \centering
 \begin{tikzpicture}
-\begin{axis}[xbar stacked, width=0.83\linewidth, height=6.4cm, bar width=0.5cm, xmin=0, xmax=5.2,
+\begin{axis}[xbar stacked, width=0.83\linewidth, height=12.5cm, bar width=0.95cm, xmin=0, xmax=5.2,
   ytick={1,2,3.5,4.5,6,7}, yticklabels={$N{=}1024$ softmax, linear, $N{=}256$ softmax, linear, $N{=}64$ softmax, linear},
   yticklabel style={font=\small}, tick label style={font=\small}, axis x line*=bottom, axis y line*=left,
   xlabel={\small cycles of one ViT block (linear $=1$)}, ymin=0.3, ymax=7.7,
@@ -360,7 +360,7 @@ extra hardware & $\exp$, max, sum & 4-bit divider & \\
 \end{tikzpicture}
 \par{\footnotesize\color{mute} Only $N{=}64$ linear attention is measured in RTL; the rest is modelled}
 \par\medskip\small
-\setlength{\tabcolsep}{6pt}
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{@{}lr@{}}
 \toprule
 ViT on CIFAR-10 & accuracy \\
@@ -388,7 +388,7 @@ no attention at all (control) & 81.89\% \\
 \item Outputs unchanged
 \end{itemize}
 \par\medskip\centering\footnotesize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.5}
 \resizebox{\linewidth}{!}{\small\begin{tabular}{@{}llrrrr@{}}
 \toprule
 workload & flow & zero MACs & product toggles & reg.\ enables & array energy \\
@@ -406,7 +406,7 @@ Toggles counted in RTL simulation over all 64 PEs; array energy is modelled from
 \textbf{What it is worth:} on-chip energy of f24
 \par\smallskip\centering
 \begin{tikzpicture}
-\begin{axis}[ybar stacked, width=0.9\linewidth, height=6.2cm, bar width=1.5cm, ymin=0, ymax=1.25, clip=false,
+\begin{axis}[ybar stacked, width=0.9\linewidth, height=14.2cm, bar width=2.0cm, ymin=0, ymax=1.25, clip=false,
   symbolic x coords={WS off,WS on,OS off,OS on}, xtick=data, tick label style={font=\small},
   ylabel={\small on-chip energy (WS off $=1$)}, axis lines*=left, ymajorgrids, grid style={rule}, area legend,
   legend style={at={(0.75,0.98)}, anchor=north, draw=none, font=\small, fill=white}, legend cell align=left]
@@ -428,7 +428,7 @@ Toggles counted in RTL simulation over all 64 PEs; array energy is modelled from
 
 
 \begin{alertblock}{Takeaways}
-\begin{enumerate}
+\begin{enumerate}\setlength{\itemsep}{0.8ex}
 \item[\textbf{1}] Dataflow \textbf{depends on the layer}: per-layer choice $\rightarrow$ 0.55$\times$ EDP
 \item[\textbf{2}] Linear attention: cost \textbf{grows with $N$}, uses \textbf{both dataflows}
 \item[\textbf{3}] \textbf{Memory traffic}, not arithmetic, decides energy
@@ -438,7 +438,7 @@ Toggles counted in RTL simulation over all 64 PEs; array energy is modelled from
 
 
 \begin{block}{References}
-\scriptsize
+\footnotesize
 [1] M.~Kang, ECE 284 lecture slides, UCSD, Fall 2026 ([1, Ch$x$:p$y$] = chapter $x$, page $y$).
 [2] Y.-H.~Chen, J.~Emer, V.~Sze, ``Eyeriss,'' ISCA 2016.
 [3] L.~McDermott, R.~W.~Heath Jr., R.~Parhi, ``LoLA: Low-rank linear attention with sparse caching,'' TMLR 2026.
