@@ -40,6 +40,7 @@ CIFAR-10 is not in the repo either; the scripts download it into `software/data/
 | `hardware/sim/` | Testbenches (`core_tb*.v`), filelists, stimulus folders (`stim*`), regression script and logs |
 | `hardware/fpga/` | Quartus project, flow/power scripts, and timing/power reports for each part |
 | `report/` | Report source (`report.tex`), figures, figure scripts and `report.pdf` |
+| `progress_report/` | Final progress report (`progress_report.tex`, `progress_report.pdf`): status of every step and the three +alphas |
 | `poster/` | Poster (beamerposter, 36×27 in), `poster.pdf`; a strip of four plain-sentence findings across the top, and each talk section opens with a one-line "Big idea" box; uses the figures in `report/figs/` |
 | `presentation/` | Presentation plan: speaking turns, script, Q&A prep and the lecture slides each turn draws on (references only; slide images are not in the repo). Goes with `poster/poster.pdf` |
 | `alternative_presentation_plan/` | The team's timed speaking script (six turns) with review edits, Q&A prep including the post-fit-netlist measurements, and numbers to know |
