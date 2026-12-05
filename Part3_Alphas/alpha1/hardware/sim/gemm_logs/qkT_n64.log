@@ -1,0 +1,8 @@
+dir=stim_gemm/qkT_n64  itiles=1 otiles=8 relu=0 nij=64 onij=64  schedule=optimized
+outputs checked: 512 vectors (4096 values), mismatches: 0, control errors: 0
+cycles: L1 load 74 | compute (kernel+L0+exec+OFIFO) 976 | accumulate 2568 | ReLU 0 | total 3632
+activity: MACs issued 32768, zero-guarded 0 (0.0%) | toggles: a_q 71452  b_q 2016  product 95006  c_q 168476  (sum 336950) | reg write-enable bits 3810304
+sram: xmem rd 576 wr 57 | wmem rd 0 wr 0 | pmem rd 512 wr 1024 (rd/wr incl. DRAM->L1 fills)
+fetch guard: gated xmem rd 0 wr 0 | gated wmem rd 0 wr 0 | zero fields in reads (16b/8b/4b): xmem 0 1 307  wmem 0 0 0
+RESULT: PASS
+core_tb_tiled.v:366: $finish called at 3643000 (1ps)

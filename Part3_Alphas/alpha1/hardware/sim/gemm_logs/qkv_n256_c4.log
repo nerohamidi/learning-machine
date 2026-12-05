@@ -1,0 +1,8 @@
+dir=stim_gemm/qkv_n256_c4  OS: 32 pixel tiles x 4 oc tiles, K=128, relu=0, zero gating=0
+outputs checked: 1024 vectors (8192 values), mismatches: 0
+cycles: L1 load 17028 | compute (stream+drain+write-back) 20096 | total 37140 | tiles 128 | execute 16384
+activity: MACs issued 1048576, zero-guarded 0 (0.0%) | toggles: a_q 2107504  b_q 2092408  product 5026415  c_q 3895436  (sum 13121763) | reg write-enable bits 26214400
+sram: xmem rd 16384 wr 16384 | wmem rd 16384 wr 512 | pmem rd 0 wr 1024 (rd/wr incl. DRAM->L1 fills)
+fetch guard: gated xmem rd 0 wr 0 | gated wmem rd 0 wr 0 | zero fields in reads (16b/8b/4b): xmem 0 300 8552  wmem 0 256 8192
+RESULT: PASS
+core_tb_os.v:255: $finish called at 37151000 (1ps)

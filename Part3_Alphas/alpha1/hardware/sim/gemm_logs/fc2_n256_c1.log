@@ -1,0 +1,8 @@
+dir=stim_gemm/fc2_n256_c1  OS: 32 pixel tiles x 4 oc tiles, K=256, relu=0, zero gating=0
+outputs checked: 1024 vectors (8192 values), mismatches: 0
+cycles: L1 load 33924 | compute (stream+drain+write-back) 36480 | total 70420 | tiles 128 | execute 32768
+activity: MACs issued 2097152, zero-guarded 0 (0.0%) | toggles: a_q 4200632  b_q 4157440  product 10041123  c_q 7313582  (sum 25712777) | reg write-enable bits 51380224
+sram: xmem rd 32768 wr 32768 | wmem rd 32768 wr 1024 | pmem rd 0 wr 1024 (rd/wr incl. DRAM->L1 fills)
+fetch guard: gated xmem rd 0 wr 0 | gated wmem rd 0 wr 0 | zero fields in reads (16b/8b/4b): xmem 0 564 16840  wmem 0 640 16224
+RESULT: PASS
+core_tb_os.v:255: $finish called at 70431000 (1ps)

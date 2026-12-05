@@ -1,0 +1,67 @@
+\documentclass[10pt]{article}
+% Build: latexmk -pdf progress_report.tex   (in progress_report/)
+\usepackage[margin=0.7in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{array,multirow,booktabs,longtable}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\newcommand{\done}{Complete}
+\newcommand{\prog}{\textcolor{orange!80!black}{In progress}}
+\newcommand{\inc}{\textcolor{red!70!black}{Incomplete}}
+\newcolumntype{N}{>{\raggedright\arraybackslash}p{7.6cm}}
+\renewcommand{\arraystretch}{1.25}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries ECE284 FA26 Final Progress Report}\\[4pt]
+Team Learning Machine: Nero Hamidi, Max Shi, Justin Song, Tong Linghu\\[2pt]
+\url{https://github.com/nerohamidi/learning-machine}
+\end{center}
+
+\noindent Poster: \texttt{Part4\_docs/poster/poster.pdf}. Report: \texttt{Part4\_docs/report/report.pdf}.
+RTL: \texttt{Part1\_Vanilla/}, \texttt{Part2\_Diff\_Processing/}, \texttt{Part3\_Alphas/alpha1/} (WS/OS, gating), \texttt{alpha2/} (linear attention).
+Regression (26/26 runs pass): \texttt{Part3\_Alphas/alpha1/hardware/sim/run\_alpha.sh}.
+
+\medskip
+\noindent\textbf{1. Progress status}
+
+\small
+\begin{longtable}{|>{\bfseries\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.6cm}|N|}
+\hline
+\multicolumn{2}{|l|}{\textbf{Item}} & \textbf{Current status} & \textbf{Status at poster} & \textbf{Note} \\
+\hline\endhead
+\multirow{6}{=}{Part 1}
+ & Step 1: QAT      & \done & \done & 4-bit VGG16, \texttt{features[27]} squeezed to 8$\to$8; 91.60\% on CIFAR-10 \\\cline{2-5}
+ & Step 2: RTL core & \done & \done & Core and corelet (L0, MAC array, OFIFO, SFU, SRAMs) \\\cline{2-5}
+ & Step 3: Testbench& \done & \done & Stimulus generated from the trained model \\\cline{2-5}
+ & Step 4: Verify   & \done & \done & \texttt{psum.txt}: all 16 vectors match; tiled layers \texttt{features[24]/[27]/[29]} also exact \\\cline{2-5}
+ & Step 5: FPGA     & \done & \done & 75.34\,MHz, 462.96\,mW (slow corner, 20\% toggle rate) \\\cline{2-5}
+ & Step 6: +alpha   & \done & \done & See Alpha 1--3 below \\\hline
+\multirow{6}{=}{Part 2}
+ & Step 1: Reference      & \done & \done & 8-bit key frame $X_0$ run as signed high + unsigned low nibble \\\cline{2-5}
+ & Step 2: Differential   & \done & \done & $\Delta X_i = X_i - X_0$ in 4 bits; all lie in $[-7,7]$, none saturates \\\cline{2-5}
+ & Step 3: Reconstruction & \done & \done & $Y_i = Y_0 + W{*}\Delta X_i$ in the SFU; frames 1--3 exact (MSE 0) \\\cline{2-5}
+ & Step 4: RTL changes    & \done & \done & Signed/unsigned PE mode, SFU streaming accumulate, dual-port pmem; 68.34\,MHz, 588.95\,mW \\\cline{2-5}
+ & Step 5: Verification   & \done & \done & \texttt{y0}--\texttt{y3.txt}: 0 of 256 mismatched in each \\\cline{2-5}
+ & Step 6: Analysis       & \done & \done & 45 passes / 17,842 cycles vs.\ 72 / 28,081 at 8 bits ($1.57\times$) \\\hline
+\multirow{2}{=}{Alpha 1: WS/OS switching}
+ & RTL       & \done & \done & PE switches between weight- and output-stationary at run time; $5.2$--$7.3\times$ fewer cycles on the squeezed layers \\\cline{2-5}
+ & EDP model & \done & \done & VGG16 energy--delay $0.55\times$; based on measured cycle counts and modelled memory costs \\\hline
+\multirow{3}{=}{Alpha 2: Zero-guard gating}
+ & RTL           & \done & \done & PE does not switch on zero operands; same outputs, array energy $-12$ to $-46\%$ (model) \\\cline{2-5}
+ & Zero skipping & \prog & \inc  & Skip SRAM reads of all-zero words (memory dominates on-chip energy) \\\cline{2-5}
+ & Further improvements & \inc & \inc & Check whether different addressing gives larger memory savings \\\hline
+\multirow{2}{=}{Alpha 3: Linear attention}
+ & RTL & \done & \done & Replaces softmax by folding tokens into a fixed $d{\times}d$ state; 4-bit ViT at 82.09\%, 144/144 heads exact, $8.9\times$ fewer cycles, $64\times$ less buffer per head \\\cline{2-5}
+ & Larger datasets / further testing & \prog & \inc & How attention quality changes on larger or different datasets \\\hline
+\end{longtable}
+
+\normalsize
+\noindent Final FPGA design with all three alphas: 50.32\,MHz, 429.78\,mW.
+
+\end{document}

@@ -1,0 +1,4 @@
+OS multi-image regression: 120 / 120 runs PASS
+  features[27]: 100 / 100 PASS, total mismatches 0
+  features[24]: 10 / 10 PASS, total mismatches 0
+  features[29]: 10 / 10 PASS, total mismatches 0

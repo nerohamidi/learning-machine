@@ -1,0 +1,11 @@
+dir=stim_f27  itiles=1 otiles=1 relu=1 nij=36 onij=16  schedule=optimized
+VCD info: dumpfile ../sim_gl/vcd/ws_f27_zg0.vcd opened for output.
+GL_WINDOW start 1180000 ps
+outputs checked: 16 vectors (128 values), mismatches: 0, control errors: 0
+cycles: L1 load 46 | compute (kernel+L0+exec+OFIFO) 846 | accumulate 209 | ReLU 0 | total 1115
+activity: MACs issued 0, zero-guarded 0 (0.0%) | toggles: a_q 0  b_q 0  product 0  c_q 0  (sum 0) | reg write-enable bits 0
+sram: xmem rd 396 wr 65 | wmem rd 0 wr 0 | pmem rd 144 wr 340 (rd/wr incl. DRAM->L1 fills)
+fetch guard: gated xmem rd 0 wr 0 | gated wmem rd 0 wr 0 | zero fields in reads (16b/8b/4b): xmem 441 1010 2325  wmem 0 0 0
+RESULT: PASS
+GL_WINDOW end 22320000 ps
+core_tb_tiled_gl.v:366: $finish called at 22330000 (1ps)

@@ -1,0 +1,6 @@
+-7.962 ofifo:ofifo_instance|fifo_depth64:col_num[1].fifo_instance|rd_ptr[2] -> sfu:sfu_instance|absor_q[13]_OTERM9_OTERM4401 data 11.864
+-7.956 ofifo:ofifo_instance|fifo_depth64:col_num[1].fifo_instance|rd_ptr[2] -> sfu:sfu_instance|absor_q[13]_OTERM9_OTERM4401 data 11.858
+-7.954 ofifo:ofifo_instance|fifo_depth64:col_num[1].fifo_instance|rd_ptr[2] -> sfu:sfu_instance|absor_q[13]_OTERM9_OTERM4401 data 11.856
+-7.954 ofifo:ofifo_instance|fifo_depth64:col_num[1].fifo_instance|rd_ptr[2] -> sfu:sfu_instance|absor_q[13]_OTERM9_OTERM4401 data 11.856
+-7.953 ofifo:ofifo_instance|fifo_depth64:col_num[1].fifo_instance|rd_ptr[2] -> sfu:sfu_instance|absor_q[13]_OTERM9_OTERM4401 data 11.855
+slow 100C: worst slack -7.962 ns at 4 ns -> Fmax 83.60 MHz

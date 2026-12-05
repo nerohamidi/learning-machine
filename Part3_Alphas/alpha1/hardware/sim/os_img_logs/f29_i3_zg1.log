@@ -1,0 +1,8 @@
+dir=stim_os_img/f29_i3  OS: 2 pixel tiles x 64 oc tiles, K=72, relu=0, zero gating=1
+outputs checked: 1024 vectors (8192 values), mismatches: 0
+cycles: L1 load 4818 | compute (stream+drain+write-back) 12928 | total 17762 | tiles 128 | execute 9216
+activity: MACs issued 589824, zero-guarded 414541 (70.3%) | toggles: a_q 333792  b_q 795888  product 1255506  c_q 987804  (sum 3372990) | reg write-enable bits 6524784
+sram: xmem rd 9216 wr 1 | wmem rd 9216 wr 4608 | pmem rd 0 wr 1024 (rd/wr incl. DRAM->L1 fills)
+fetch guard: gated xmem rd 2304 wr 1 | gated wmem rd 0 wr 0 | zero fields in reads (16b/8b/4b): xmem 7616 19200 46784  wmem 110 2164 17182
+RESULT: PASS
+core_tb_os.v:255: $finish called at 17773000 (1ps)

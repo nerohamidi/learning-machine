@@ -1,0 +1,11 @@
+dir=stim_os_f24  OS: 2 pixel tiles x 1 oc tiles, K=2304, relu=0, zero gating=1
+VCD info: dumpfile ../sim_gl/vcd/os_f24_zg1.vcd opened for output.
+GL_WINDOW start 260000 ps
+GL_WINDOW end 278420000 ps
+outputs checked: 16 vectors (128 values), mismatches: 0
+cycles: L1 load 9228 | compute (stream+drain+write-back) 4678 | total 13922 | tiles 2 | execute 4608
+activity: MACs issued 0, zero-guarded 0 (0.0%) | toggles: a_q 0  b_q 0  product 0  c_q 0  (sum 0) | reg write-enable bits 0
+sram: xmem rd 4608 wr 4608 | wmem rd 4608 wr 4608 | pmem rd 0 wr 16 (rd/wr incl. DRAM->L1 fills)
+fetch guard: gated xmem rd 1494 wr 1494 | gated wmem rd 0 wr 0 | zero fields in reads (16b/8b/4b): xmem 5120 12895 29724  wmem 4 518 6398
+RESULT: PASS
+core_tb_os_gl.v:255: $finish called at 278470000 (1ps)

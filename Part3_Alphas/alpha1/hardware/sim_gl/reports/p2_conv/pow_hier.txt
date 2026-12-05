@@ -1,0 +1,70 @@
+
+; Power Analyzer Summary                                                                   ;
++----------------------------------------+-------------------------------------------------+
+; Power Analyzer Status                  ; Successful - Sat Dec 05 12:13:47 2026           ;
+; Quartus Prime Version                  ; 20.1.0 Build 711 06/05/2020 SJ Lite Edition     ;
+; Revision Name                          ; corelet                                         ;
+; Top-level Entity Name                  ; corelet                                         ;
+; Family                                 ; Cyclone IV GX                                   ;
+; Device                                 ; EP4CGX150DF31I7AD                               ;
+; Power Models                           ; Final                                           ;
+; Total Thermal Power Dissipation        ; 428.38 mW                                       ;
+; Core Dynamic Thermal Power Dissipation ; 199.12 mW                                       ;
+; Core Static Thermal Power Dissipation  ; 120.54 mW                                       ;
+; I/O Thermal Power Dissipation          ; 108.72 mW                                       ;
+; Power Estimation Confidence            ; High: user provided sufficient toggle rate data ;
++----------------------------------------+-------------------------------------------------+
+
+; Thermal Power Dissipation by Block Type                                                                                                                                                                                   ;
++----------------------------+-----------------------------------+-----------------------------+--------------------------------+-------------------------------+---------------------------------------
+; Block Type                 ; Total Thermal Power by Block Type ; Block Thermal Dynamic Power ; Block Thermal Static Power (1) ; Routing Thermal Dynamic Power ; Block Average Toggle Rate (millions of
++----------------------------+-----------------------------------+-----------------------------+--------------------------------+-------------------------------+---------------------------------------
+; Embedded multiplier block  ; 5.32 mW                           ; 5.32 mW                     ; --                             ; 0.00 mW                       ;    4.805                              
+; Embedded multiplier output ; 1.23 mW                           ; 0.00 mW                     ; --                             ; 1.23 mW                       ;    8.650                              
+; Combinational cell         ; 71.27 mW                          ; 27.83 mW                    ; --                             ; 43.44 mW                      ;    6.857                              
+; Clock control block        ; 43.05 mW                          ; 0.00 mW                     ; --                             ; 43.05 mW                      ;  100.000                              
+; Register cell              ; 64.27 mW                          ; 44.27 mW                    ; --                             ; 20.00 mW                      ;    1.688                              
+; I/O                        ; 115.18 mW                         ; 23.03 mW                    ; 78.15 mW                       ; 13.99 mW                      ;   11.658                              
++----------------------------+-----------------------------------+-----------------------------+--------------------------------+-------------------------------+---------------------------------------
+(1) The "Block Thermal Static Power" for all block types except Pins and the Voltage Regulator, if one exists, is part of the "Core Static Thermal Power Dissipation" value found on the PowerPlay Power
+
+; Thermal Power Dissipation by Hierarchy                                                                                                                                                                                                                                                                                                                                        ;
++----------------------------------------------------+--------------------------------------+---------------------------------+-----------------------------------+-----------------------------------+-
+; Compilation Hierarchy Node                         ; Total Thermal Power by Hierarchy (1) ; Block Thermal Dynamic Power (1) ; Block Thermal Static Power (1)(2) ; Routing Thermal Dynamic Power (1) ; 
++----------------------------------------------------+--------------------------------------+---------------------------------+-----------------------------------+-----------------------------------+-
+; |corelet                                           ; 300.30 mW (161.20 mW)                ; 100.44 mW (23.60 mW)            ; 78.15 mW (78.15 mW)               ; 121.71 mW (59.45 mW)              ; 
+;     |hard_block:auto_generated_inst                ; 0.00 mW (0.00 mW)                    ; 0.00 mW (0.00 mW)               ; --                                ; 0.00 mW (0.00 mW)                 ; 
+;     |l0:ififo_instance                             ; 2.38 mW (0.05 mW)                    ; 2.38 mW (0.05 mW)               ; --                                ; 0.00 mW (0.00 mW)                 ; 
+;     |l0:l0_instance                                ; 15.21 mW (0.04 mW)                   ; 8.51 mW (0.04 mW)               ; --                                ; 6.70 mW (0.00 mW)                 ; 
+;     |mac_array:mac_array_instance                  ; 51.26 mW (0.18 mW)                   ; 23.82 mW (0.17 mW)              ; --                                ; 27.44 mW (0.00 mW)                ; 
+;     |ofifo:ofifo_instance                          ; 59.97 mW (0.03 mW)                   ; 37.76 mW (0.03 mW)              ; --                                ; 22.21 mW (0.00 mW)                ; 
+;     |sfu:sfu_instance                              ; 10.29 mW (10.29 mW)                  ; 4.38 mW (4.38 mW)               ; --                                ; 5.91 mW (5.91 mW)                 ; 
++----------------------------------------------------+--------------------------------------+---------------------------------+-----------------------------------+-----------------------------------+-
+(1) Value in parentheses is the power consumed at that level of hierarchy. Value not in parentheses is the power consumed at that level of hierarchy plus the power consumed by all levels of hierarchy 
+
+; Confidence Metric Details                                                                                                                               ;
++----------------------------------------------------------------------------------------+----------------+-------------+----------------+----------------+
+; Data Source                                                                            ; Total          ; Pin         ; Registered     ; Combinational  ;
++----------------------------------------------------------------------------------------+----------------+-------------+----------------+----------------+
+; Simulation (from file)                                                                 ;                ;             ;                ;                ;
+;     -- Simulation time nodes in unknown state                                          ; 0.0%           ;             ;                ;                ;
+;     -- Number of signals with Toggle Rate from Simulation                              ; 48046 (100.0%) ; 346 (98.6%) ; 15678 (100.0%) ; 32022 (100.0%) ;
+;     -- Number of signals with Zero toggle rate, from Simulation                        ; 10019 (20.8%)  ; 47 (13.4%)  ; 2996 (19.1%)   ; 6976 (21.8%)   ;
+;     -- Number of signals with Static Probability from Simulation                       ; 48046 (100.0%) ; 346 (98.6%) ; 15678 (100.0%) ; 32022 (100.0%) ;
+;                                                                                        ;                ;             ;                ;                ;
+; Node, entity or clock assignment                                                       ;                ;             ;                ;                ;
+;     -- Number of signals with Toggle Rate from Node, entity or clock assignment        ; 0 (0.0%)       ; 0 (0.0%)    ; 0 (0.0%)       ; 0 (0.0%)       ;
+;     -- Number of signals with Static Probability from Node, entity or clock assignment ; 0 (0.0%)       ; 0 (0.0%)    ; 0 (0.0%)       ; 0 (0.0%)       ;
+;                                                                                        ;                ;             ;                ;                ;
+; Vectorless estimation                                                                  ;                ;             ;                ;                ;
+;     -- Number of signals with Toggle Rate from Vectorless estimation                   ; 4 (0.0%)       ; 2 (0.6%)    ; 0 (0.0%)       ; 2 (0.0%)       ;
+;     -- Number of signals with Zero toggle rate, from Vectorless estimation             ; 4 (0.0%)       ; 2 (0.6%)    ; 0 (0.0%)       ; 2 (0.0%)       ;
+;     -- Number of signals with Static Probability from Vectorless estimation            ; 4 (0.0%)       ; 2 (0.6%)    ; 0 (0.0%)       ; 2 (0.0%)       ;
+;                                                                                        ;                ;             ;                ;                ;
+; Default assignment                                                                     ;                ;             ;                ;                ;
+;     -- Number of signals with Toggle Rate from Default assignment                      ; 0 (0.0%)       ; 0 (0.0%)    ; 0 (0.0%)       ; 0 (0.0%)       ;
+;     -- Number of signals with Static Probability from Default assignment               ; 3 (0.0%)       ; 3 (0.9%)    ; 0 (0.0%)       ; 0 (0.0%)       ;
+;                                                                                        ;                ;             ;                ;                ;
+; Assumed 0                                                                              ;                ;             ;                ;                ;
+;     -- Number of signals with Toggle Rate assumed 0                                    ; 3 (0.0%)       ; 3 (0.9%)    ; 0 (0.0%)       ; 0 (0.0%)       ;
++----------------------------------------------------------------------------------------+----------------+-------------+----------------+----------------+

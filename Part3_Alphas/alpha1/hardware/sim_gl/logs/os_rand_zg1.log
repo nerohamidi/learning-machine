@@ -1,0 +1,11 @@
+dir=stim_os_rand  OS: 2 pixel tiles x 2 oc tiles, K=100, relu=0, zero gating=1
+VCD info: dumpfile ../sim_gl/vcd/os_rand_zg1.vcd opened for output.
+GL_WINDOW start 4300000 ps
+GL_WINDOW end 18700000 ps
+outputs checked: 32 vectors (256 values), mismatches: 0
+cycles: L1 load 404 | compute (stream+drain+write-back) 516 | total 936 | tiles 4 | execute 400
+activity: MACs issued 0, zero-guarded 0 (0.0%) | toggles: a_q 0  b_q 0  product 0  c_q 0  (sum 0) | reg write-enable bits 0
+sram: xmem rd 400 wr 1 | wmem rd 400 wr 200 | pmem rd 0 wr 32 (rd/wr incl. DRAM->L1 fills)
+fetch guard: gated xmem rd 0 wr 0 | gated wmem rd 0 wr 0 | zero fields in reads (16b/8b/4b): xmem 0 0 0  wmem 0 0 0
+RESULT: PASS
+core_tb_os_gl.v:255: $finish called at 18750000 (1ps)

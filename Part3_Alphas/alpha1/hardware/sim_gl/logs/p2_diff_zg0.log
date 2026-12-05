@@ -1,0 +1,12 @@
+dir=stim_p2  mode=differential  nij=324 onij=256 frames=4  X high nibble unsigned
+VCD info: dumpfile ../sim_gl/vcd/p2_diff_zg0.vcd opened for output.
+GL_WINDOW start 260000 ps
+GL_WINDOW end 356820000 ps
+outputs checked: 4 frames x 256 vectors (8192 values), mismatches: 0, control errors: 0
+passes: 45 (5 per kij x 9 kij) | PE weight loads: 9 | execute cycles: 14580
+cycles: DRAM->xmem 1706 | compute (kernel load + exec + OFIFO->SFU->pmem) 15094 | reconstruction 1026 | total 17842
+activity: MACs issued 0, zero-guarded 0 (0.0%) | toggles: a_q 0  b_q 0  product 0  c_q 0  (sum 0) | reg write-enable bits 0
+sram: xmem rd 14652 wr 1692 | wmem rd 0 wr 0 | pmem rd 12544 wr 12288 (rd/wr incl. DRAM->L1 fills)
+fetch guard: gated xmem rd 0 wr 0 | gated wmem rd 0 wr 0 | zero fields in reads (16b/8b/4b): xmem 6147 13736 38514  wmem 0 0 0
+RESULT: PASS
+core_tb_p2_gl.v:346: $finish called at 356870000 (1ps)

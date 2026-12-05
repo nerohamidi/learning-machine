@@ -1,0 +1,8 @@
+dir=stim_os_img/f24_i2  OS: 2 pixel tiles x 1 oc tiles, K=2304, relu=0, zero gating=0
+outputs checked: 16 vectors (128 values), mismatches: 0
+cycles: L1 load 9228 | compute (stream+drain+write-back) 4678 | total 13922 | tiles 2 | execute 4608
+activity: MACs issued 294912, zero-guarded 0 (0.0%) | toggles: a_q 72208  b_q 522872  product 330642  c_q 100940  (sum 1026662) | reg write-enable bits 7094272
+sram: xmem rd 4608 wr 4608 | wmem rd 4608 wr 4608 | pmem rd 0 wr 16 (rd/wr incl. DRAM->L1 fills)
+fetch guard: gated xmem rd 0 wr 0 | gated wmem rd 0 wr 0 | zero fields in reads (16b/8b/4b): xmem 5781 13786 30867  wmem 4 518 6398
+RESULT: PASS
+core_tb_os.v:255: $finish called at 13933000 (1ps)

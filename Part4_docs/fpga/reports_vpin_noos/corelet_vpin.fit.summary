@@ -1,0 +1,20 @@
+Fitter Status : Successful - Mon Nov 30 21:13:29 2026
+Quartus Prime Version : 20.1.0 Build 711 06/05/2020 SJ Lite Edition
+Revision Name : corelet_vpin
+Top-level Entity Name : corelet
+Family : Cyclone IV GX
+Device : EP4CGX150DF31I7AD
+Timing Models : Final
+Total logic elements : 21,531 / 149,760 ( 14 % )
+    Total combinational functions : 17,962 / 149,760 ( 12 % )
+    Dedicated logic registers : 13,205 / 149,760 ( 9 % )
+Total registers : 13205
+Total pins : 1 / 508 ( < 1 % )
+Total virtual pins : 345
+Total memory bits : 0 / 6,635,520 ( 0 % )
+Embedded Multiplier 9-bit elements : 64 / 720 ( 9 % )
+Total GXB Receiver Channel PCS : 0 / 8 ( 0 % )
+Total GXB Receiver Channel PMA : 0 / 8 ( 0 % )
+Total GXB Transmitter Channel PCS : 0 / 8 ( 0 % )
+Total GXB Transmitter Channel PMA : 0 / 8 ( 0 % )
+Total PLLs : 0 / 8 ( 0 % )

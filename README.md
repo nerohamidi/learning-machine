@@ -2,78 +2,63 @@
 
 Team Learning Machine: Nero Hamidi, Max Shi, Justin Song, Tong Linghu.
 
-Spec: [`instructions.md`](instructions.md).
-
-## Trained model (download first)
-
-The Part 1 checkpoint (4-bit VGG16, `features[27]` squeezed to 8→8, 91.60% on CIFAR-10) is 71 MB. It is not in git.
-Download it from Google Drive:
-
-**https://drive.google.com/file/d/1J1xARZzBRBFzddxVDRegyoGBF_UJmCwP/view?usp=sharing**
-
-Put it at:
-
-```
-software/result/vgg16_quant_4bit_squeeze8/model_best.pth.tar
-```
-
-The Part 1 scripts (`verify_squeeze.py`, `gen_stimulus.py`, `gen_tiled_stimulus.py`, `regression.py`) load it from there.
-`.gitignore` keeps it out of commits. To download from the command line:
-
-```bash
-pip install gdown
-gdown 1J1xARZzBRBFzddxVDRegyoGBF_UJmCwP -O software/result/vgg16_quant_4bit_squeeze8/model_best.pth.tar
-```
-
-CIFAR-10 is not in the repo either; the scripts download it into `software/data/` on first run.
+Spec: [`Part4_docs/instructions.md`](Part4_docs/instructions.md). The repository follows the course submission structure exactly.
 
 ## Layout
 
-| Path | What |
-|---|---|
-| `software/net/` | Quantized, squeezed VGG16 model |
-| `software/scripts/` | QAT training, psum verification, stimulus generation (Part 1, tiled, OS, Part 2), regression, dataflow model |
-| `software/transformer/` | +alpha: 4-bit linear-attention ViT and its bit-exact hardware attention reference |
-| `software/result/` | Training/eval logs; ViT checkpoints in `vit/` |
-| `part2/input_frames/` | Provided Part 2 frames X0–X3 |
-| `hardware/verilog/` | Final RTL (Parts 1, 2 and +alpha); `verilog_part1/` is the Part 1-only snapshot |
-| `hardware/sim/` | Testbenches (`core_tb*.v`), filelists, stimulus folders (`stim*`), regression script and logs |
-| `hardware/fpga/` | Quartus project, flow/power scripts, and timing/power reports for each part |
-| `report/` | Report source (`report.tex`), figures, figure scripts and `report.pdf` |
-| `progress_report/` | Final progress report (`progress_report.tex`, `progress_report.pdf`): status of every step and the three +alphas |
-| `poster/` | Poster (beamerposter, 36×27 in), `poster.pdf`; a strip of four plain-sentence findings across the top, and each talk section opens with a one-line "Big idea" box; uses the figures in `report/figs/` |
-| `presentation/` | Presentation plan: speaking turns, script, Q&A prep and the lecture slides each turn draws on (references only; slide images are not in the repo). Goes with `poster/poster.pdf` |
-| `alternative_presentation_plan/` | The team's timed speaking script (six turns) with review edits, Q&A prep including the post-fit-netlist measurements, and numbers to know |
+```
+Part1_Vanilla/
+├── software/            VGG16 QAT (features[27] squeezed to 8→8), psum check, stimulus generation
+└── hardware/
+    ├── verilog/         Part 1 RTL + core_tb.v
+    └── sim/             filelist, activation.txt, weight_kij0-8.txt, psum.txt (+ psum_kij, acc_address, out)
+Part2_Diff_Processing/   Differential video-frame processing
+├── verilog/             RTL + core_tb.v
+└── sim/                 filelist, stimulus (X0 nibbles, ΔX1–3, weights) and expected outputs y0–y3.txt
+Part3_Alphas/
+├── alpha1/              Array efficiency: WS/OS switching + zero-guard gating (also holds the full regression)
+└── alpha2/              4-bit linear-attention ViT and its attention core in RTL
+Part4_docs/              Report (+ archived earlier version), poster, progress report, presentation plans, FPGA report, spec
+```
 
-## How to run
+Every hardware folder works on its own: its `verilog/` holds every design file it needs, and its `sim/` holds
+`filelist` (paths relative to `sim/`) and the stimulus files, opened by name.
+
+| Folder | Project step |
+|---|---|
+| `Part1_Vanilla/software` | Part 1, Step 1: QAT, 91.60% on CIFAR-10 |
+| `Part1_Vanilla/hardware` | Part 1, Steps 2–4: RTL core, testbench, verification (0 mismatches) |
+| `Part4_docs/fpga` | Part 1, Step 5: FPGA mapping (75.34 MHz, 462.96 mW; 123.32 MHz register-to-register with virtual pins) |
+| `Part3_Alphas` | Part 1, Step 6: +alpha (alpha 1 also holds the full regression, the gate-level netlist simulation with measured power, and the matrix-product cycle sweep) |
+| `Part2_Diff_Processing` | Part 2: 45 vs 72 passes, 17,842 vs 28,081 cycles (1.57×) |
+| `Part4_docs` | Part 3: report (`report/report.pdf`; earlier version in `report/archive_neurips_report/`) and poster |
+
+## Trained model (download first)
+
+The Part 1 checkpoint (71 MB) is not in git. Download it from Google Drive:
+
+**https://drive.google.com/file/d/1J1xARZzBRBFzddxVDRegyoGBF_UJmCwP/view?usp=sharing**
+
+and put it at `Part1_Vanilla/software/result/vgg16_quant_4bit_squeeze8/model_best.pth.tar`:
 
 ```bash
-# software (Python + PyTorch), from software/
-python scripts/verify_squeeze.py                     # needs the checkpoint above
-python scripts/gen_stimulus.py                       # Part 1   -> ../hardware/sim/stim
-python scripts/gen_part2_stimulus.py --out ../hardware/sim/stim_p2   # Part 2
-
-# RTL (iverilog), from hardware/sim/. Every testbench compiles against the final RTL in hardware/verilog/.
-# Part 1: template testbench (features[27]); prints "No error detected"
-iverilog -g2005 -o compiled -c filelist && vvp compiled
-# Part 1: tiled testbench on features[24]/[27]/[29] (+fast=1 = optimized controller, +fast=0 = template schedule)
-iverilog -g2005 -o compiled_tiled -c filelist_tiled && vvp compiled_tiled +dir=stim_f24 +fast=1
-# Part 2: differential vs conventional (~100 s each); prints passes, cycles and RESULT
-iverilog -g2005 -o compiled_p2 -c filelist_p2
-vvp compiled_p2 +mode=diff
-vvp compiled_p2 +mode=conv
-# +alpha: output-stationary mode and the attention core (+zg=1 turns on zero gating and the guarded SRAM fetch)
-iverilog -g2005 -o compiled_os   -c filelist_os   && vvp compiled_os   +dir=stim_os_f24
-iverilog -g2005 -o compiled_attn -c filelist_attn && vvp compiled_attn +dir=stim_attn_l0
-# everything at once -> alpha_logs/, then the summary table
-./run_alpha.sh && python3 summarize_alpha.py > alpha_logs/summary.md
-
-# report, from report/
-latexmk -pdf report.tex
-# poster, from poster/ (needs the beamerposter, FiraSans and pgfplots TeX packages)
-latexmk -pdf poster.tex
-# presentation plan, from presentation/
-latexmk -pdf presentation_plan.tex
-# alternative (timed) presentation plan, from alternative_presentation_plan/
-latexmk -pdf presentation_plan_simple.tex
+pip install gdown
+gdown 1J1xARZzBRBFzddxVDRegyoGBF_UJmCwP -O Part1_Vanilla/software/result/vgg16_quant_4bit_squeeze8/model_best.pth.tar
 ```
+
+The Part 2 stimulus script (`Part1_Vanilla/software/scripts/gen_part2_stimulus.py`) and the alpha 1 scripts load the same
+checkpoint and model code from `Part1_Vanilla/software`.
+CIFAR-10 is not in the repo; the scripts download it into `software/data/` on first run.
+
+## How to run the hardware
+
+From inside any `sim/` folder (Icarus Verilog shown; `iveri filelist` / `irun` work the same way):
+
+```bash
+cd Part1_Vanilla/hardware/sim            && iverilog -c filelist && vvp a.out   # "No error detected"
+cd Part2_Diff_Processing/sim             && iverilog -c filelist && vvp a.out   # differential mode, ~100 s; +mode=conv for the 8-bit baseline
+cd Part3_Alphas/alpha1/hardware/sim      && iverilog -c filelist && vvp a.out   # output-stationary features[27], zero gating on (+zg=0 off)
+cd Part3_Alphas/alpha2/hardware/sim      && iverilog -c filelist && vvp a.out   # attention core, ViT layer 0, 8 heads
+```
+
+Each folder's README lists the extra testbenches, stimulus sets and scripts.

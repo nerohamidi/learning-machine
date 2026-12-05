@@ -1,0 +1,26 @@
+dir=stim_attn_l0  heads=8  N=64  zero gating=1
+VCD info: dumpfile ../sim_gl/vcd/attn_l0_zg1.vcd opened for output.
+GL_WINDOW start 4160000 ps
+GL_WINDOW end 11480000 ps
+GL_WINDOW start 15400000 ps
+GL_WINDOW end 22720000 ps
+GL_WINDOW start 26640000 ps
+GL_WINDOW end 33960000 ps
+GL_WINDOW start 37880000 ps
+GL_WINDOW end 45200000 ps
+GL_WINDOW start 49120000 ps
+GL_WINDOW end 56440000 ps
+GL_WINDOW start 60360000 ps
+GL_WINDOW end 67680000 ps
+GL_WINDOW start 71600000 ps
+GL_WINDOW end 78920000 ps
+GL_WINDOW start 82840000 ps
+GL_WINDOW end 90160000 ps
+checked per head: S (8x8 16b), S8 hi/lo (2x8 words), out+den (64 x 8 lanes); mismatches: 0, control errors: 0
+cycles: DRAM->L1 1560 | phase A (OS state) 768 | requant 160 | phase B (2 WS passes + divider) 1984 | total 4508
+cycles per head (on-chip, excl. DRAM): 364
+activity: MACs issued 0, zero-guarded 0 (0.0%) | toggles: a_q 0  b_q 0  product 0  c_q 0  (sum 0) | reg write-enable bits 0
+sram: xmem rd 1664 wr 128 | wmem rd 512 wr 8 | pmem rd 640 wr 1088 (rd/wr incl. DRAM->L1 fills)
+fetch guard: gated xmem rd 2 wr 2 | gated wmem rd 0 wr 0 | zero fields in reads (16b/8b/4b): xmem 16 785 4033  wmem 17 463 1875
+RESULT: PASS
+core_tb_attn_gl.v:335: $finish called at 90190000 (1ps)

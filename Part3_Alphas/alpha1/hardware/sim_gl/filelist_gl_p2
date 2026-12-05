@@ -1,0 +1,8 @@
+netlist/cycloneiv_cells.v
+netlist/altera_primitives.v
+netlist/corelet.vo
+netlist/corelet_wrap.v
+../verilog/sram_32b_w2048.v
+../verilog/sram_128b_w2048_1r1w.v
+core_gl.v
+core_tb_p2_gl.v

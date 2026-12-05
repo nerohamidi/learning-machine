@@ -1,0 +1,9 @@
+dir=.  mode=conventional  nij=324 onij=256 frames=4  X high nibble unsigned
+outputs checked: 4 frames x 256 vectors (8192 values), mismatches: 0, control errors: 0
+passes: 72 (2 per kij x 9 kij x 4 frames) | PE weight loads: 36 | execute cycles: 23328
+cycles: DRAM->xmem 2681 | compute (kernel load + exec + OFIFO->SFU->pmem) 25384 | reconstruction 0 | total 28081
+activity: MACs issued 1492992, zero-guarded 0 (0.0%) | toggles: a_q 2503040  b_q 9557  product 3107518  c_q 5504738  (sum 11124853) | reg write-enable bits 34929152
+sram: xmem rd 23616 wr 2664 | wmem rd 0 wr 0 | pmem rd 18432 wr 18432 (rd/wr incl. DRAM->L1 fills)
+fetch guard: gated xmem rd 0 wr 0 | gated wmem rd 0 wr 0 | zero fields in reads (16b/8b/4b): xmem 9792 19754 44364  wmem 0 0 0
+RESULT: PASS
+../verilog/core_tb.v:346: $finish called at 28092000 (1ps)
