@@ -1,0 +1,19 @@
+cifarpair64 layer 0 example 0 label 1 pred 1: PASS  mismatches 0  prehook err 3.0e-08  cycles/head 364
+cifarpair64 layer 0 example 1 label 0 pred 0: PASS  mismatches 0  prehook err 3.0e-08  cycles/head 364
+cifarpair64 layer 0 example 2 label 0 pred 0: PASS  mismatches 0  prehook err 3.0e-08  cycles/head 364
+cifarpair64 layer 1 example 0 label 1 pred 1: PASS  mismatches 0  prehook err 6.0e-08  cycles/head 364
+cifarpair64 layer 1 example 1 label 0 pred 0: PASS  mismatches 0  prehook err 6.0e-08  cycles/head 364
+cifarpair64 layer 1 example 2 label 0 pred 0: PASS  mismatches 0  prehook err 6.0e-08  cycles/head 364
+cifarpair64 layer 2 example 0 label 1 pred 1: PASS  mismatches 0  prehook err 6.0e-08  cycles/head 364
+cifarpair64 layer 2 example 1 label 0 pred 0: PASS  mismatches 0  prehook err 6.0e-08  cycles/head 364
+cifarpair64 layer 2 example 2 label 0 pred 0: PASS  mismatches 0  prehook err 6.0e-08  cycles/head 364
+cifarpair64 layer 3 example 0 label 1 pred 1: PASS  mismatches 0  prehook err 3.0e-08  cycles/head 364
+cifarpair64 layer 3 example 1 label 0 pred 0: PASS  mismatches 0  prehook err 6.0e-08  cycles/head 364
+cifarpair64 layer 3 example 2 label 0 pred 0: PASS  mismatches 0  prehook err 6.0e-08  cycles/head 364
+cifarpair64 layer 4 example 0 label 1 pred 1: PASS  mismatches 0  prehook err 6.0e-08  cycles/head 364
+cifarpair64 layer 4 example 1 label 0 pred 0: PASS  mismatches 0  prehook err 8.9e-08  cycles/head 364
+cifarpair64 layer 4 example 2 label 0 pred 0: PASS  mismatches 0  prehook err 3.0e-08  cycles/head 364
+cifarpair64 layer 5 example 0 label 1 pred 1: PASS  mismatches 0  prehook err 3.0e-08  cycles/head 364
+cifarpair64 layer 5 example 1 label 0 pred 0: PASS  mismatches 0  prehook err 8.9e-08  cycles/head 364
+cifarpair64 layer 5 example 2 label 0 pred 0: PASS  mismatches 0  prehook err 3.0e-08  cycles/head 364
+18/18 (layer, example) cases pass, 8 heads each

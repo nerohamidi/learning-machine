@@ -17,7 +17,7 @@ Part2_Diff_Processing/   Differential video-frame processing
 └── sim/                 filelist, stimulus (X0 nibbles, ΔX1–3, weights) and expected outputs y0–y3.txt
 Part3_Alphas/
 ├── alpha1/              Array efficiency: WS/OS switching + zero-guard gating (also holds the full regression)
-└── alpha2/              4-bit linear-attention ViT and its attention core in RTL
+└── alpha2/              4-bit linear-attention ViT and its attention core in RTL (+ tasks that need attention)
 Part4_docs/              Report (+ archived earlier version), poster, progress report, presentation plans, FPGA report, spec
 ```
 

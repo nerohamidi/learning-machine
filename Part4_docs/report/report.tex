@@ -77,7 +77,7 @@ Passes, cycles & -- & 45 passes, \num{17842} cycles vs.\ 72 and \num{28081} at 8
 Faster controller & \multicolumn{2}{p{13.6cm}}{$1.90$--$1.99\times$ fewer cycles on three VGG layers, with no RTL change} \\
 WS/OS switch & \multicolumn{2}{p{13.6cm}}{On narrow layers OS takes $5.2$--$7.3\times$ fewer cycles ($3.5$--$4.9\times$ less time) and
 $2.9$--$3.7\times$ less core energy; the switch costs 29\% more logic and 4\% of the clock} \\
-Linear attention & \multicolumn{2}{p{13.6cm}}{ViT 82.09\%, all 144 hardware heads exact; at least $4.7\times$ fewer cycles per head than softmax; 128\,B state instead of 8\,kB of scores} \\
+Linear attention & \multicolumn{2}{p{13.6cm}}{ViT 82.09\%, all 144 hardware heads exact; at least $4.7\times$ fewer cycles per head than softmax; 128\,B state instead of 8\,kB of scores; 75.56\% vs.\ 51.57\% without attention on a task that needs it} \\
 Zero gating & \multicolumn{2}{p{13.6cm}}{Same outputs; at most 2\% less core energy (OS), nothing on dense data} \\
 Final design & \multicolumn{2}{p{13.6cm}}{All of the above: 50.32\,MHz (80.54\,MHz register to register), 429.78\,mW; the post-fit netlist passes all 16 tests} \\
 \bottomrule
@@ -345,6 +345,27 @@ measured cycles only.}
 \vspace{-8pt}
 \end{figure}
 
+\begin{table}[t]
+\centering
+\caption{Accuracy (\%) on tasks that need attention. Linear: ReLU features of rank $r$, trained from scratch in float. HW: 4-bit
+rank-8 model trained by attention transfer, on the bit-exact integer model of the core. One seed; three seeds of CIFAR-pair at
+$N=128$ vary by about 1 point.}
+\label{tab:hard}
+\setlength{\tabcolsep}{3pt}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Task ($N$) & no attn. & softmax & lin.\ $r{=}8$ & lin.\ $r{=}32$ & HW $r{=}8$ \\
+\midrule
+CIFAR-10 (64) & 81.89 & 83.31 & -- & -- & 82.09 \\
+CIFAR-pair (64) & 51.57 & 73.70 & 70.40 & 73.48 & 75.56 \\
+sCIFAR-16 (256) & 33.84 & 52.73 & 49.03 & 52.07 & 53.02 \\
+MQAR (256) & 1.59 & 100.0 & 45.78 & 99.99 & -- \\
+\bottomrule
+\end{tabular}
+\vspace{-6pt}
+\end{table}
+
 \textbf{Model and accuracy.} Our ViT~\cite{dosovitskiy2021vit} splits each CIFAR-10 image into 64 patches of $4{\times}4$
 pixels and has width 128, 6 blocks and 8 heads with $d_{qk}=8$ and $d_v=7$, so one head fills the $8{\times}8$ array without tiling.
 We follow the attention-transfer recipe of LoLCATs as used in LoLA~\cite{zhang2025lolcats,mcdermott2026lola}. A softmax teacher
@@ -352,9 +373,19 @@ reaches 83.31\%; swapping in linear attention gives 56.05\%; training only the q
 recovers 80.48\%; fine-tuning reaches 82.93\%; and 4-bit quantization-aware training gives \textbf{82.09\%} on the bit-exact
 integer model of the hardware. The RTL matches that model on all \textbf{144 heads} tested (6 layers, 3 images, 8 heads), and five
 injected bugs (no rounding in the divider, an 8-bit requantizer, a wrong signedness in either phase, no normalizer lane) are all
-caught. Replacing softmax with 4-bit linear attention costs 1.2 points against the floating-point teacher. On this small task attention
-itself adds little (a ViT without it reaches 81.89\%), so our claim is about the hardware: the array computes attention exactly and
-at a cost that grows linearly in $N$, which matters on the longer sequences where softmax becomes the bottleneck (Fig.~\ref{fig:attn}).
+caught. Replacing softmax with 4-bit linear attention costs 1.2 points against the floating-point teacher, but on CIFAR-10 attention
+itself adds little: a ViT without it reaches 81.89\%.
+
+\textbf{Tasks that need attention.} To test whether rank-8 heads keep what attention adds, we built tasks on which a model
+without attention fails (Table~\ref{tab:hard}): \emph{CIFAR-pair}, two CIFAR-10 images side by side labelled ``same class?''
+($4{\times}8$ patches, so $N=64$ and it runs on the unchanged attention testbench); \emph{sCIFAR-16}, grayscale CIFAR-10 at
+$16{\times}16$ with one token per pixel ($N=256$); and multi-query associative recall (MQAR)~\cite{arora2024based}, 128
+key--value tokens followed by 128 queries ($N=256$, chance 1.6\%). Each head's attention matrix $\phi(Q)\phi(K)^\top$ has rank at
+most $d_{qk}=8$, and a head of rank $r$ is $r/8$ tiles of our core. Trained from scratch, rank 8 trails softmax by 3--4 points on
+the image tasks and reaches only 46\% at recall; rank 32 recovers both, at $4\times$ the attention cycles (model), still $11.7\times$ fewer than
+softmax at $N=256$. With the transfer recipe above, the 4-bit rank-8 model matches its softmax teacher on both image tasks (it
+trains longer, with distillation), and the RTL matches it on all 144 CIFAR-pair heads tested (6 layers, 3 pairs, 364 cycles each).
+So on these image tasks the low-rank approximation cost no accuracy in our runs; recall-heavy tasks need more rank.
 
 \section{Zero-operand gating and measured energy}
 \label{sec:zg}
@@ -470,15 +501,15 @@ Our hardware workloads are single layers: \code{features[27]} on 50 test images 
 dataflows, with energy measured on one image each. Two results remain model-based: softmax's exponent passes, and the VGG16-wide
 energy--delay product, whose cycle counts follow the exact formulas of Sec.~\ref{sec:os} but whose memory energy uses Eyeriss's
 costs. The FPGA energy covers the corelet only; memory energy is estimated from access counts that we measure
-in simulation. CIFAR-10 at $N=64$ does not stress attention, so it cannot show whether linear attention keeps what softmax adds on harder
-tasks and longer sequences. Within these limits, holding weights across video frames saves $1.57\times$ in cycles
+in simulation. Our harder attention tasks use one seed, ranks above 8 run only in software, and tasks with $N>64$ are checked against
+the bit-exact model rather than the RTL (the testbench holds 64 tokens per head). Within these limits, holding weights across video frames saves $1.57\times$ in cycles
 and $1.48\times$ in energy with exact outputs; switching dataflow per layer gives $5$--$7\times$ fewer cycles on narrow layers and makes linear
 attention, which is at least $4.7\times$ cheaper per head than softmax on the same array, a natural fit, while also cutting core
 energy $2.9$--$3.7\times$ on those layers. Zero-operand gating saves at most 2\%, because the clock tree and FIFOs dominate and an FPGA clock enable does not stop the
 clock. On this platform, choosing the
 dataflow matters far more than gating the arithmetic.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \bibitem{ece284slides} M.~Kang, ``ECE~284 lecture slides, Ch.~1--10,'' UC San Diego, Fall 2026.
 \bibitem{jouppi2017tpu} N.~P. Jouppi \emph{et~al.}, ``In-datacenter performance analysis of a tensor processing unit,'' in
 \emph{Proc. ISCA}, 2017.
@@ -492,6 +523,8 @@ in \emph{Proc. ICLR}, 2015.
 \emph{TMLR}, 2026.
 \bibitem{katharopoulos2020linear} A.~Katharopoulos \emph{et~al.}, ``Transformers are RNNs: Fast autoregressive transformers with
 linear attention,'' in \emph{Proc. ICML}, 2020.
+\bibitem{arora2024based} S.~Arora \emph{et~al.}, ``Simple linear attention language models balance the recall-throughput
+tradeoff,'' in \emph{Proc. ICML}, 2024.
 \bibitem{zhang2025lolcats} M.~Zhang \emph{et~al.}, ``LoLCATs: On low-rank linearizing of large language models,'' in
 \emph{Proc. ICLR}, 2025.
 \bibitem{dosovitskiy2021vit} A.~Dosovitskiy \emph{et~al.}, ``An image is worth 16x16 words: Transformers for image recognition at
