@@ -203,7 +203,7 @@ endtask
 initial begin
   error = 0; n_mismatch = 0; n_tiles = 0;
   if (!$value$plusargs("dir=%s", dir)) dir = ".";
-  if (!$value$plusargs("zg=%d", zg)) zg = 1;   // zero gating on by default (+zg=0 turns it off)
+  if (!$value$plusargs("zg=%d", zg)) zg = 0;   // gating off by default here (it is alpha 2; +zg=1 turns it on)
   if ($test$plusargs("vcd")) begin $dumpfile("core_tb_os.vcd"); $dumpvars(0, core_tb_os); end
   $sformat(fname, "%0s/config.txt", dir);
   fd = $fopen(fname, "r");

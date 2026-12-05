@@ -9,7 +9,7 @@ matplotlib.use('Agg')
 matplotlib.rcParams['pdf.fonttype'] = 42
 matplotlib.rcParams['ps.fonttype'] = 42
 import matplotlib.pyplot as plt
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', '..', 'Part3_Alphas', 'alpha1', 'software', 'scripts'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', '..', 'Part3_Alphas', 'alpha2', 'software', 'scripts'))
 import zg_energy_model as m
 
 FIGS = os.path.join(os.path.dirname(__file__), '..', 'figs')

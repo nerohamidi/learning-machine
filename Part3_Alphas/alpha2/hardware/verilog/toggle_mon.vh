@@ -54,7 +54,7 @@ always @ (posedge clk) begin
   end
 end
 
-`ifndef GATE_LEVEL   // PE internals do not exist in the post-fit netlist (alpha1/hardware/sim_gl)
+`ifndef GATE_LEVEL   // PE internals do not exist in the post-fit netlist (Part3_Alphas/alpha2/hardware/sim_gl)
 genvar mon_r, mon_c;
 generate
 for (mon_r = 1; mon_r <= row; mon_r = mon_r + 1) begin : mon_row

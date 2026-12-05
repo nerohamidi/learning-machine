@@ -1,5 +1,5 @@
 """Report figure: core dynamic energy of the post-fit FPGA netlist per workload, as shares by block (total printed), gating off / on.
-Data: Part3_Alphas/alpha1/hardware/sim_gl/reports/energy.csv (summarize_gl.py: gate-level simulation + Quartus power analyzer).
+Data: Part3_Alphas/alpha2/hardware/sim_gl/reports/energy.csv (summarize_gl.py: gate-level simulation + Quartus power analyzer).
 Run from report/ (env ml):  python scripts/make_energy_plot.py  -> figs/gl_energy.pdf"""
 import csv
 import os
@@ -10,7 +10,7 @@ matplotlib.rcParams['pdf.fonttype'] = 42
 import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(__file__)
-rows = {r['name']: r for r in csv.DictReader(open(os.path.join(HERE, '..', '..', '..', 'Part3_Alphas', 'alpha1', 'hardware', 'sim_gl', 'reports',
+rows = {r['name']: r for r in csv.DictReader(open(os.path.join(HERE, '..', '..', '..', 'Part3_Alphas', 'alpha2', 'hardware', 'sim_gl', 'reports',
                                                                  'energy.csv')))}
 BLOCKS = [('mac_array', 'array', '#2a78d6'), ('L0', 'L0', '#7fb2e5'), ('IFIFO', 'IFIFO', '#d08a1e'),
           ('OFIFO', 'OFIFO', '#9aa5b1'), ('SFU', 'SFU', '#5c6b77'),

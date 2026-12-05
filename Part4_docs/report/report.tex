@@ -214,7 +214,7 @@ Reduction & $1.60\times$ & $4\times$ & $1.57\times$ & $1.68\times$ & $\mathbf{1.
 \vspace{-6pt}
 \end{table}
 
-\section{Switching between WS and OS dataflow}
+\section{Alpha 1: Switching between WS and OS dataflow}
 \label{sec:os}
 \textbf{Motivation.} In WS every 8-by-8 channel tile needs its own weight load, and its psums round-trip through pmem. In
 OS\sld{Ch7:p25--31} each PE keeps one output's sum in place while weights stream in. Which is better depends on the layer, so, as in
@@ -303,7 +303,7 @@ $PV$ & $256{\times}256{\times}8$, OS & \num{9120} & \num{9120} & 0 \\
 \vspace{-6pt}
 \end{table}
 
-\section{Linear attention on the switchable array}
+\section{Alpha 3: Linear attention on the switchable array}
 \label{sec:attn}
 \textbf{Why linear attention.} For $N$ tokens and head dimension $d$, softmax attention computes an $N{\times}N$ score matrix
 $QK^\top$, takes exponentials, a maximum and a sum over all $N^2$ scores, and multiplies by $V$: $2N^2d$ MACs, an $N^2$ score
@@ -376,7 +376,7 @@ injected bugs (no rounding in the divider, an 8-bit requantizer, a wrong signedn
 caught. Replacing softmax with 4-bit linear attention costs 1.2 points against the floating-point teacher, but on CIFAR-10 attention
 itself adds little: a ViT without it reaches 81.89\%.
 
-\textbf{Tasks that need attention.} To test whether rank-8 heads keep what attention adds, we built tasks on which a model
+\textbf{Tasks that need attention (added after the poster session).} To test whether rank-8 heads keep what attention adds, we built tasks on which a model
 without attention fails (Table~\ref{tab:hard}): \emph{CIFAR-pair}, two CIFAR-10 images side by side labelled ``same class?''
 ($4{\times}8$ patches, so $N=64$ and it runs on the unchanged attention testbench); \emph{sCIFAR-16}, grayscale CIFAR-10 at
 $16{\times}16$ with one token per pixel ($N=256$); and multi-query associative recall (MQAR)~\cite{arora2024based}, 128
@@ -387,7 +387,7 @@ softmax at $N=256$. With the transfer recipe above, the 4-bit rank-8 model match
 trains longer, with distillation), and the RTL matches it on all 144 CIFAR-pair heads tested (6 layers, 3 pairs, 364 cycles each).
 So on these image tasks the low-rank approximation cost no accuracy in our runs; recall-heavy tasks need more rank.
 
-\section{Zero-operand gating and measured energy}
+\section{Alpha 2: Zero-operand gating and measured energy}
 \label{sec:zg}
 \textbf{Gating.} After ReLU and 4-bit quantization, 76--88\% of the MACs in our VGG layers have a zero operand\sld{Ch9:p17}.
 Following Moons and Verhelst~\cite{moons2017jssc}\sld{Ch10:p3--5}, a guard bit travels with each operand and marks it as zero. In WS

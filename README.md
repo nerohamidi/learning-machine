@@ -16,8 +16,9 @@ Part2_Diff_Processing/   Differential video-frame processing
 ├── verilog/             RTL + core_tb.v
 └── sim/                 filelist, stimulus (X0 nibbles, ΔX1–3, weights) and expected outputs y0–y3.txt
 Part3_Alphas/
-├── alpha1/              Array efficiency: WS/OS switching + zero-guard gating (also holds the full regression)
-└── alpha2/              4-bit linear-attention ViT and its attention core in RTL (+ tasks that need attention)
+├── alpha1/              Alpha 1: WS/OS dataflow switching (+ tiled WS verification, matrix-product cycle sweep)
+├── alpha2/              Alpha 2: zero-guard gating (+ the full regression and gate-level netlist simulation with measured power)
+└── alpha3/              Alpha 3: 4-bit linear-attention ViT and its attention core in RTL (+ tasks that need attention)
 Part4_docs/              Report (+ archived earlier version), poster, progress report, presentation plans, FPGA report, spec
 ```
 
@@ -29,7 +30,7 @@ Every hardware folder works on its own: its `verilog/` holds every design file i
 | `Part1_Vanilla/software` | Part 1, Step 1: QAT, 91.60% on CIFAR-10 |
 | `Part1_Vanilla/hardware` | Part 1, Steps 2–4: RTL core, testbench, verification (0 mismatches) |
 | `Part4_docs/fpga` | Part 1, Step 5: FPGA mapping (75.34 MHz, 462.96 mW; 123.32 MHz register-to-register with virtual pins) |
-| `Part3_Alphas` | Part 1, Step 6: +alpha (alpha 1 also holds the full regression, the gate-level netlist simulation with measured power, and the matrix-product cycle sweep) |
+| `Part3_Alphas` | Part 1, Step 6: +alpha. Alpha 1 = WS/OS switching, alpha 2 = zero-guard gating, alpha 3 = linear attention (same numbering as the report and progress report) |
 | `Part2_Diff_Processing` | Part 2: 45 vs 72 passes, 17,842 vs 28,081 cycles (1.57×) |
 | `Part4_docs` | Part 3: report (`report/report.pdf`; earlier version in `report/archive_neurips_report/`) and poster |
 
@@ -57,8 +58,9 @@ From inside any `sim/` folder (Icarus Verilog shown; `iveri filelist` / `irun` w
 ```bash
 cd Part1_Vanilla/hardware/sim            && iverilog -c filelist && vvp a.out   # "No error detected"
 cd Part2_Diff_Processing/sim             && iverilog -c filelist && vvp a.out   # differential mode, ~100 s; +mode=conv for the 8-bit baseline
-cd Part3_Alphas/alpha1/hardware/sim      && iverilog -c filelist && vvp a.out   # output-stationary features[27], zero gating on (+zg=0 off)
-cd Part3_Alphas/alpha2/hardware/sim      && iverilog -c filelist && vvp a.out   # attention core, ViT layer 0, 8 heads
+cd Part3_Alphas/alpha1/hardware/sim      && iverilog -c filelist && vvp a.out   # output-stationary features[27]
+cd Part3_Alphas/alpha2/hardware/sim      && iverilog -c filelist && vvp a.out   # the same with zero-guard gating on (+zg=0 off)
+cd Part3_Alphas/alpha3/hardware/sim      && iverilog -c filelist && vvp a.out   # attention core, ViT layer 0, 8 heads
 ```
 
 Each folder's README lists the extra testbenches, stimulus sets and scripts.
@@ -80,4 +82,4 @@ All results in this repository were produced on one machine:
 
 Bit-exact checks (psum recovery, hardware-exact ViT, stimulus generation) run in float32 with TF32 off; float training uses
 bf16 autocast. Up to two training jobs fit on the 10 GB GPU at once; a third overflows GPU memory under WSL.
-Run times for the attention-task study are in `Part3_Alphas/alpha2/software/transformer_ext/README.md`.
+Run times for the attention-task study are in `Part3_Alphas/alpha3/software/transformer_ext/README.md`.
