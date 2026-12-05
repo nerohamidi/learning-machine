@@ -62,3 +62,22 @@ cd Part3_Alphas/alpha2/hardware/sim      && iverilog -c filelist && vvp a.out   
 ```
 
 Each folder's README lists the extra testbenches, stimulus sets and scripts.
+
+## Hardware and software stack
+
+All results in this repository were produced on one machine:
+
+| | |
+|---|---|
+| CPU | AMD Ryzen 5 7600X (6 cores, 12 threads) |
+| GPU | NVIDIA GeForce RTX 3080, 10 GB (driver 610.88) |
+| Memory | 15 GB visible to WSL |
+| OS | Windows 11 (build 26300), WSL2 with Ubuntu 24.04.4 LTS (kernel 6.6.87.2-microsoft-standard-WSL2) |
+| Training and stimulus scripts (conda env `ml`) | Python 3.11.15, PyTorch 2.11.0 + CUDA 13.0 (cuDNN 9.19), NumPy 2.4.4 |
+| RTL and gate-level simulation (conda env `hdl`) | Icarus Verilog 13.0 (`iverilog`, `vvp`), GTKWave 3.3.121 for waveforms |
+| FPGA synthesis, timing and power | Intel Quartus Prime Lite 20.1.0 (Build 711), running on Windows. The spec names 19.1; both have the same device models. Includes the post-fit netlist export for the gate-level runs. |
+| Report and poster | TeX Live 2023 (pdfTeX 1.40.25), latexmk 4.83 |
+
+Bit-exact checks (psum recovery, hardware-exact ViT, stimulus generation) run in float32 with TF32 off; float training uses
+bf16 autocast. Up to two training jobs fit on the 10 GB GPU at once; a third overflows GPU memory under WSL.
+Run times for the attention-task study are in `Part3_Alphas/alpha2/software/transformer_ext/README.md`.
