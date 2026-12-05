@@ -29,6 +29,9 @@ which isolates what the WS/OS switch costs: +6,198 LEs (29%), +2,473 registers (
 | Final, OS tied off | `reports_vpin_noos/` | 83.60 MHz | 21,531 | 13,205 | 64 |
 | Final | `reports_vpin/` | 80.54 MHz | 27,729 | 15,678 | 64 |
 
+The zero-skip address generator (alpha 2 extension) was fitted the same way beside the final corelet: 80.14 MHz, 30,232 LEs,
+16,374 registers, 6,912 memory bits (reports in `Part3_Alphas/alpha2/hardware/sim_zg_addr/fpga/reports/`).
+
 Each `reports_vpin_*` folder keeps the copy of `run_flow_vpin.tcl` it was run with (the port lists differ per design).
 
 ## Files

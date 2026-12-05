@@ -1,0 +1,13 @@
+dir=../sim/stim_f27  itiles=1 otiles=1 relu=1 nij=36 onij=16  schedule=optimized  addr=2
+otile 0 o_nij 5 ERROR
+  pmem  : 00000000000000000000000010001000000000000000001100000000011100110000000001010110000000000000000000000000000000000000000000000000
+  answer: 00000000000000000000000010001100000000000000010100000000011011110000000001010111000000000000000000000000000000000000000000000000
+outputs checked: 16 vectors (128 values), mismatches: 1, control errors: 0
+cycles: L1 load 60 | compute (kernel+L0+exec+OFIFO) 615 | accumulate 158 | ReLU 0 | total 847
+addressing: passes 9 | streamed positions 94 | guard-flag lookups 100 | accumulate pmem reads 93
+rtl generator: issued 93 | bubbles 36 | prescan waits 0 | empty passes 0 | list errors 0 | guard group reads 28 (errors 0)
+activity: MACs issued 5952, zero-guarded 4336 (72.8%) | toggles: a_q 8158  b_q 2426  product 11004  c_q 38514  (sum 60102) | reg write-enable bits 820736
+sram: xmem rd 165 wr 64 | wmem rd 0 wr 0 | pmem rd 93 wr 109 (rd/wr incl. DRAM->L1 fills)
+fetch guard: gated xmem rd 0 wr 0 | gated wmem rd 0 wr 0 | zero fields in reads (16b/8b/4b): xmem 49 192 599  wmem 0 0 0
+RESULT: FAIL
+core_tb_win_rtl.v:583: $finish called at 858000 (1ps)

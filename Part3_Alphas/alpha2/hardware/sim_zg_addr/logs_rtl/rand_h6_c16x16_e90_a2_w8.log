@@ -1,0 +1,10 @@
+dir=stim_rand/ws_h6_c16x16_e90  itiles=2 otiles=2 relu=1 nij=64 onij=36  schedule=optimized  addr=2
+outputs checked: 72 vectors (576 values), mismatches: 0, control errors: 0
+cycles: L1 load 160 | compute (kernel+L0+exec+OFIFO) 2570 | accumulate 1134 | ReLU 0 | total 3878
+addressing: passes 36 | streamed positions 482 | guard-flag lookups 1024 | accumulate pmem reads 554
+rtl generator: issued 482 | bubbles 162 | prescan waits 0 | empty passes 0 | list errors 0 | guard group reads 192 (errors 0)
+activity: MACs issued 30848, zero-guarded 25136 (81.5%) | toggles: a_q 29114  b_q 6594  product 31596  c_q 185888  (sum 253192) | reg write-enable bits 3874476
+sram: xmem rd 770 wr 280 | wmem rd 0 wr 0 | pmem rd 554 wr 626 (rd/wr incl. DRAM->L1 fills)
+fetch guard: gated xmem rd 0 wr 0 | gated wmem rd 0 wr 0 | zero fields in reads (16b/8b/4b): xmem 352 1356 3953  wmem 0 0 0
+RESULT: PASS
+core_tb_win_rtl.v:583: $finish called at 3889000 (1ps)

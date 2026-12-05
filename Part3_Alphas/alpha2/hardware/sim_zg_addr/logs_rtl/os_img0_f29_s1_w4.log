@@ -1,0 +1,10 @@
+dir=../sim/stim_os_f29  OS: 2 pixel tiles x 64 oc tiles, K=72, relu=0, zero gating=1
+outputs checked: 1024 vectors (8192 values), mismatches: 0
+cycles: L1 load 4818 | compute (stream+drain+write-back) 10880 | total 15714 | tiles 128 | execute 6464
+addressing: steps 9216 | issued 6464 | guard-flag lookups 18432
+rtl generator: issued 6464 | bubbles 640 | prestarted streams 64 | list errors 0 | guard group reads 4608 (errors 0)
+activity: MACs issued 413696, zero-guarded 270143 (65.3%) | toggles: a_q 225280  b_q 574928  product 1058615  c_q 883644  (sum 2742467) | reg write-enable bits 5378672
+sram: xmem rd 6464 wr 1 | wmem rd 6464 wr 4608 | pmem rd 0 wr 1024 (rd/wr incl. DRAM->L1 fills)
+fetch guard: gated xmem rd 0 wr 0 | gated wmem rd 0 wr 0 | zero fields in reads (16b/8b/4b): xmem 4096 11136 29184  wmem 27 1100 10701
+RESULT: PASS
+core_tb_os_rtl.v:387: $finish called at 15725000 (1ps)

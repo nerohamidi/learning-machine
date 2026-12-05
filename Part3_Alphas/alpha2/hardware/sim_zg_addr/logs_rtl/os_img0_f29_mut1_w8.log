@@ -1,0 +1,13 @@
+dir=../sim/stim_os_f29  OS: 2 pixel tiles x 64 oc tiles, K=72, relu=0, zero gating=1
+otile 0 o_nij 7 ERROR
+  pmem  : 11111111100001000000000001010101111111111011100111111111010111101111111101101110000000001000001000000000010110101111111110110000
+  answer: 11111111010101000000000001001001111111111100010111111111001110101111111110000110000000000111011000000000010110101111111110100100
+outputs checked: 1024 vectors (8192 values), mismatches: 1
+cycles: L1 load 4818 | compute (stream+drain+write-back) 10688 | total 15522 | tiles 128 | execute 6463
+addressing: steps 9216 | issued 6463 | guard-flag lookups 18432
+rtl generator: issued 6463 | bubbles 448 | prestarted streams 64 | list errors 0 | guard group reads 2304 (errors 0)
+activity: MACs issued 413632, zero-guarded 270086 (65.3%) | toggles: a_q 225280  b_q 574800  product 1058541  c_q 883570  (sum 2742191) | reg write-enable bits 5378304
+sram: xmem rd 6463 wr 1 | wmem rd 6463 wr 4608 | pmem rd 0 wr 1024 (rd/wr incl. DRAM->L1 fills)
+fetch guard: gated xmem rd 0 wr 0 | gated wmem rd 0 wr 0 | zero fields in reads (16b/8b/4b): xmem 4095 11133 29177  wmem 27 1100 10700
+RESULT: FAIL
+core_tb_os_rtl.v:387: $finish called at 15533000 (1ps)

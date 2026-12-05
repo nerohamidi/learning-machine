@@ -1,0 +1,6 @@
+-7.391 zg_addr_gen:gen|zg_fbuf:bw|rp[1] -> zg_addr_gen:gen|zg_fbuf:bw|rp[8] data 11.303
+-7.385 zg_addr_gen:gen|zg_fbuf:bw|rp[0] -> zg_addr_gen:gen|zg_fbuf:bw|rp[1] data 11.295
+-7.344 zg_addr_gen:gen|zg_fbuf:bw|rp[1] -> zg_addr_gen:gen|zg_fbuf:bw|rp[8] data 11.256
+-7.337 zg_addr_gen:gen|zg_fbuf:bw|rp[1] -> zg_addr_gen:gen|zg_fbuf:bw|rp[10] data 11.236
+-7.330 zg_addr_gen:gen|zg_fbuf:bw|rp[1] -> zg_addr_gen:gen|zg_fbuf:bw|rp[9] data 11.232
+slow 100C: worst slack -7.391 ns at 4 ns -> Fmax 87.79 MHz

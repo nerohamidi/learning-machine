@@ -1,0 +1,20 @@
+Fitter Status : Successful - Sat Dec 05 09:44:30 2026
+Quartus Prime Version : 20.1.0 Build 711 06/05/2020 SJ Lite Edition
+Revision Name : zag_top_w8
+Top-level Entity Name : zag_top
+Family : Cyclone IV GX
+Device : EP4CGX150DF31I7AD
+Timing Models : Final
+Total logic elements : 2,121 / 149,760 ( 1 % )
+    Total combinational functions : 2,083 / 149,760 ( 1 % )
+    Dedicated logic registers : 482 / 149,760 ( < 1 % )
+Total registers : 482
+Total pins : 1 / 508 ( < 1 % )
+Total virtual pins : 147
+Total memory bits : 6,912 / 6,635,520 ( < 1 % )
+Embedded Multiplier 9-bit elements : 1 / 720 ( < 1 % )
+Total GXB Receiver Channel PCS : 0 / 8 ( 0 % )
+Total GXB Receiver Channel PMA : 0 / 8 ( 0 % )
+Total GXB Transmitter Channel PCS : 0 / 8 ( 0 % )
+Total GXB Transmitter Channel PMA : 0 / 8 ( 0 % )
+Total PLLs : 0 / 8 ( 0 % )

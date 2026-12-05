@@ -1,0 +1,4 @@
+rtl/zg_fbuf.v
+rtl/zg_addr_gen.v
+rtl/guard_file.v
+tb_gen_rand.v

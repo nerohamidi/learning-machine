@@ -1,0 +1,10 @@
+dir=stim_rand/os_h2_c8x8_e90  OS: 1 pixel tiles x 1 oc tiles, K=72, relu=1, zero gating=1
+outputs checked: 4 vectors (32 values), mismatches: 0
+cycles: L1 load 146 | compute (stream+drain+write-back) 49 | total 211 | tiles 1 | execute 8
+addressing: steps 72 | issued 8 | guard-flag lookups 144
+rtl generator: issued 8 | bubbles 11 | prestarted streams 0 | list errors 0 | guard group reads 18 (errors 0)
+activity: MACs issued 512, zero-guarded 454 (88.7%) | toggles: a_q 128  b_q 952  product 619  c_q 2418  (sum 4117) | reg write-enable bits 11232
+sram: xmem rd 8 wr 1 | wmem rd 8 wr 72 | pmem rd 0 wr 4 (rd/wr incl. DRAM->L1 fills)
+fetch guard: gated xmem rd 0 wr 1 | gated wmem rd 0 wr 4 | zero fields in reads (16b/8b/4b): xmem 8 24 56  wmem 0 0 6
+RESULT: PASS
+core_tb_os_rtl.v:387: $finish called at 222000 (1ps)

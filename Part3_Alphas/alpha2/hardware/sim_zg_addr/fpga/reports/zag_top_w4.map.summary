@@ -1,0 +1,18 @@
+Analysis & Synthesis Status : Successful - Sat Dec 05 09:52:10 2026
+Quartus Prime Version : 20.1.0 Build 711 06/05/2020 SJ Lite Edition
+Revision Name : zag_top_w4
+Top-level Entity Name : zag_top
+Family : Cyclone IV GX
+Total logic elements : 1,378
+    Total combinational functions : 1,322
+    Dedicated logic registers : 368
+Total registers : 368
+Total pins : 1
+Total virtual pins : 147
+Total memory bits : 6,912
+Embedded Multiplier 9-bit elements : 1
+Total GXB Receiver Channel PCS : 0
+Total GXB Receiver Channel PMA : 0
+Total GXB Transmitter Channel PCS : 0
+Total GXB Transmitter Channel PMA : 0
+Total PLLs : 0

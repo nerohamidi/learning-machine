@@ -1,0 +1,13 @@
+w4 s1 RESULT: PASS 20000 passes
+w4 s2 RESULT: PASS 20000 passes
+w4 s3 RESULT: PASS 20000 passes
+w8 s1 RESULT: PASS 20000 passes
+w8 s2 RESULT: PASS 20000 passes
+w8 s3 RESULT: PASS 20000 passes
+w16 s1 RESULT: PASS 20000 passes
+w16 s2 RESULT: PASS 20000 passes
+mut1 s1 RESULT: FAIL 2000 passes
+mut2 s1 RESULT: FAIL 2000 passes
+mut3 s1 RESULT: FAIL 2000 passes
+mut4 s1 RESULT: FAIL 2000 passes
+w16 s3 RESULT: PASS 20000 passes

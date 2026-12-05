@@ -1,0 +1,9 @@
+dir=../sim/stim_f24  itiles=32 otiles=1 relu=0 nij=36 onij=16  schedule=optimized  addr=1
+outputs checked: 16 vectors (128 values), mismatches: 0, control errors: 0
+cycles: L1 load 1193 | compute (kernel+L0+exec+OFIFO) 19904 | accumulate 5776 | ReLU 0 | total 26887
+addressing: passes 288 | streamed positions 3200 | guard-flag lookups 0 | accumulate pmem reads 3696 | empty passes 0
+activity: MACs issued 204800, zero-guarded 147680 (72.1%) | toggles: a_q 219430  b_q 70840  product 289654  c_q 1330940  (sum 1910864) | reg write-enable bits 27222488
+sram: xmem rd 5504 wr 2297 | wmem rd 0 wr 0 | pmem rd 3696 wr 3712 (rd/wr incl. DRAM->L1 fills)
+fetch guard: gated xmem rd 241 wr 0 | gated wmem rd 0 wr 0 | zero fields in reads (16b/8b/4b): xmem 1736 7006 21659  wmem 0 0 0
+RESULT: PASS
+core_tb_win.v:440: $finish called at 26898000 (1ps)

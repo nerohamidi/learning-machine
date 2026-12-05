@@ -1,0 +1,6 @@
+-8.478 corelet:corelet_instance|ofifo:ofifo_instance|fifo_depth64:col_num[0].fifo_instance|rd_ptr[1] -> corelet:corelet_instance|sfu:sfu_instance|absor_q[15] data 12.324
+-8.459 corelet:corelet_instance|ofifo:ofifo_instance|fifo_depth64:col_num[7].fifo_instance|rd_ptr[3] -> corelet:corelet_instance|sfu:sfu_instance|absor_q[15] data 12.349
+-8.450 corelet:corelet_instance|ofifo:ofifo_instance|fifo_depth64:col_num[7].fifo_instance|rd_ptr[3] -> corelet:corelet_instance|sfu:sfu_instance|absor_q[15] data 12.340
+-8.446 corelet:corelet_instance|ofifo:ofifo_instance|fifo_depth64:col_num[7].fifo_instance|rd_ptr[3] -> corelet:corelet_instance|sfu:sfu_instance|absor_q[15] data 12.336
+-8.425 corelet:corelet_instance|ofifo:ofifo_instance|fifo_depth64:col_num[7].fifo_instance|rd_ptr[3] -> corelet:corelet_instance|sfu:sfu_instance|absor_q[15] data 12.315
+slow 100C: worst slack -8.478 ns at 4 ns -> Fmax 80.14 MHz

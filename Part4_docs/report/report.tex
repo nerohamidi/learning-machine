@@ -53,7 +53,7 @@ buy:
 matrix-product shapes, with its area and clock cost (Sec.~\ref{sec:os}).
 \item Bit-exact linear attention on the same array, using both dataflows, in a 4-bit ViT (Sec.~\ref{sec:attn}).
 \item Energy measured by gate-level simulation of the post-fit netlist, which also verifies that netlist, applied to dataflow and
-zero-operand gating (Sec.~\ref{sec:zg}--\ref{sec:fpga}).
+zero-operand gating, and zero skipping moved into an RTL address generator (Sec.~\ref{sec:zg}--\ref{sec:fpga}).
 \end{itemize}
 Table~\ref{tab:summary} collects the required results.
 
@@ -78,7 +78,7 @@ Faster controller & \multicolumn{2}{p{13.6cm}}{$1.90$--$1.99\times$ fewer cycles
 WS/OS switch & \multicolumn{2}{p{13.6cm}}{On narrow layers OS takes $5.2$--$7.3\times$ fewer cycles ($3.5$--$4.9\times$ less time) and
 $2.9$--$3.7\times$ less core energy; the switch costs 29\% more logic and 4\% of the clock} \\
 Linear attention & \multicolumn{2}{p{13.6cm}}{ViT 82.09\%, all 144 hardware heads exact; at least $4.7\times$ fewer cycles per head than softmax; 128\,B state instead of 8\,kB of scores; 75.56\% vs.\ 51.57\% without attention on a task that needs it} \\
-Zero gating & \multicolumn{2}{p{13.6cm}}{Same outputs; at most 2\% less core energy (OS), nothing on dense data} \\
+Zero gating & \multicolumn{2}{p{13.6cm}}{Same outputs; at most 2\% less core energy (OS), nothing on dense data. Skipping zeros in the address generator instead: 6--26\% fewer cycles, 6--55\% less on-chip energy (model), for about 2,100 LEs and no loss of clock} \\
 Final design & \multicolumn{2}{p{13.6cm}}{All of the above: 50.32\,MHz (80.54\,MHz register to register), 429.78\,mW; the post-fit netlist passes all 16 tests} \\
 \bottomrule
 \end{tabular}
@@ -423,6 +423,45 @@ model's saving needs a real clock gate, as on an ASIC; on this FPGA, gating save
 which lie outside the corelet and these numbers, offer more: a guard bit per SRAM word\sld{Ch10:p3} lets WS skip 46--49\% of its
 activation reads, but 93--100\% of the skipped words are zero padding, which plain address skipping would avoid as well.
 
+\textbf{Skipping zeros by addressing.} Since most of what the guard caught was padding, we moved the skipping into the address
+generator, where it removes whole cycles instead of single SRAM reads. In WS, the outputs that one kernel offset contributes to
+form a rectangle known in advance, so the generator streams only those positions and never touches the padding, with no guard
+bits at all; with guard bits it also skips all-zero words. In OS, a step whose activation word or weight word is all zero adds
+nothing to the 64 accumulators, so it is not issued. The generator is synthesizable RTL: it looks eight addresses ahead in a
+small buffer of guard bits and a priority encoder picks the first live one. In WS it builds the next pass's address list while
+the current pass runs, so a pass with nothing left to compute is skipped outright. Driving the unchanged core, it is bit-exact
+on all 160 runs of the three VGG layers and on 99 random layers with 0--100\% zeros; the random layers exposed, and we fixed, a
+case where an empty pass corrupted the next one. Fitted next to the corelet, it adds about \num{2100} LEs and 6.9\,kbit of RAM,
+and the register-to-register clock stays at 80.14\,MHz (80.54 without it). Table~\ref{tab:zskip} shows the gain: a quarter
+fewer cycles and about half the on-chip energy in WS, and 6--14\% fewer cycles in OS, where the guard saves no cycles at all.
+The WS energy is flattered by these $4{\times}4$ layers, where padding is 56\% of the stored map, and by our testbench storing
+raw partial sums. Over all 12 VGG16 conv layers, with Part~2 stream accumulation and each layer's better dataflow, our model
+predicts $-38\%$ cycles and $-17\%$ on-chip energy ($-43\%$ and $-25\%$ after reordering channels so that zeros share words),
+against 0\% and $-4.5\%$ for the guard.
+
+\begin{table}[t]
+\centering
+\caption{Zero skipping by addressing vs.\ the word guard: change against no gating on the same images (f27: 10, f24 and
+f29: 5). Cycles from RTL with the RTL address generator; on-chip energy (array + SRAM) from our access-count model, since the
+SRAMs lie outside the measured netlist. The guard never changes the cycle count.}
+\label{tab:zskip}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{WS} & \multicolumn{3}{c}{OS} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+ & guard & \multicolumn{2}{c}{window + zero skip} & guard & \multicolumn{2}{c}{step skip} \\
+Layer & energy & cycles & energy & energy & cycles & energy \\
+\midrule
+f27 & $-5.5\%$ & $-22.8\%$ & $-52.1\%$ & $+0.9\%$ & $-5.9\%$ & $-6.4\%$ \\
+f24 & $-6.1\%$ & $-26.3\%$ & $-54.7\%$ & $-8.3\%$ & $-11.9\%$ & $-8.5\%$ \\
+f29 & $-5.4\%$ & $-25.4\%$ & $-51.7\%$ & $-2.8\%$ & $-14.1\%$ & $-13.5\%$ \\
+\bottomrule
+\end{tabular}
+\vspace{-6pt}
+\end{table}
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{gl_energy.pdf}
@@ -502,12 +541,13 @@ dataflows, with energy measured on one image each. Two results remain model-base
 energy--delay product, whose cycle counts follow the exact formulas of Sec.~\ref{sec:os} but whose memory energy uses Eyeriss's
 costs. The FPGA energy covers the corelet only; memory energy is estimated from access counts that we measure
 in simulation. Our harder attention tasks use one seed, ranks above 8 run only in software, and tasks with $N>64$ are checked against
-the bit-exact model rather than the RTL (the testbench holds 64 tokens per head). Within these limits, holding weights across video frames saves $1.57\times$ in cycles
+the bit-exact model rather than the RTL (the testbench holds 64 tokens per head). Zero skipping by addressing is checked in RTL
+on the three $4{\times}4$ layers only, and its energy is modelled. Within these limits, holding weights across video frames saves $1.57\times$ in cycles
 and $1.48\times$ in energy with exact outputs; switching dataflow per layer gives $5$--$7\times$ fewer cycles on narrow layers and makes linear
 attention, which is at least $4.7\times$ cheaper per head than softmax on the same array, a natural fit, while also cutting core
 energy $2.9$--$3.7\times$ on those layers. Zero-operand gating saves at most 2\%, because the clock tree and FIFOs dominate and an FPGA clock enable does not stop the
-clock. On this platform, choosing the
-dataflow matters far more than gating the arithmetic.
+clock; skipping zero work in the address generator, which removes whole cycles, does better. On this platform, choosing the
+dataflow and the order of addresses matters far more than gating the arithmetic.
 
 \begin{thebibliography}{10}
 \bibitem{ece284slides} M.~Kang, ``ECE~284 lecture slides, Ch.~1--10,'' UC San Diego, Fall 2026.

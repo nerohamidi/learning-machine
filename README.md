@@ -17,7 +17,8 @@ Part2_Diff_Processing/   Differential video-frame processing
 └── sim/                 filelist, stimulus (X0 nibbles, ΔX1–3, weights) and expected outputs y0–y3.txt
 Part3_Alphas/
 ├── alpha1/              Alpha 1: WS/OS dataflow switching (+ tiled WS verification, matrix-product cycle sweep)
-├── alpha2/              Alpha 2: zero-guard gating (+ the full regression and gate-level netlist simulation with measured power)
+├── alpha2/              Alpha 2: zero-guard gating (+ the full regression, gate-level netlist simulation with measured power,
+│                        and zero skipping by addressing with its address generator in RTL)
 └── alpha3/              Alpha 3: 4-bit linear-attention ViT and its attention core in RTL (+ tasks that need attention)
 Part4_docs/              Report (+ archived earlier version), poster, progress report, presentation plans, FPGA report, spec
 ```
@@ -60,6 +61,7 @@ cd Part1_Vanilla/hardware/sim            && iverilog -c filelist && vvp a.out   
 cd Part2_Diff_Processing/sim             && iverilog -c filelist && vvp a.out   # differential mode, ~100 s; +mode=conv for the 8-bit baseline
 cd Part3_Alphas/alpha1/hardware/sim      && iverilog -c filelist && vvp a.out   # output-stationary features[27]
 cd Part3_Alphas/alpha2/hardware/sim      && iverilog -c filelist && vvp a.out   # the same with zero-guard gating on (+zg=0 off)
+cd Part3_Alphas/alpha2/hardware/sim_zg_addr && ./run_zg_addr.sh                  # zero skipping by addressing, RTL address generator (~40 min)
 cd Part3_Alphas/alpha3/hardware/sim      && iverilog -c filelist && vvp a.out   # attention core, ViT layer 0, 8 heads
 ```
 
