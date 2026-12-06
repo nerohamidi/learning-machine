@@ -1,0 +1,14 @@
+[dumpfile] "/home/nero/ucsd/ece284/learning-machine/Part4_docs/report/waves/vcd/part1_f27_fast1.vcd"
+[size] 1000 480
+[signals_width] 175
+[sst_expanded] 0
+@28
++{L0 write} core_tb_tiled.l0_wr_q
+@28
++{kernel load} core_tb_tiled.load_q
+@28
++{execute} core_tb_tiled.execute_q
+@28
++{OFIFO read} core_tb_tiled.ofifo_rd_q
+@68
++{pmem write} core_tb_tiled.WEN_pmem_q

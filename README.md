@@ -33,7 +33,7 @@ Every hardware folder works on its own: its `verilog/` holds every design file i
 | `Part4_docs/fpga` | Part 1, Step 5: FPGA mapping (75.34 MHz, 462.96 mW; 123.32 MHz register-to-register with virtual pins) |
 | `Part3_Alphas` | Part 1, Step 6: +alpha. Alpha 1 = WS/OS switching, alpha 2 = zero-guard gating, alpha 3 = linear attention (same numbering as the report and progress report) |
 | `Part2_Diff_Processing` | Part 2: 45 vs 72 passes, 17,842 vs 28,081 cycles (1.57×) |
-| `Part4_docs` | Part 3: report (`report/report.pdf`; earlier version in `report/archive_neurips_report/`) and poster |
+| `Part4_docs` | Part 3: report (`report/report_v3.pdf`; earlier versions in `report/archived_reports/`) and poster |
 
 ## Trained model (download first)
 

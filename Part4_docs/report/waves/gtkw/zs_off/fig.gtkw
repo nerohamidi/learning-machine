@@ -1,0 +1,8 @@
+[dumpfile] "/home/nero/ucsd/ece284/learning-machine/Part4_docs/report/waves/vcd/alpha2_f27_addr0.vcd"
+[size] 1000 348
+[signals_width] 175
+[sst_expanded] 0
+@28
++{kernel load} core_tb_win_rtl.load_q
+@28
++{execute} core_tb_win_rtl.execute_q

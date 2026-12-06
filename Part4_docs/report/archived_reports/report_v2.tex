@@ -1,0 +1,492 @@
+\documentclass[conference,10pt]{IEEEtran}
+% ARCHIVED: report v2 (5 pp, plots instead of tables). Superseded by ../report_v3.tex.
+% Build here: latexmk -pdf report_v2.tex   (reads ../figs/)
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../figs/}}
+\definecolor{wscol}{HTML}{2E5C8A}
+\definecolor{oscol}{HTML}{D08A1E}
+\sisetup{group-separator={,},group-minimum-digits=4}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\dX}{\Delta X}
+\newcommand{\sld}[1]{\unskip~\cite[#1]{ece284slides}}
+
+\begin{document}
+
+\title{Differential Video, Switchable Dataflow and\\Linear Attention on a Bit-Exact 4-Bit Systolic Array}
+
+\author{\IEEEauthorblockN{Team Learning Machine: Nero Hamidi, Max Shi, Justin Song, Tong Linghu}
+\IEEEauthorblockA{Department of Electrical and Computer Engineering, University of California, San Diego}}
+
+\maketitle
+
+\begin{abstract}
+We build an $8{\times}8$ systolic array for 4-bit inference and check it at every level, from the trained network down to the
+placed-and-routed FPGA netlist. A 4-bit VGG16 with one layer cut to 8 channels reaches 91.60\% on CIFAR-10, and the array computes
+that layer exactly. For video, the array keeps its weights loaded and processes frame differences, which takes $1.57\times$ fewer
+cycles and $1.48\times$ less energy with exact outputs. We then add three extensions. First, a processing element that switches
+between weight-stationary (WS) and output-stationary (OS) dataflow: on narrow layers OS needs $5$--$7\times$ fewer compute cycles
+and $2.9$--$3.7\times$ less energy, for 29\% more logic. Second, zero skipping: gating zero operands saves at most 2\% on this FPGA,
+but skipping zero work in the address generator removes a quarter of the cycles. Third, linear attention on the same array: 364
+cycles per head, at least $4.7\times$ fewer than softmax, in a 4-bit vision transformer that the hardware matches on all heads
+tested.
+\end{abstract}
+
+\section{Introduction}
+A systolic array is a grid of multiply--accumulate (MAC) processing elements (PEs) that pass operands to their neighbours every
+cycle~\cite{jouppi2017tpu}. Our goal throughout was to make the trained model, the RTL and the FPGA netlist agree on every bit,
+and to measure, rather than estimate, what each extension buys. Sections~\ref{sec:part1} and~\ref{sec:part2} cover the two
+required parts, Sections~\ref{sec:os}--\ref{sec:attn} our three extensions (``alphas''), and Section~\ref{sec:fpga} the FPGA
+results. Table~\ref{tab:summary} collects the required numbers.
+
+\begin{table*}[t]
+\centering
+\caption{Summary of results. FPGA: \code{corelet} on Cyclone IV GX EP4CGX150DF31I7AD, Quartus Prime Lite 20.1 (the course
+specifies 19.1, which we did not have; both use the same device models), slow 1200\,mV 100\,\textdegree C corner, power at
+Fmax with a 20\% toggle rate. ``Exact'' means the hardware produces the same integers as the reference.}
+\label{tab:summary}
+\small
+\begin{tabular}{@{}p{2.9cm}p{6.6cm}p{6.6cm}@{}}
+\toprule
+ & \textbf{Baseline (Part 1)} & \textbf{Differential video (Part 2)} \\
+\midrule
+Frequency, power & 75.34\,MHz, 462.96\,mW & 68.34\,MHz, 588.95\,mW \\
+Accuracy & 91.60\% on CIFAR-10 (4-bit weights and activations) & Frames 1--3 exact (max error 0, MSE 0); no difference saturates \\
+Verification & \code{psum.txt}: 16 of 16 vectors match; also on the post-fit netlist & \code{y0}--\code{y3}: 0 of 256 vectors mismatched in each; also on the post-fit netlist \\
+Passes, cycles & -- & 45 passes and \num{17842} cycles, against 72 and \num{28081} at 8 bits ($1.57\times$) \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{What our extensions buy} (measured in RTL or on the post-fit netlist unless marked ``model'')} \\
+Alpha 1: WS/OS switch & \multicolumn{2}{p{13.6cm}}{On narrow layers OS takes $5.2$--$7.3\times$ fewer cycles and $2.9$--$3.7\times$ less
+core energy; the switch costs 29\% more logic and 4\% of the clock} \\
+Alpha 2: zero skipping & \multicolumn{2}{p{13.6cm}}{Gating zero operands: same outputs, at most 2\% less core energy. Skipping zeros in the
+address generator: 6--26\% fewer cycles, 6--55\% less on-chip energy (model), about 2,100 logic elements} \\
+Alpha 3: linear attention & \multicolumn{2}{p{13.6cm}}{4-bit ViT 82.09\%, all 144 hardware heads exact; at least $4.7\times$ fewer cycles per
+head than softmax, with a 128\,B state instead of 8\,kB of scores} \\
+Final design & \multicolumn{2}{p{13.6cm}}{All of the above: 50.32\,MHz (80.54\,MHz register to register), 429.78\,mW; the post-fit
+netlist passes all 16 tests} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Baseline: a 4-bit VGG16 layer on a weight-stationary array}
+\label{sec:part1}
+\textbf{Model.} We train a 4-bit VGG16~\cite{simonyan2015vgg} on CIFAR-10 with quantization-aware training (PACT activations and
+straight-through gradients\sld{Ch6:p6--7}). Layer \code{features[27]} is replaced by a $3{\times}3$ convolution with 8 input and 8
+output channels, followed directly by ReLU with no batch normalization. Cutting the layer drops accuracy to 9.86\%, but 60 epochs
+of retraining bring it back to \textbf{91.60\%} (Fig.~\ref{fig:train}).
+
+Since weights and activations are both integers times a scale, the layer can be computed in integers and rescaled at the end.
+Our recovered output matches the next layer's pre-hooked input to within $3.8\times10^{-6}$, well under the $10^{-3}$ target.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\columnwidth]{training_curve.pdf}
+\vspace{-6pt}
+\caption{Retraining after \code{features[27]} is cut to 8 channels.}
+\label{fig:train}
+\vspace{-8pt}
+\end{figure}
+
+\textbf{Datapath.} The core follows the course architecture (Fig.~\ref{fig:block}). Activations go from the activation SRAM
+(xmem) into L0, eight FIFOs read one cycle apart so that each value meets the right partial sum in the array. Each column
+delivers one partial sum (psum) per cycle into the output FIFO (OFIFO), and the special-function unit (SFU) accumulates psums
+in the psum SRAM (pmem) and applies ReLU. Only \code{corelet.v}, everything except the SRAMs, is mapped onto the FPGA.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize, >={Stealth[length=3pt]},
+  blk/.style={draw, rounded corners=2pt, minimum height=6.5mm, align=center, fill=white, inner sep=1.5pt},
+  mem/.style={blk, fill=blue!6},
+  new/.style={draw=orange!80!black, thick}]
+  \node[mem, minimum width=9mm] (xmem) {xmem};
+  \node[blk, right=3mm of xmem, minimum width=9mm] (l0) {L0\\\tiny row skew};
+  \node[blk, right=5mm of l0, minimum width=15mm, minimum height=10mm] (arr) {array $8{\times}8$\\\tiny WS / OS};
+  \node[blk, right=3mm of arr, minimum width=9mm] (of) {OFIFO};
+  \node[blk, right=3mm of of, minimum width=10mm] (sfu) {SFU\\\tiny acc, ReLU,\\\tiny $\div$, requant};
+  \node[mem, right=3mm of sfu, minimum width=9mm] (pmem) {pmem};
+  \node[mem, above=4mm of l0, minimum width=9mm] (wmem) {wmem};
+  \node[blk, right=3mm of wmem, minimum width=9mm, new] (ififo) {IFIFO};
+  \node[draw, dashed, rounded corners=4pt, inner sep=3pt, fit=(l0)(arr)(of)(sfu)(ififo),
+        label={[anchor=south east, font=\scriptsize]north east:corelet.v (FPGA)}] {};
+  \draw[->] (xmem) -- (l0);
+  \draw[->] (l0) -- node[above, font=\scriptsize]{8$\times$4b} (arr);
+  \draw[->, new] (wmem) -- (ififo);
+  \draw[->, new] (ififo.east) -| node[pos=0.75, right, font=\scriptsize]{OS $w$} (arr.north);
+  \draw[->] (arr) -- (of);
+  \draw[->] (of) -- (sfu);
+  \draw[->] ([yshift=1.2mm]pmem.west) -- ([yshift=1.2mm]sfu.east);
+  \draw[->] ([yshift=-1.2mm]sfu.east) -- ([yshift=-1.2mm]pmem.west);
+\end{tikzpicture}
+
+\vspace{3pt}
+\begin{tikzpicture}[font=\scriptsize, >={Stealth[length=3pt]}, line width=0.6pt,
+  pe/.style={draw, rounded corners=2pt, minimum width=17mm, minimum height=7.5mm, inner sep=1.5pt, align=center}]
+  \node[pe, draw=wscol, fill=wscol!8] (ws) {$W$ held\\$p_\text{out}=aW+p_\text{in}$};
+  \draw[->, wscol] ($(ws.west)+(-4mm,0)$) -- node[above]{$a$} (ws.west);
+  \draw[->, wscol] (ws.east) -- ++(4mm,0) node[above, midway]{$a$};
+  \draw[->, wscol] ($(ws.north)+(0,3mm)$) -- node[right]{psum} (ws.north);
+  \draw[->, wscol] (ws.south) -- ++(0,-3mm) node[right, midway]{psum};
+  \node[left=6mm of ws, text=wscol, font=\scriptsize\bfseries, align=center] {WS\\(\code{os}=0)};
+  \node[pe, draw=oscol, fill=oscol!10, right=17mm of ws] (os) {sum held\\$c \mathrel{+}= a\,w$};
+  \draw[->, oscol] ($(os.west)+(-4mm,0)$) -- node[above]{$a$} (os.west);
+  \draw[->, oscol] (os.east) -- ++(4mm,0) node[above, midway]{$a$};
+  \draw[->, oscol] ($(os.north)+(0,3mm)$) -- node[right]{$w$ (psum wires)} (os.north);
+  \draw[->, oscol] (os.south) -- ++(0,-3mm) node[right, midway]{drain};
+  \node[right=6mm of os, text=oscol, font=\scriptsize\bfseries, align=center] {OS\\(\code{os}=1)};
+\end{tikzpicture}
+\caption{Top: the core. Orange parts were added for OS mode (Sec.~\ref{sec:os}). Bottom: the same PE in each dataflow; in OS
+the weight travels on the psum wires, which WS would otherwise use, so no new wires between PEs are needed.}
+\label{fig:block}
+\vspace{-8pt}
+\end{figure}
+
+\textbf{Verification.} A $3{\times}3$ convolution runs as nine passes, one per kernel position. For each pass the testbench acts
+as the controller and runs the seven stages of the course flow: L1 loading, kernel loading, L0 loading, execution, OFIFO to pmem,
+accumulation and ReLU. All 16 output vectors match \code{psum.txt}, and three bugs we injected on purpose are all caught. A
+second controller that loops over 8-channel tiles also runs the neighbouring layers \code{features[24]} (256 input channels) and
+\code{features[29]} (512 output channels); all 60 cases pass.
+
+\textbf{Faster schedule.} With the course template's schedule, the stages run one after another, so the array is busy for only
+15\% of each pass. Many stages don't depend on each other, so we rewrote the controller to overlap them. For example, L0 fills
+while the kernel loads, and the OFIFO drains during execution. This halves the cycle count on all three layers, with no change to
+the RTL.
+
+\section{Differential processing of video frames}
+\label{sec:part2}
+\textbf{Method.} We are given four unsigned 8-bit frames $X_0$--$X_3$, which we feed as $8{\times}16{\times}16$ inputs to the
+trained \code{features[27]}. The PE multiplies 4-bit values, so the key frame is split into two unsigned nibbles,
+$X_0=16X_0^{hi}+X_0^{lo}$, and the other frames are sent as differences $\dX_i=X_i-X_0$, saturated to signed 4 bits. The host
+computes the differences; in our setup the testbench plays the host. Because convolution is linear, $Y_i=Y_0+W*\dX_i$. For each
+kernel position the weights are loaded \emph{once}, and five passes follow back to back: high nibble, low nibble and the three
+differences. That is 45 passes and 9 weight loads, against 72 passes and 36 loads when every frame is processed at 8 bits.
+
+\textbf{Hardware.} The PE treats its activation as signed or unsigned according to a mode bit that travels with the data, so
+passes of different types can follow each other without a gap. The SFU gains a streaming path that adds each OFIFO value,
+optionally shifted left by 4, to its running sum in pmem at one value per cycle, and a second path that adds $Y_0$ to rebuild
+$Y_i$. Because pmem has separate read and write ports, raw psums never need to be stored. The largest intermediate value is
+\num{12514}, so 16-bit accumulators are enough.
+
+\textbf{Accuracy.} All 1024 output vectors match the expected files. As a check that both new features matter, removing the
+shift makes every vector fail, and removing the signed mode makes frames 1--3 fail. No difference saturates: all of them
+lie in $[-7,7]$ (Fig.~\ref{fig:delta}), so frames 1--3 equal their full 8-bit references exactly, with max error and MSE of 0
+for every frame. About 23\% of the differences are exactly zero.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{v2_part2_delta.pdf}
+\vspace{-14pt}
+\caption{The frame differences, computed from the provided frames. All of them fit in signed 4 bits, so none saturate.}
+\label{fig:delta}
+\vspace{-8pt}
+\end{figure}
+
+\textbf{Speed and energy.} Because the array is busy 97\% of the time, the $1.60\times$ reduction in passes turns almost fully
+into a \textbf{$1.57\times$} reduction in total cycles, reconstruction included (Table~\ref{tab:p2}, Fig.~\ref{fig:p2}). On the
+FPGA netlist (Sec.~\ref{sec:zg}) the four frames also take $1.48\times$ less core energy. Computing the differences on chip
+instead of in the host would cost about 768 extra cycles, lowering the gain to about $1.51\times$. The method relies on frames
+being similar; a scene cut would saturate the differences and need a new key frame.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{v2_part2_cycles.pdf}
+\vspace{-14pt}
+\caption{Where the cycles go for four frames, from simulation.}
+\label{fig:p2}
+\vspace{-8pt}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Measured cycles for four frames. Compute = kernel loads, execution and SFU write-back to pmem.}
+\label{tab:p2}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & passes & W loads & DRAM$\to$L1 & compute & \textbf{total} \\
+\midrule
+Conventional (8-bit) & 72 & 36 & \num{2681} & \num{25384} & \textbf{\num{28081}} \\
+Differential & 45 & 9 & \num{1706} & \num{15094}$^\dagger$ & \textbf{\num{17842}} \\
+Reduction & $1.60\times$ & $4\times$ & $1.57\times$ & $1.68\times$ & $\mathbf{1.57\times}$ \\
+\bottomrule
+\end{tabular}
+
+\raggedright\scriptsize $^\dagger$Plus \num{1026} cycles of reconstruction ($Y_i=Y_0+W*\dX_i$), included in the total.
+\vspace{-6pt}
+\end{table}
+
+\section{Alpha 1: Switching between WS and OS dataflow}
+\label{sec:os}
+\textbf{Motivation.} In WS every 8-by-8 channel tile needs its own weight load, and its psums make a round trip through pmem. In
+OS\sld{Ch7:p25--31} each PE keeps one output's sum in place while the weights stream past. Which one is better depends on the
+layer, so, like the programmable-dataflow chip shown in class\sld{Ch7:p32}, we let one instruction bit choose.
+
+\textbf{Implementation.} In OS mode the psum wires are idle, so the weight travels down their low 5 bits (Fig.~\ref{fig:block}).
+A new weight SRAM (wmem) feeds the top edge of the array through a skewed input FIFO (IFIFO), in parallel with xmem feeding L0,
+so both operands arrive at one step per cycle. When a tile is done, a \code{drain} signal turns each column into a shift
+register that empties into the OFIFO, which also clears the accumulators. With the bit at 0, every Part~1 and Part~2 test still
+passes with unchanged cycle counts, and OS matches the reference on all 120 runs of the three VGG layers.
+
+\textbf{Results.} On these narrow layers the feature map is only $4{\times}4$, so a WS pass is mostly fixed overhead. OS avoids
+that overhead and needs \textbf{$5$--$7\times$ fewer compute cycles} on all three layers (Fig.~\ref{fig:wsos}a). It also uses
+$2.9$--$3.7\times$ less core energy (Fig.~\ref{fig:wsos}b, measured as described in Sec.~\ref{sec:zg}).
+
+OS does pay a price in activation memory. Its inputs must be unrolled into im2col form, which repeats each value up to nine
+times, so loading them takes about $8\times$ longer. Even with those loads counted, OS is still $2.5\times$ faster on
+\code{features[24]}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\columnwidth]{v2_wsos_cycles.pdf}\hfill
+\includegraphics[width=0.49\columnwidth]{v2_wsos_energy.pdf}
+\vspace{-4pt}
+\caption{WS vs.\ OS on the same RTL, log scale. (a) Compute cycles on the three VGG layers. (b) Core energy on the post-fit
+netlist (WS activation loads excluded, OS loads included, so the ratios are conservative).}
+\label{fig:wsos}
+\vspace{-8pt}
+\end{figure}
+
+\textbf{What the switch costs.} We refit the final design with the OS controls tied to 0, so synthesis removes the OS datapath,
+and compared the two fits. The switch adds 29\% more logic, about half of it in the IFIFO, and slows the clock by only 4\%.
+
+\textbf{Choosing per layer.} To pick a dataflow for layers we did not simulate, we need a cycle model. Since the controller's
+schedule is fixed, a simple formula should predict its cycle count. We tested this on 12 matrix shapes from a ViT block, and the
+formula matched the RTL exactly every time. Combined with Eyeriss's memory costs~\cite{chen2016eyeriss}, the model picks WS for
+VGG16's large early layers and OS for the rest. That gives $0.55\times$ the energy--delay product of using WS everywhere (model).
+
+\section{Alpha 2: Skipping zeros, and measuring energy}
+\label{sec:zg}
+\textbf{Measuring energy on the FPGA.} Quartus's default power estimate assumes every signal toggles 20\% of the time, so it cannot
+tell dataflows apart or see the effect of gating. Instead, we simulated the placed-and-routed netlist with each testbench and
+gave the real switching activity of every signal to the Quartus power analyzer. We report the core's dynamic energy for each
+workload; the SRAMs sit outside the corelet and are not included. We use these numbers to compare workloads rather than as
+absolute power.
+
+Fig.~\ref{fig:energy} shows the result. The surprise is how little goes to the array itself: only 15--32\% of the core. The
+clock tree and wiring take the largest share, and the OFIFO, which every result passes through, is next.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{gl_energy.pdf}
+\vspace{-14pt}
+\caption{Where the core's dynamic energy goes, measured on the post-fit netlist: share per block for each workload, with the
+total energy at right.}
+\label{fig:energy}
+\vspace{-8pt}
+\end{figure}
+
+\textbf{Gating zero operands.} After ReLU and 4-bit quantization, 76--88\% of the MACs in our VGG layers have a zero operand.
+Following Moons and Verhelst~\cite{moons2017jssc}\sld{Ch10:p3--5}, we attach a guard bit to each operand that marks it as zero,
+so the PE can skip the work. In WS a zero activation is simply not latched. In OS the weight changes every cycle, so a real 0 is
+fed to the multiplier and the accumulator is disabled instead. Outputs are identical with gating on and off in every run.
+
+The saving, however, is small. Gating cuts the array's energy by 8.6\% in OS and about 2\% in WS, which is \textbf{at most 2\% of
+the whole core}. On workloads with fewer zeros it breaks even, and on dense data it changes nothing. Our earlier toggle-count
+model had predicted 36--46\%. The difference is the clock: on an FPGA, disabling a register only selects its old value, while
+its clock keeps running, and the clock is the largest consumer (Fig.~\ref{fig:energy}). Gating would need a real clock gate, as
+on an ASIC, to pay off.
+
+\textbf{Skipping zeros by addressing.} Looking closer at what the guard bits caught, 93--100\% of the skipped words were zero
+padding around the feature map. That suggested a better place to skip: the address generator. There, skipping removes whole
+cycles instead of just avoiding a read. In WS, the generator streams only the positions that actually contribute to the
+output, so it never touches the padding. In OS, a step whose activation or weight word is all zero adds nothing, so it is not
+issued.
+
+The generator is synthesizable RTL. It looks eight addresses ahead and picks the first one with work to do. Driving the
+unchanged core, it is bit-exact on all 160 runs of the three VGG layers and on 99 random layers with 0--100\% zeros. It adds
+about \num{2100} logic elements and barely changes the clock.
+
+Fig.~\ref{fig:zskip} shows the gain. In WS, skipping by address saves about a quarter of the cycles and, by our model, half the
+on-chip energy, against about 6\% for the guard. In OS it saves 6--14\% of the cycles, where the guard saves none. These small
+layers flatter the WS numbers, since padding is over half of their stored data. Over all of VGG16 our model predicts 38\% fewer
+cycles and 17\% less on-chip energy.
+
+\textbf{Zeros must share a word.} The address generator can only skip a memory word when all eight values in it are zero. To
+see what that means, we ran 33 random layers through it with different amounts and arrangements of zeros
+(Fig.~\ref{fig:sweep}). With half the values zero but scattered, almost no word is entirely zero, and nothing is saved. With
+70\% zeros grouped into whole words, the generator saves 17--54\% of the cycles, more than with 90\% scattered zeros. So it
+pays to order channels so that zeros fall in the same words. On \code{features[24]}, reordering its channels this way raises
+the saving from 26.3\% to 27.7\% of the cycles.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{v2_zskip_sweep.pdf}
+\vspace{-14pt}
+\caption{Cycles saved by zero skipping (over padding skip alone) on 33 random WS layers, measured in RTL, by the share of zero
+values and how they are arranged. Each dot is one layer shape (2--6 pixels wide, 8--256 channels).}
+\label{fig:sweep}
+\vspace{-8pt}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{v2_zskip.pdf}
+\vspace{-14pt}
+\caption{Zero skipping by addressing vs.\ the guard bit, as change against no skipping. Cycles are from RTL; on-chip energy
+(array + SRAM) is from our access-count model, since the SRAMs are outside the measured netlist. The guard never saves cycles.}
+\label{fig:zskip}
+\vspace{-8pt}
+\end{figure}
+
+\section{Alpha 3: Linear attention on the switchable array}
+\label{sec:attn}
+\textbf{Why linear attention.} For $N$ tokens and head dimension $d$, softmax attention builds an $N{\times}N$ score matrix
+$QK^\top$, takes exponentials and a sum over all $N^2$ scores, and multiplies by $V$. Linear
+attention~\cite{katharopoulos2020linear} replaces $\exp(q^\top k)$ by $\phi(q)^\top\phi(k)$, so the sums can be regrouped:
+\[
+o_i=\frac{\phi(q_i)^\top S}{\phi(q_i)^\top z},\quad S=\sum_j\phi(k_j)\,v_j^\top,\quad z=\sum_j\phi(k_j).
+\]
+In words: keys and values are folded once into a small $d{\times}d$ state $S$ and a normalizer $z$, and every query then reads
+that state. The work drops from $2N^2d$ to $2Nd^2$ MACs, and the memory no longer grows with the number of tokens. It is also a
+natural fit for our array, because it uses both dataflows.
+
+\textbf{Mapping.} One head runs in three phases:
+\begin{itemize}
+\item \emph{A (OS):} accumulate $S$ over all tokens. Appending a constant 1 to each $v$ makes the last column of $S$ equal to $z$,
+so the normalizer comes out of the same pass.
+\item \emph{R (SFU):} requantize $S$ to 8 bits. The rows that drain out of the array are already in the layout WS needs for its
+weights, so no transpose is needed.
+\item \emph{B (WS):} load $S$ as the weights, stream the queries through, and divide by the normalizer in the SFU.
+\end{itemize}
+With $\phi=\text{ReLU}$ the attention weights are non-negative and sum to one, so each output is an average of 4-bit values and
+still fits in 4 bits.
+
+\textbf{Measured cost.} A full head takes \textbf{364 cycles} at $N=64$ tokens. We did not build an exponent unit for softmax, so
+we measured only its two matrix products on the same RTL: \num{1720} cycles before any exponential or division. Linear attention
+is therefore \textbf{at least $4.7\times$ faster per head}, and stores 128\,B of state instead of 8\,kB of scores.
+
+The gap grows with the number of tokens (Fig.~\ref{fig:attn}a): at $N=256$ it is already $20\times$. For a whole ViT block the
+picture is more modest (Fig.~\ref{fig:attn}b). At $N=64$ the projections and MLP dominate, so the block is only about
+$1.1\times$ faster; attention takes over at longer sequences.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\columnwidth]{alpha_attn_scaling.pdf}\hfill
+\includegraphics[width=0.49\columnwidth]{alpha_attn_block.pdf}
+\vspace{-4pt}
+\caption{(a) Attention cycles per head vs.\ tokens $N$. Lines: cycle model. Markers: RTL measurements; the circle is a complete
+linear head, the squares are softmax's two matrix products alone (a lower bound). (b) One ViT block (model): matrix products
+(grey) plus linear (blue) or softmax (orange) attention, relative to the linear block.}
+\label{fig:attn}
+\vspace{-8pt}
+\end{figure}
+
+\textbf{Model and accuracy.} Our ViT~\cite{dosovitskiy2021vit} cuts each CIFAR-10 image into 64 patches and has 6 blocks of 8
+heads, sized so that one head fills the $8{\times}8$ array. We start from a softmax model and convert it by attention
+transfer~\cite{zhang2025lolcats,mcdermott2026lola}: the query and key projections first learn to imitate the softmax attention,
+then the whole model is fine-tuned and quantized to 4 bits.
+
+The softmax teacher reaches 83.31\% and our 4-bit linear model \textbf{82.09\%}, computed with a bit-exact integer model of the
+hardware. The RTL matches that model on all 144 heads we tested, and five bugs we injected on purpose are all caught.
+
+\textbf{Tasks that need attention.} There is a catch: on CIFAR-10, attention adds little, and a ViT without it reaches 81.89\%.
+To check that our small heads really keep what attention contributes, we built tasks where a model without attention fails
+(Table~\ref{tab:hard}).
+\emph{CIFAR-pair} asks whether two images side by side show the same class; \emph{sCIFAR-16} feeds a $16{\times}16$ grayscale image
+one pixel per token; MQAR~\cite{arora2024based} is a key--value recall task. Our heads have rank at most 8. Trained from scratch,
+rank 8 is 3--4 points behind softmax on the image tasks and reaches only 46\% on recall, while rank 32 (four tiles of our array)
+closes both gaps. With attention transfer, the 4-bit rank-8 model matches its softmax teacher on both image tasks, and the RTL
+matches it on all 144 CIFAR-pair heads tested. So for image tasks the small heads cost no accuracy, while recall-heavy tasks need
+more rank.
+
+\begin{table}[t]
+\centering
+\caption{Accuracy (\%) on tasks that need attention ($N$ = tokens). Linear: rank $r$, trained from scratch in float. HW: 4-bit rank-8
+model trained by attention transfer, on the bit-exact model of the core. One seed (about $\pm1$ point).}
+\label{tab:hard}
+\setlength{\tabcolsep}{3pt}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Task ($N$) & no attn. & softmax & lin.\ $r{=}8$ & lin.\ $r{=}32$ & HW $r{=}8$ \\
+\midrule
+CIFAR-10 (64) & 81.89 & 83.31 & -- & -- & 82.09 \\
+CIFAR-pair (64) & 51.57 & 73.70 & 70.40 & 73.48 & 75.56 \\
+sCIFAR-16 (256) & 33.84 & 52.73 & 49.03 & 52.07 & 53.02 \\
+MQAR (256) & 1.59 & 100.0 & 45.78 & 99.99 & -- \\
+\bottomrule
+\end{tabular}
+\vspace{-6pt}
+\end{table}
+
+\section{FPGA implementation}
+\label{sec:fpga}
+Table~\ref{tab:fpga} lists the three corelet builds. In all of them the critical path ends at an output pin, which exists only
+because the corelet is the FPGA's top level; in the full system those outputs would drive on-chip SRAM. To time the core alone,
+we also refit each design with every port except the clock as a virtual pin. The final design then runs at 80.54\,MHz, limited by
+the path from the OFIFO through the SFU into the attention requantizer; Part~1 and Part~2 reach 123.32 and 111.68\,MHz. The
+final design draws less power than Part~2 because of its lower clock.
+
+\textbf{Netlist verification.} The gate-level simulations of Section~\ref{sec:zg} also check outputs, so they verify the
+post-fit netlist and not only the RTL. All 16 runs pass, covering Part~1, Part~2 in both modes, WS and OS on two VGG layers,
+eight attention heads, and gating off and on.
+
+\begin{table}[t]
+\centering
+\caption{FPGA results for the \code{corelet} (settings of Table~\ref{tab:summary}).}
+\label{tab:fpga}
+\setlength{\tabcolsep}{2.5pt}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Baseline & Differential & Final \\
+\midrule
+Logic elements & \num{17326} & \num{29686} & \num{27782} \\
+Registers & \num{11937} & \num{12624} & \num{15678} \\
+9-bit hard multipliers & 0 & 0 & 64 \\
+\textbf{Fmax}, 100\,\textdegree C (MHz) & \textbf{75.34} & \textbf{68.34} & \textbf{50.32} \\
+Register to register (MHz)$^\ast$ & 123.32 & 111.68 & 80.54 \\
+\textbf{Power} at Fmax, 20\% (mW) & \textbf{462.96} & \textbf{588.95} & \textbf{429.78} \\
+\bottomrule
+\multicolumn{4}{@{}l}{\footnotesize $^\ast$Separate fits with every port but the clock as a virtual pin.}
+\end{tabular}
+\vspace{-6pt}
+\end{table}
+
+\section{Limitations and conclusion}
+Our hardware workloads are single layers (\code{features[27]} on 50 test images, \code{[24]} and \code{[29]} on 5), with energy
+measured on one image each. The VGG16-wide numbers for dataflow choice and zero skipping are model results, and memory energy is
+estimated from access counts measured in simulation. Attention tasks with more than 64 tokens are checked against the bit-exact
+model rather than the RTL, and use one training seed.
+
+Within these limits, holding the weights across video frames saves $1.57\times$ in cycles and $1.48\times$ in energy with exact
+outputs. Switching dataflow per layer gives $5$--$7\times$ fewer cycles and $2.9$--$3.7\times$ less energy on narrow layers, and
+makes linear attention, at least $4.7\times$ cheaper per head than softmax, a natural fit for the same array. Gating zero operands
+saves at most 2\% on an FPGA, because the clock keeps running, while skipping zero work in the address generator removes whole
+cycles. The main lesson is that on this platform, the choice of dataflow and the order of addresses matter far more than gating
+the arithmetic.
+
+\begin{thebibliography}{10}
+\bibitem{ece284slides} M.~Kang, ``ECE~284 lecture slides, Ch.~1--10,'' UC San Diego, Fall 2026.
+\bibitem{jouppi2017tpu} N.~P. Jouppi \emph{et~al.}, ``In-datacenter performance analysis of a tensor processing unit,'' in
+\emph{Proc. ISCA}, 2017.
+\bibitem{chen2016eyeriss} Y.-H. Chen, J.~Emer, and V.~Sze, ``Eyeriss: A spatial architecture for energy-efficient dataflow for
+convolutional neural networks,'' in \emph{Proc. ISCA}, 2016.
+\bibitem{moons2017jssc} B.~Moons and M.~Verhelst, ``An energy-efficient precision-scalable ConvNet processor in 40-nm CMOS,''
+\emph{IEEE J. Solid-State Circuits}, 2017.
+\bibitem{simonyan2015vgg} K.~Simonyan and A.~Zisserman, ``Very deep convolutional networks for large-scale image recognition,''
+in \emph{Proc. ICLR}, 2015.
+\bibitem{mcdermott2026lola} L.~McDermott, R.~W. Heath~Jr., and R.~Parhi, ``LoLA: Low-rank linear attention with sparse caching,''
+\emph{TMLR}, 2026.
+\bibitem{katharopoulos2020linear} A.~Katharopoulos \emph{et~al.}, ``Transformers are RNNs: Fast autoregressive transformers with
+linear attention,'' in \emph{Proc. ICML}, 2020.
+\bibitem{arora2024based} S.~Arora \emph{et~al.}, ``Simple linear attention language models balance the recall-throughput
+tradeoff,'' in \emph{Proc. ICML}, 2024.
+\bibitem{zhang2025lolcats} M.~Zhang \emph{et~al.}, ``LoLCATs: On low-rank linearizing of large language models,'' in
+\emph{Proc. ICLR}, 2025.
+\bibitem{dosovitskiy2021vit} A.~Dosovitskiy \emph{et~al.}, ``An image is worth 16x16 words: Transformers for image recognition at
+scale,'' in \emph{Proc. ICLR}, 2021.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,18 @@
+[dumpfile] "/home/nero/ucsd/ece284/learning-machine/Part4_docs/report/waves/vcd/alpha3_attn_l0.vcd"
+[size] 1000 568
+[signals_width] 175
+[sst_expanded] 0
+@28
++{OS mode} core_tb_attn.os_q
+@28
++{IFIFO read} core_tb_attn.ififo_rd_q
+@28
++{execute} core_tb_attn.execute_q
+@28
++{drain} core_tb_attn.drain_q
+@28
++{requantize} core_tb_attn.rq_q
+@28
++{kernel load} core_tb_attn.load_q
+@28
++{divide} core_tb_attn.norm_q

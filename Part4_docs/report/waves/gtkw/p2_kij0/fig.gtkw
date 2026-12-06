@@ -1,0 +1,16 @@
+[dumpfile] "/home/nero/ucsd/ece284/learning-machine/Part4_docs/report/waves/vcd/part2_diff.vcd"
+[size] 1500 524
+[signals_width] 165
+[sst_expanded] 0
+@28
++{weight load} core_tb_p2.load_q
+@28
++{execute} core_tb_p2.execute_q
+@28
++{act_signed} core_tb_p2.act_signed_q
+@28
++{shift4} core_tb_p2.shift4_q
+@28
++{accumulate} core_tb_p2.add_q_q
+@68
++{pmem write} core_tb_p2.WEN_pmem_q
