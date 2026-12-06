@@ -1,4 +1,5 @@
 \documentclass[conference,10pt]{IEEEtran}
+% Report v3.1: v3 minus three figures (training curve, zero-skip waveforms, zero-skip sweep).
 % Report v3: v2 plus GTKWave figures from the RTL testbenches (waves/README.md says how each dump was made).
 % Up to 6 pages, as the spec allows for a mostly-figure report. Earlier versions: archived_reports/. Build: latexmk -pdf report_v3.tex
 \IEEEoverridecommandlockouts
@@ -83,19 +84,10 @@ netlist passes all 16 tests} \\
 \textbf{Model.} We train a 4-bit VGG16~\cite{simonyan2015vgg} on CIFAR-10 with quantization-aware training (PACT activations and
 straight-through gradients\sld{Ch6:p6--7}). Layer \code{features[27]} is replaced by a $3{\times}3$ convolution with 8 input and 8
 output channels, followed directly by ReLU with no batch normalization. Cutting the layer drops accuracy to 9.86\%, but 60 epochs
-of retraining bring it back to \textbf{91.60\%} (Fig.~\ref{fig:train}).
+of retraining bring it back to \textbf{91.60\%}.
 
 Since weights and activations are both integers times a scale, the layer can be computed in integers and rescaled at the end.
 Our recovered output matches the next layer's pre-hooked input to within $3.8\times10^{-6}$, well under the $10^{-3}$ target.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.62\columnwidth]{training_curve.pdf}
-\vspace{-6pt}
-\caption{Retraining after \code{features[27]} is cut to 8 channels.}
-\label{fig:train}
-\vspace{-8pt}
-\end{figure}
 
 \textbf{Datapath.} The core follows the course architecture (Fig.~\ref{fig:block}). Activations go from the activation SRAM
 (xmem) into L0, eight FIFOs read one cycle apart so that each value meets the right partial sum in the array. Each column
@@ -312,19 +304,8 @@ issued.
 
 The generator is synthesizable RTL. It looks eight addresses ahead and picks the first one with work to do. Driving the
 unchanged core, it is bit-exact on all 160 runs of the three VGG layers and on 99 random layers with 0--100\% zeros. It adds
-about \num{2100} logic elements and barely changes the clock. Fig.~\ref{fig:zswave} shows its effect on one layer: every pass
-gets shorter, and the layer ends after 849 cycles instead of \num{1115}.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{gtk3_zs_off.png}\\[2pt]
-\includegraphics[width=\columnwidth]{gtk3_zs_on.png}
-\vspace{-14pt}
-\caption{GTKWave, \code{features[27]} on one image, all nine kernel positions, same window. Top: no skipping. Bottom: the RTL
-address generator skips padding and zero words, so each \code{execute} burst is shorter.}
-\label{fig:zswave}
-\vspace{-8pt}
-\end{figure}
+about \num{2100} logic elements and barely changes the clock. On \code{features[27]} every pass gets shorter, and the layer
+ends after 849 cycles instead of \num{1115}.
 
 Fig.~\ref{fig:zskip} shows the gain. In WS, skipping by address saves about a quarter of the cycles and, by our model, half the
 on-chip energy, against about 6\% for the guard. In OS it saves 6--14\% of the cycles, where the guard saves none. These small
@@ -332,21 +313,10 @@ layers flatter the WS numbers, since padding is over half of their stored data. 
 cycles and 17\% less on-chip energy.
 
 \textbf{Zeros must share a word.} The address generator can only skip a memory word when all eight values in it are zero. To
-see what that means, we ran 33 random layers through it with different amounts and arrangements of zeros
-(Fig.~\ref{fig:sweep}). With half the values zero but scattered, almost no word is entirely zero, and nothing is saved. With
+see what that means, we ran 33 random layers through it with different amounts and arrangements of zeros. With half the values zero but scattered, almost no word is entirely zero, and nothing is saved. With
 70\% zeros grouped into whole words, the generator saves 17--54\% of the cycles, more than with 90\% scattered zeros. So it
 pays to order channels so that zeros fall in the same words. On \code{features[24]}, reordering its channels this way raises
 the saving from 26.3\% to 27.7\% of the cycles.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{v2_zskip_sweep.pdf}
-\vspace{-14pt}
-\caption{Cycles saved by zero skipping (over padding skip alone) on 33 random WS layers, measured in RTL, by the share of zero
-values and how they are arranged. Each dot is one layer shape (2--6 pixels wide, 8--256 channels).}
-\label{fig:sweep}
-\vspace{-8pt}
-\end{figure}
 
 \begin{figure}[t]
 \centering
