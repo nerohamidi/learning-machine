@@ -1,0 +1,118 @@
+----------------
+; Command Info ;
+----------------
+Report Timing: Found 1 setup paths (1 violated).  Worst case slack is -9.236 
+
+Tcl Command:
+    report_timing -setup -file output_files/worst_path.rpt -npaths 1 -detail full_path
+
+Options:
+    -setup 
+    -npaths 1 
+    -detail full_path 
+    -file {output_files/worst_path.rpt} 
+
+Delay Model:
+    Slow 1200mV 100C Model
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Summary of Paths                                                                                                                                                     ;
++--------+----------------------------------------------------------------------+----------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                                                            ; To Node        ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+----------------------------------------------------------------------+----------------+--------------+-------------+--------------+------------+------------+
+; -9.236 ; ofifo:ofifo_instance|fifo_depth64:col_num[6].fifo_instance|rd_ptr[5] ; ofifo_out[107] ; clk          ; clk         ; 4.000        ; -3.480     ; 9.736      ;
++--------+----------------------------------------------------------------------+----------------+--------------+-------------+--------------+------------+------------+
+
+Path #1: Setup slack is -9.236 (VIOLATED)
+===============================================================================
++-------------------------------------------------------------------------------------------+
+; Path Summary                                                                              ;
++--------------------+----------------------------------------------------------------------+
+; Property           ; Value                                                                ;
++--------------------+----------------------------------------------------------------------+
+; From Node          ; ofifo:ofifo_instance|fifo_depth64:col_num[6].fifo_instance|rd_ptr[5] ;
+; To Node            ; ofifo_out[107]                                                       ;
+; Launch Clock       ; clk                                                                  ;
+; Latch Clock        ; clk                                                                  ;
+; Data Arrival Time  ; 13.216                                                               ;
+; Data Required Time ; 3.980                                                                ;
+; Slack              ; -9.236 (VIOLATED)                                                    ;
++--------------------+----------------------------------------------------------------------+
+
++---------------------------------------------------------------------------------------+
+; Statistics                                                                            ;
++---------------------------+--------+-------+-------------+------------+-------+-------+
+; Property                  ; Value  ; Count ; Total Delay ; % of Total ; Min   ; Max   ;
++---------------------------+--------+-------+-------------+------------+-------+-------+
+; Setup Relationship        ; 4.000  ;       ;             ;            ;       ;       ;
+; Clock Skew                ; -3.480 ;       ;             ;            ;       ;       ;
+; Data Delay                ; 9.736  ;       ;             ;            ;       ;       ;
+; Number of Logic Levels    ;        ; 6     ;             ;            ;       ;       ;
+; Physical Delays           ;        ;       ;             ;            ;       ;       ;
+;  Arrival Path             ;        ;       ;             ;            ;       ;       ;
+;   Clock                   ;        ;       ;             ;            ;       ;       ;
+;    IC                     ;        ; 3     ; 2.177       ; 63         ; 0.000 ; 1.786 ;
+;    Cell                   ;        ; 3     ; 1.303       ; 37         ; 0.000 ; 0.702 ;
+;   Data                    ;        ;       ;             ;            ;       ;       ;
+;    IC                     ;        ; 7     ; 4.997       ; 51         ; 0.202 ; 1.852 ;
+;    Cell                   ;        ; 9     ; 4.507       ; 46         ; 0.000 ; 3.061 ;
+;    uTco                   ;        ; 1     ; 0.232       ; 2          ; 0.232 ; 0.232 ;
+;  Required Path            ;        ;       ;             ;            ;       ;       ;
+;   Clock                   ;        ;       ;             ;            ;       ;       ;
+;    Clock Network (Lumped) ;        ; 1     ; 0.000       ;            ; 0.000 ; 0.000 ;
++---------------------------+--------+-------+-------------+------------+-------+-------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                           ;
++----------+---------+----+------+--------+---------------------+-----------------------------------------------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location            ; Element                                                                     ;
++----------+---------+----+------+--------+---------------------+-----------------------------------------------------------------------------+
+; 0.000    ; 0.000   ;    ;      ;        ;                     ; launch edge time                                                            ;
+; 3.480    ; 3.480   ;    ;      ;        ;                     ; clock path                                                                  ;
+;   0.000  ;   0.000 ;    ;      ;        ;                     ; source latency                                                              ;
+;   0.000  ;   0.000 ;    ;      ; 1      ; PIN_W15             ; clk                                                                         ;
+;   0.000  ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X57_Y0_N15   ; clk~input|i                                                                 ;
+;   0.702  ;   0.702 ; RR ; CELL ; 1      ; IOIBUF_X57_Y0_N15   ; clk~input|o                                                                 ;
+;   1.093  ;   0.391 ; RR ; IC   ; 1      ; CLKCTRL_G29         ; clk~inputclkctrl|inclk[0]                                                   ;
+;   1.093  ;   0.000 ; RR ; CELL ; 11937  ; CLKCTRL_G29         ; clk~inputclkctrl|outclk                                                     ;
+;   2.879  ;   1.786 ; RR ; IC   ; 1      ; FF_X105_Y49_N15     ; ofifo_instance|col_num[6].fifo_instance|rd_ptr[5]|clk                       ;
+;   3.480  ;   0.601 ; RR ; CELL ; 1      ; FF_X105_Y49_N15     ; ofifo:ofifo_instance|fifo_depth64:col_num[6].fifo_instance|rd_ptr[5]        ;
+; 13.216   ; 9.736   ;    ;      ;        ;                     ; data path                                                                   ;
+;   3.712  ;   0.232 ;    ; uTco ; 1      ; FF_X105_Y49_N15     ; ofifo:ofifo_instance|fifo_depth64:col_num[6].fifo_instance|rd_ptr[5]        ;
+;   3.712  ;   0.000 ; FF ; CELL ; 166    ; FF_X105_Y49_N15     ; ofifo_instance|col_num[6].fifo_instance|rd_ptr[5]|q                         ;
+;   4.992  ;   1.280 ; FF ; IC   ; 1      ; LCCOMB_X108_Y53_N6  ; ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~12|datab   ;
+;   5.420  ;   0.428 ; FR ; CELL ; 1      ; LCCOMB_X108_Y53_N6  ; ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~12|combout ;
+;   5.622  ;   0.202 ; RR ; IC   ; 1      ; LCCOMB_X108_Y53_N20 ; ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~13|datad   ;
+;   5.777  ;   0.155 ; RR ; CELL ; 1      ; LCCOMB_X108_Y53_N20 ; ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~13|combout ;
+;   6.782  ;   1.005 ; RR ; IC   ; 1      ; LCCOMB_X108_Y46_N16 ; ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~16|datac   ;
+;   7.071  ;   0.289 ; RR ; CELL ; 1      ; LCCOMB_X108_Y46_N16 ; ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~16|combout ;
+;   7.273  ;   0.202 ; RR ; IC   ; 1      ; LCCOMB_X108_Y46_N14 ; ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~19|datad   ;
+;   7.413  ;   0.140 ; RF ; CELL ; 1      ; LCCOMB_X108_Y46_N14 ; ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~19|combout ;
+;   7.644  ;   0.231 ; FF ; IC   ; 1      ; LCCOMB_X108_Y46_N20 ; ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~30|datac   ;
+;   7.927  ;   0.283 ; FF ; CELL ; 1      ; LCCOMB_X108_Y46_N20 ; ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~30|combout ;
+;   8.152  ;   0.225 ; FF ; IC   ; 1      ; LCCOMB_X108_Y46_N4  ; ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~41|datad   ;
+;   8.303  ;   0.151 ; FR ; CELL ; 1      ; LCCOMB_X108_Y46_N4  ; ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~41|combout ;
+;   10.155 ;   1.852 ; RR ; IC   ; 1      ; IOOBUF_X117_Y21_N9  ; ofifo_out[107]~output|i                                                     ;
+;   13.216 ;   3.061 ; RR ; CELL ; 1      ; IOOBUF_X117_Y21_N9  ; ofifo_out[107]~output|o                                                     ;
+;   13.216 ;   0.000 ; RR ; CELL ; 0      ; PIN_AD28            ; ofifo_out[107]                                                              ;
++----------+---------+----+------+--------+---------------------+-----------------------------------------------------------------------------+
+
++-------------------------------------------------------------------------+
+; Data Required Path                                                      ;
++---------+---------+----+------+--------+----------+---------------------+
+; Total   ; Incr    ; RF ; Type ; Fanout ; Location ; Element             ;
++---------+---------+----+------+--------+----------+---------------------+
+; 4.000   ; 4.000   ;    ;      ;        ;          ; latch edge time     ;
+; 4.000   ; 0.000   ;    ;      ;        ;          ; clock path          ;
+;   4.000 ;   0.000 ; R  ;      ;        ;          ; clock network delay ;
+; 3.980   ; -0.020  ;    ;      ;        ;          ; clock uncertainty   ;
+; 3.980   ; 0.000   ; R  ; oExt ; 0      ; PIN_AD28 ; ofifo_out[107]      ;
++---------+---------+----+------+--------+----------+---------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+

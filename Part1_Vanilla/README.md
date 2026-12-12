@@ -15,6 +15,10 @@
 | `result/` | Training log and stdout of training/verification (checkpoint: see the top-level README) |
 
 Results: 91.60% on CIFAR-10; `psum_recovered` matches the next layer's input exactly.
+`result/verify_stdout.txt` shows 91.65% for the same checkpoint. The checkpoint was saved after the 53rd epoch, which the
+training log numbers as epoch 52. Training evaluated it with TF32 convolutions (the PyTorch/cuDNN default on Ampere GPUs);
+`verify_squeeze.py` turns TF32 off for the bit-exact `psum_recovered` check, which moves the score by 5 of the 10,000 test images.
+We report the training-time 91.60%.
 
 ```bash
 cd Part1_Vanilla/software

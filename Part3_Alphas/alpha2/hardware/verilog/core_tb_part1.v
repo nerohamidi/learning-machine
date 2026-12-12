@@ -6,7 +6,7 @@
 // Stages: 1 L1 (xmem) loading of activations and weights   2 kernel loading to the PEs (via L0)
 //         3 L0 activation loading   4 execution   5 psum movement to pmem (via OFIFO)
 //         6 accumulation in SFU + write-back to pmem   7 ReLU in SFU + write-back to pmem
-// Stimulus/expected files are in stim/ (software/scripts/gen_stimulus.py).
+// Stimulus/expected files are in sim/, opened by name (software/scripts/gen_stimulus.py).
 `timescale 1ns/1ps
 
 module core_tb;
@@ -136,7 +136,7 @@ initial begin
   $dumpfile("core_tb.vcd");
   $dumpvars(0,core_tb);
 
-  x_file = $fopen("stim/activation_tile0.txt", "r");
+  x_file = $fopen("activation_tile0.txt", "r");
   // Following three lines are to remove the first three comment lines of the file
   x_scan_file = $fscanf(x_file,"%s", captured_data);
   x_scan_file = $fscanf(x_file,"%s", captured_data);
@@ -175,7 +175,7 @@ initial begin
 
   for (kij=0; kij<9; kij=kij+1) begin  // kij loop
 
-    $sformat(w_file_name, "stim/weight_itile0_otile0_kij%0d.txt", kij);
+    $sformat(w_file_name, "weight_itile0_otile0_kij%0d.txt", kij);
     w_file = $fopen(w_file_name, "r");
     // Following three lines are to remove the first three comment lines of the file
     w_scan_file = $fscanf(w_file,"%s", captured_data);
@@ -317,7 +317,7 @@ initial begin
 
 
   ////////// Check the raw psums stored in pmem (all kij) /////////
-  out_file = $fopen("stim/psum_kij.txt", "r");
+  out_file = $fopen("psum_kij.txt", "r");
   out_scan_file = $fscanf(out_file,"%s", answer);
   out_scan_file = $fscanf(out_file,"%s", answer);
   out_scan_file = $fscanf(out_file,"%s", answer);
@@ -338,8 +338,8 @@ initial begin
 
 
   ////////// Stage 6: Accumulation in SFU + write-back /////////
-  out_file = $fopen("stim/psum.txt", "r");
-  acc_file = $fopen("stim/acc_address.txt", "r");
+  out_file = $fopen("psum.txt", "r");
+  acc_file = $fopen("acc_address.txt", "r");
 
   // Following three lines are to remove the first three comment lines of the file
   out_scan_file = $fscanf(out_file,"%s", answer);
@@ -396,7 +396,7 @@ initial begin
 
 
   ////////// Stage 7: ReLU in SFU + write-back /////////
-  out_file = $fopen("stim/out.txt", "r");
+  out_file = $fopen("out.txt", "r");
   out_scan_file = $fscanf(out_file,"%s", answer);
   out_scan_file = $fscanf(out_file,"%s", answer);
   out_scan_file = $fscanf(out_file,"%s", answer);

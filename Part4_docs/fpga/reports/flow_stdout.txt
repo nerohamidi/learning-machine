@@ -1,7 +1,7 @@
 Info: *******************************************************************
 Info: Running Quartus Prime Shell
-    Info: Version 20.1.0 Build 711 06/05/2020 SJ Lite Edition
-    Info: Copyright (C) 2020  Intel Corporation. All rights reserved.
+    Info: Version 19.1.0 Build 670 09/22/2019 SJ Lite Edition
+    Info: Copyright (C) 2019  Intel Corporation. All rights reserved.
     Info: Your use of Intel Corporation's design tools, logic functions 
     Info: and other software and tools, and any partner logic 
     Info: functions, and any output files from any of the foregoing 
@@ -15,127 +15,127 @@ Info: Running Quartus Prime Shell
     Info: Intel and sold by Intel or its authorized distributors.  Please
     Info: refer to the applicable agreement for further details, at
     Info: https://fpgasoftware.intel.com/eula.
-    Info: Processing started: Sat Nov 21 19:25:41 2026
+    Info: Processing started: Fri Dec 11 14:31:30 2026
 Info: Command: quartus_sh -t run_flow.tcl
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
-    Info: Version 20.1.0 Build 711 06/05/2020 SJ Lite Edition
-    Info: Processing started: Sat Nov 21 19:25:41 2026
+    Info: Version 19.1.0 Build 670 09/22/2019 SJ Lite Edition
+    Info: Processing started: Fri Dec 11 14:31:31 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off corelet -c corelet
 Info (16303): High Performance Effort optimization mode selected -- timing performance will be prioritized at the potential cost of increased compilation time
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 12 of the 12 processors detected
-Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga/verilog/mac.v
-    Info (12023): Found entity 1: mac File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 3
-Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga/verilog/mac_tile.v
-    Info (12023): Found entity 1: mac_tile File: C:/Users/Nero/ece284_fpga/verilog/mac_tile.v Line: 3
-Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga/verilog/mac_row.v
-    Info (12023): Found entity 1: mac_row File: C:/Users/Nero/ece284_fpga/verilog/mac_row.v Line: 3
-Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga/verilog/mac_array.v
-    Info (12023): Found entity 1: mac_array File: C:/Users/Nero/ece284_fpga/verilog/mac_array.v Line: 3
-Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga/verilog/fifo_mux_2_1.v
-    Info (12023): Found entity 1: fifo_mux_2_1 File: C:/Users/Nero/ece284_fpga/verilog/fifo_mux_2_1.v Line: 3
-Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga/verilog/fifo_mux_8_1.v
-    Info (12023): Found entity 1: fifo_mux_8_1 File: C:/Users/Nero/ece284_fpga/verilog/fifo_mux_8_1.v Line: 3
-Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga/verilog/fifo_mux_16_1.v
-    Info (12023): Found entity 1: fifo_mux_16_1 File: C:/Users/Nero/ece284_fpga/verilog/fifo_mux_16_1.v Line: 3
-Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga/verilog/fifo_depth64.v
-    Info (12023): Found entity 1: fifo_depth64 File: C:/Users/Nero/ece284_fpga/verilog/fifo_depth64.v Line: 3
-Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga/verilog/l0.v
-    Info (12023): Found entity 1: l0 File: C:/Users/Nero/ece284_fpga/verilog/l0.v Line: 3
-Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga/verilog/ofifo.v
-    Info (12023): Found entity 1: ofifo File: C:/Users/Nero/ece284_fpga/verilog/ofifo.v Line: 3
-Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga/verilog/sfu.v
-    Info (12023): Found entity 1: sfu File: C:/Users/Nero/ece284_fpga/verilog/sfu.v Line: 5
-Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga/verilog/corelet.v
-    Info (12023): Found entity 1: corelet File: C:/Users/Nero/ece284_fpga/verilog/corelet.v Line: 9
+Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga_q191/verilog/mac.v
+    Info (12023): Found entity 1: mac File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga_q191/verilog/mac_tile.v
+    Info (12023): Found entity 1: mac_tile File: C:/Users/Nero/ece284_fpga_q191/verilog/mac_tile.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga_q191/verilog/mac_row.v
+    Info (12023): Found entity 1: mac_row File: C:/Users/Nero/ece284_fpga_q191/verilog/mac_row.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga_q191/verilog/mac_array.v
+    Info (12023): Found entity 1: mac_array File: C:/Users/Nero/ece284_fpga_q191/verilog/mac_array.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga_q191/verilog/fifo_mux_2_1.v
+    Info (12023): Found entity 1: fifo_mux_2_1 File: C:/Users/Nero/ece284_fpga_q191/verilog/fifo_mux_2_1.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga_q191/verilog/fifo_mux_8_1.v
+    Info (12023): Found entity 1: fifo_mux_8_1 File: C:/Users/Nero/ece284_fpga_q191/verilog/fifo_mux_8_1.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga_q191/verilog/fifo_mux_16_1.v
+    Info (12023): Found entity 1: fifo_mux_16_1 File: C:/Users/Nero/ece284_fpga_q191/verilog/fifo_mux_16_1.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga_q191/verilog/fifo_depth64.v
+    Info (12023): Found entity 1: fifo_depth64 File: C:/Users/Nero/ece284_fpga_q191/verilog/fifo_depth64.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga_q191/verilog/l0.v
+    Info (12023): Found entity 1: l0 File: C:/Users/Nero/ece284_fpga_q191/verilog/l0.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga_q191/verilog/ofifo.v
+    Info (12023): Found entity 1: ofifo File: C:/Users/Nero/ece284_fpga_q191/verilog/ofifo.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga_q191/verilog/sfu.v
+    Info (12023): Found entity 1: sfu File: C:/Users/Nero/ece284_fpga_q191/verilog/sfu.v Line: 5
+Info (12021): Found 1 design units, including 1 entities, in source file /users/nero/ece284_fpga_q191/verilog/corelet.v
+    Info (12023): Found entity 1: corelet File: C:/Users/Nero/ece284_fpga_q191/verilog/corelet.v Line: 9
 Info (12127): Elaborating entity "corelet" for the top level hierarchy
-Info (12128): Elaborating entity "l0" for hierarchy "l0:l0_instance" File: C:/Users/Nero/ece284_fpga/verilog/corelet.v Line: 34
-Info (12128): Elaborating entity "fifo_depth64" for hierarchy "l0:l0_instance|fifo_depth64:row_num[0].fifo_instance" File: C:/Users/Nero/ece284_fpga/verilog/l0.v Line: 38
-Warning (10230): Verilog HDL assignment warning at fifo_depth64.v(132): truncated value with size 32 to match size of target (7) File: C:/Users/Nero/ece284_fpga/verilog/fifo_depth64.v Line: 132
-Warning (10230): Verilog HDL assignment warning at fifo_depth64.v(143): truncated value with size 32 to match size of target (7) File: C:/Users/Nero/ece284_fpga/verilog/fifo_depth64.v Line: 143
-Info (12128): Elaborating entity "fifo_mux_16_1" for hierarchy "l0:l0_instance|fifo_depth64:row_num[0].fifo_instance|fifo_mux_16_1:fifo_mux_16_1a" File: C:/Users/Nero/ece284_fpga/verilog/fifo_depth64.v Line: 104
-Info (12128): Elaborating entity "fifo_mux_8_1" for hierarchy "l0:l0_instance|fifo_depth64:row_num[0].fifo_instance|fifo_mux_16_1:fifo_mux_16_1a|fifo_mux_8_1:mux_8_1a" File: C:/Users/Nero/ece284_fpga/verilog/fifo_mux_16_1.v Line: 30
-Info (12128): Elaborating entity "fifo_mux_2_1" for hierarchy "l0:l0_instance|fifo_depth64:row_num[0].fifo_instance|fifo_mux_16_1:fifo_mux_16_1a|fifo_mux_8_1:mux_8_1a|fifo_mux_2_1:fifo_mux_2_1a" File: C:/Users/Nero/ece284_fpga/verilog/fifo_mux_8_1.v Line: 22
-Info (12128): Elaborating entity "mac_array" for hierarchy "mac_array:mac_array_instance" File: C:/Users/Nero/ece284_fpga/verilog/corelet.v Line: 40
-Info (12128): Elaborating entity "mac_row" for hierarchy "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance" File: C:/Users/Nero/ece284_fpga/verilog/mac_array.v Line: 36
-Info (12128): Elaborating entity "mac_tile" for hierarchy "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance|mac_tile:col_num[1].mac_tile_instance" File: C:/Users/Nero/ece284_fpga/verilog/mac_row.v Line: 33
-Info (12128): Elaborating entity "mac" for hierarchy "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance" File: C:/Users/Nero/ece284_fpga/verilog/mac_tile.v Line: 35
-Info (12128): Elaborating entity "ofifo" for hierarchy "ofifo:ofifo_instance" File: C:/Users/Nero/ece284_fpga/verilog/corelet.v Line: 46
-Info (12128): Elaborating entity "fifo_depth64" for hierarchy "ofifo:ofifo_instance|fifo_depth64:col_num[0].fifo_instance" File: C:/Users/Nero/ece284_fpga/verilog/ofifo.v Line: 39
-Warning (10230): Verilog HDL assignment warning at fifo_depth64.v(132): truncated value with size 32 to match size of target (7) File: C:/Users/Nero/ece284_fpga/verilog/fifo_depth64.v Line: 132
-Warning (10230): Verilog HDL assignment warning at fifo_depth64.v(143): truncated value with size 32 to match size of target (7) File: C:/Users/Nero/ece284_fpga/verilog/fifo_depth64.v Line: 143
-Info (12128): Elaborating entity "fifo_mux_16_1" for hierarchy "ofifo:ofifo_instance|fifo_depth64:col_num[0].fifo_instance|fifo_mux_16_1:fifo_mux_16_1a" File: C:/Users/Nero/ece284_fpga/verilog/fifo_depth64.v Line: 104
-Info (12128): Elaborating entity "fifo_mux_8_1" for hierarchy "ofifo:ofifo_instance|fifo_depth64:col_num[0].fifo_instance|fifo_mux_16_1:fifo_mux_16_1a|fifo_mux_8_1:mux_8_1a" File: C:/Users/Nero/ece284_fpga/verilog/fifo_mux_16_1.v Line: 30
-Info (12128): Elaborating entity "fifo_mux_2_1" for hierarchy "ofifo:ofifo_instance|fifo_depth64:col_num[0].fifo_instance|fifo_mux_16_1:fifo_mux_16_1a|fifo_mux_8_1:mux_8_1a|fifo_mux_2_1:fifo_mux_2_1a" File: C:/Users/Nero/ece284_fpga/verilog/fifo_mux_8_1.v Line: 22
-Info (12128): Elaborating entity "sfu" for hierarchy "sfu:sfu_instance" File: C:/Users/Nero/ece284_fpga/verilog/corelet.v Line: 51
+Info (12128): Elaborating entity "l0" for hierarchy "l0:l0_instance" File: C:/Users/Nero/ece284_fpga_q191/verilog/corelet.v Line: 34
+Info (12128): Elaborating entity "fifo_depth64" for hierarchy "l0:l0_instance|fifo_depth64:row_num[0].fifo_instance" File: C:/Users/Nero/ece284_fpga_q191/verilog/l0.v Line: 38
+Warning (10230): Verilog HDL assignment warning at fifo_depth64.v(132): truncated value with size 32 to match size of target (7) File: C:/Users/Nero/ece284_fpga_q191/verilog/fifo_depth64.v Line: 132
+Warning (10230): Verilog HDL assignment warning at fifo_depth64.v(143): truncated value with size 32 to match size of target (7) File: C:/Users/Nero/ece284_fpga_q191/verilog/fifo_depth64.v Line: 143
+Info (12128): Elaborating entity "fifo_mux_16_1" for hierarchy "l0:l0_instance|fifo_depth64:row_num[0].fifo_instance|fifo_mux_16_1:fifo_mux_16_1a" File: C:/Users/Nero/ece284_fpga_q191/verilog/fifo_depth64.v Line: 104
+Info (12128): Elaborating entity "fifo_mux_8_1" for hierarchy "l0:l0_instance|fifo_depth64:row_num[0].fifo_instance|fifo_mux_16_1:fifo_mux_16_1a|fifo_mux_8_1:mux_8_1a" File: C:/Users/Nero/ece284_fpga_q191/verilog/fifo_mux_16_1.v Line: 30
+Info (12128): Elaborating entity "fifo_mux_2_1" for hierarchy "l0:l0_instance|fifo_depth64:row_num[0].fifo_instance|fifo_mux_16_1:fifo_mux_16_1a|fifo_mux_8_1:mux_8_1a|fifo_mux_2_1:fifo_mux_2_1a" File: C:/Users/Nero/ece284_fpga_q191/verilog/fifo_mux_8_1.v Line: 22
+Info (12128): Elaborating entity "mac_array" for hierarchy "mac_array:mac_array_instance" File: C:/Users/Nero/ece284_fpga_q191/verilog/corelet.v Line: 40
+Info (12128): Elaborating entity "mac_row" for hierarchy "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac_array.v Line: 36
+Info (12128): Elaborating entity "mac_tile" for hierarchy "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance|mac_tile:col_num[1].mac_tile_instance" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac_row.v Line: 33
+Info (12128): Elaborating entity "mac" for hierarchy "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac_tile.v Line: 35
+Info (12128): Elaborating entity "ofifo" for hierarchy "ofifo:ofifo_instance" File: C:/Users/Nero/ece284_fpga_q191/verilog/corelet.v Line: 46
+Info (12128): Elaborating entity "fifo_depth64" for hierarchy "ofifo:ofifo_instance|fifo_depth64:col_num[0].fifo_instance" File: C:/Users/Nero/ece284_fpga_q191/verilog/ofifo.v Line: 39
+Warning (10230): Verilog HDL assignment warning at fifo_depth64.v(132): truncated value with size 32 to match size of target (7) File: C:/Users/Nero/ece284_fpga_q191/verilog/fifo_depth64.v Line: 132
+Warning (10230): Verilog HDL assignment warning at fifo_depth64.v(143): truncated value with size 32 to match size of target (7) File: C:/Users/Nero/ece284_fpga_q191/verilog/fifo_depth64.v Line: 143
+Info (12128): Elaborating entity "fifo_mux_16_1" for hierarchy "ofifo:ofifo_instance|fifo_depth64:col_num[0].fifo_instance|fifo_mux_16_1:fifo_mux_16_1a" File: C:/Users/Nero/ece284_fpga_q191/verilog/fifo_depth64.v Line: 104
+Info (12128): Elaborating entity "fifo_mux_8_1" for hierarchy "ofifo:ofifo_instance|fifo_depth64:col_num[0].fifo_instance|fifo_mux_16_1:fifo_mux_16_1a|fifo_mux_8_1:mux_8_1a" File: C:/Users/Nero/ece284_fpga_q191/verilog/fifo_mux_16_1.v Line: 30
+Info (12128): Elaborating entity "fifo_mux_2_1" for hierarchy "ofifo:ofifo_instance|fifo_depth64:col_num[0].fifo_instance|fifo_mux_16_1:fifo_mux_16_1a|fifo_mux_8_1:mux_8_1a|fifo_mux_2_1:fifo_mux_2_1a" File: C:/Users/Nero/ece284_fpga_q191/verilog/fifo_mux_8_1.v Line: 22
+Info (12128): Elaborating entity "sfu" for hierarchy "sfu:sfu_instance" File: C:/Users/Nero/ece284_fpga_q191/verilog/corelet.v Line: 51
 Info (278001): Inferred 64 megafunctions from design logic
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[2].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[4].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[6].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[2].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[4].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[6].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[2].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[4].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[6].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[5].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[5].mac_row_instance|mac_tile:col_num[2].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[5].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[5].mac_row_instance|mac_tile:col_num[4].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[5].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[5].mac_row_instance|mac_tile:col_num[6].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[5].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[5].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[4].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[4].mac_row_instance|mac_tile:col_num[2].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[4].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[4].mac_row_instance|mac_tile:col_num[4].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[4].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[4].mac_row_instance|mac_tile:col_num[6].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[4].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[4].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[3].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[3].mac_row_instance|mac_tile:col_num[2].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[3].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[3].mac_row_instance|mac_tile:col_num[4].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[3].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[3].mac_row_instance|mac_tile:col_num[6].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[3].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[3].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[2].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[2].mac_row_instance|mac_tile:col_num[2].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[2].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[2].mac_row_instance|mac_tile:col_num[4].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[2].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[2].mac_row_instance|mac_tile:col_num[6].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[2].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[2].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance|mac_tile:col_num[2].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance|mac_tile:col_num[4].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance|mac_tile:col_num[6].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-Info (12130): Elaborated megafunction instantiation "mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance|lpm_mult:Mult0" File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
-Info (12133): Instantiated megafunction "mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance|lpm_mult:Mult0" with the following parameter: File: C:/Users/Nero/ece284_fpga/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[2].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[4].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[6].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[2].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[4].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[6].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[2].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[4].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[6].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[5].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[5].mac_row_instance|mac_tile:col_num[2].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[5].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[5].mac_row_instance|mac_tile:col_num[4].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[5].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[5].mac_row_instance|mac_tile:col_num[6].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[5].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[5].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[4].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[4].mac_row_instance|mac_tile:col_num[2].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[4].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[4].mac_row_instance|mac_tile:col_num[4].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[4].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[4].mac_row_instance|mac_tile:col_num[6].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[4].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[4].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[3].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[3].mac_row_instance|mac_tile:col_num[2].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[3].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[3].mac_row_instance|mac_tile:col_num[4].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[3].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[3].mac_row_instance|mac_tile:col_num[6].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[3].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[3].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[2].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[2].mac_row_instance|mac_tile:col_num[2].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[2].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[2].mac_row_instance|mac_tile:col_num[4].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[2].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[2].mac_row_instance|mac_tile:col_num[6].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[2].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[2].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance|mac_tile:col_num[2].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance|mac_tile:col_num[4].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance|mac_tile:col_num[6].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_array:mac_array_instance|mac_row:row_num[1].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|mac:mac_instance|Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+Info (12130): Elaborated megafunction instantiation "mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance|lpm_mult:Mult0" File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
+Info (12133): Instantiated megafunction "mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[1].mac_tile_instance|mac:mac_instance|lpm_mult:Mult0" with the following parameter: File: C:/Users/Nero/ece284_fpga_q191/verilog/mac.v Line: 19
     Info (12134): Parameter "LPM_WIDTHA" = "5"
     Info (12134): Parameter "LPM_WIDTHB" = "4"
     Info (12134): Parameter "LPM_WIDTHP" = "9"
@@ -146,7 +146,7 @@ Info (12133): Instantiated megafunction "mac_array:mac_array_instance|mac_row:ro
     Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "NO"
     Info (12134): Parameter "MAXIMIZE_SPEED" = "5"
 Info (12021): Found 1 design units, including 1 entities, in source file db/mult_c5t.tdf
-    Info (12023): Found entity 1: mult_c5t File: C:/Users/Nero/ece284_fpga/fpga/db/mult_c5t.tdf Line: 29
+    Info (12023): Found entity 1: mult_c5t File: C:/Users/Nero/ece284_fpga_q191/fpga/db/mult_c5t.tdf Line: 29
 Info (13014): Ignored 2368 buffer(s)
     Info (13016): Ignored 128 CARRY_SUM buffer(s)
     Info (13019): Ignored 2240 SOFT buffer(s)
@@ -172,14 +172,14 @@ Info (21057): Implemented 23160 device resources after synthesis - the final res
     Info (21059): Implemented 257 output pins
     Info (21061): Implemented 22734 logic cells
 Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 5 warnings
-    Info: Peak virtual memory: 5206 megabytes
-    Info: Processing ended: Sat Nov 21 19:26:22 2026
-    Info: Elapsed time: 00:00:41
-    Info: Total CPU time (on all processors): 00:00:40
+    Info: Peak virtual memory: 5195 megabytes
+    Info: Processing ended: Fri Dec 11 14:32:05 2026
+    Info: Elapsed time: 00:00:34
+    Info: Total CPU time (on all processors): 00:00:39
 Info: *******************************************************************
 Info: Running Quartus Prime Fitter
-    Info: Version 20.1.0 Build 711 06/05/2020 SJ Lite Edition
-    Info: Processing started: Sat Nov 21 19:26:23 2026
+    Info: Version 19.1.0 Build 670 09/22/2019 SJ Lite Edition
+    Info: Processing started: Fri Dec 11 14:32:05 2026
 Info: Command: quartus_fit --read_settings_files=on --write_settings_files=off corelet -c corelet
 Info: qfit2_default_script.tcl version: #1
 Info: Project  = corelet
@@ -213,7 +213,7 @@ Info (332111): Found 1 clocks
     Info (332111):   Period   Clock Name
     Info (332111): ======== ============
     Info (332111):    4.000          clk
-Info (176353): Automatically promoted node clk~input (placed in PIN W15 (CLKIO13, DIFFCLK_7n, REFCLK2n)) File: C:/Users/Nero/ece284_fpga/verilog/corelet.v Line: 17
+Info (176353): Automatically promoted node clk~input (placed in PIN W15 (CLKIO13, DIFFCLK_7n, REFCLK2n)) File: C:/Users/Nero/ece284_fpga_q191/verilog/corelet.v Line: 17
     Info (176355): Automatically promoted destinations to use location or clock signal Global Clock CLKCTRL_G29
 Info (176233): Starting register packing
 Info (176235): Finished register packing
@@ -238,49 +238,49 @@ Info (176215): I/O bank details before I/O pin placement
         Info (176213): I/O bank number 9 does not use VREF pins and has undetermined VCCIO pins. 4 total pin(s) used --  0 pins available
 Info (128000): Starting physical synthesis optimizations for speed
 Info (128001): Physical synthesis optimizations for speed complete: elapsed time is 00:00:02
-Info (171121): Fitter preparation operations ending: elapsed time is 00:00:10
+Info (171121): Fitter preparation operations ending: elapsed time is 00:00:11
 Info (14896): Fitter has disabled Advanced Physical Optimization because it is not supported for the current family.
 Info (170189): Fitter placement preparation operations beginning
 Info (170190): Fitter placement preparation operations ending: elapsed time is 00:00:02
 Info (170191): Fitter placement operations beginning
 Info (170137): Fitter placement was successful
-Info (170192): Fitter placement operations ending: elapsed time is 00:00:53
+Info (170192): Fitter placement operations ending: elapsed time is 00:00:51
 Info (170193): Fitter routing operations beginning
-Info (170089): 7e+03 ns of routing delay (approximately 2.2% of available device routing delay) has been added to meet hold timing. For more information, refer to the Estimated Delay Added for Hold Timing section in the Fitter report.
+Info (170089): 7e+03 ns of routing delay (approximately 2.1% of available device routing delay) has been added to meet hold timing. For more information, refer to the Estimated Delay Added for Hold Timing section in the Fitter report.
 Info (170195): Router estimated average interconnect usage is 3% of the available device resources
-    Info (170196): Router estimated peak interconnect usage is 22% of the available device resources in the region that extends from location X82_Y69 to location X93_Y79
-Info (170194): Fitter routing operations ending: elapsed time is 00:00:25
-Info (11888): Total time spent on timing analysis during the Fitter is 10.89 seconds.
+    Info (170196): Router estimated peak interconnect usage is 19% of the available device resources in the region that extends from location X82_Y80 to location X93_Y91
+Info (170194): Fitter routing operations ending: elapsed time is 00:00:31
+Info (11888): Total time spent on timing analysis during the Fitter is 11.83 seconds.
 Info (334003): Started post-fitting delay annotation
 Info (334004): Delay annotation completed successfully
 Info (334003): Started post-fitting delay annotation
 Info (334004): Delay annotation completed successfully
-Info (11218): Fitter post-fit operations ending: elapsed time is 00:00:06
+Info (11218): Fitter post-fit operations ending: elapsed time is 00:00:05
 Warning (169177): 1 pins must meet Intel FPGA requirements for 3.3-, 3.0-, and 2.5-V interfaces. For more information, refer to AN 447: Interfacing Cyclone IV GX Devices with 3.3/3.0/2.5-V LVTTL/LVCMOS I/O Systems.
-    Info (169178): Pin clk uses I/O standard 2.5 V at W15 File: C:/Users/Nero/ece284_fpga/verilog/corelet.v Line: 17
-Info (144001): Generated suppressed messages file C:/Users/Nero/ece284_fpga/fpga/output_files/corelet.fit.smsg
+    Info (169178): Pin clk uses I/O standard 2.5 V at W15 File: C:/Users/Nero/ece284_fpga_q191/verilog/corelet.v Line: 17
+Info (144001): Generated suppressed messages file C:/Users/Nero/ece284_fpga_q191/fpga/output_files/corelet.fit.smsg
 Info: Quartus Prime Fitter was successful. 0 errors, 5 warnings
-    Info: Peak virtual memory: 6655 megabytes
-    Info: Processing ended: Sat Nov 21 19:28:11 2026
-    Info: Elapsed time: 00:01:48
+    Info: Peak virtual memory: 6720 megabytes
+    Info: Processing ended: Fri Dec 11 14:33:56 2026
+    Info: Elapsed time: 00:01:51
     Info: Total CPU time (on all processors): 00:04:28
 Info: *******************************************************************
 Info: Running Quartus Prime Assembler
-    Info: Version 20.1.0 Build 711 06/05/2020 SJ Lite Edition
-    Info: Processing started: Sat Nov 21 19:28:12 2026
+    Info: Version 19.1.0 Build 670 09/22/2019 SJ Lite Edition
+    Info: Processing started: Fri Dec 11 14:33:57 2026
 Info: Command: quartus_asm --read_settings_files=on --write_settings_files=off corelet -c corelet
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (115031): Writing out detailed assembly data for power analysis
 Info (115030): Assembler is generating device programming files
 Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
-    Info: Peak virtual memory: 4834 megabytes
-    Info: Processing ended: Sat Nov 21 19:28:15 2026
+    Info: Peak virtual memory: 4833 megabytes
+    Info: Processing ended: Fri Dec 11 14:34:00 2026
     Info: Elapsed time: 00:00:03
     Info: Total CPU time (on all processors): 00:00:04
 Info: *******************************************************************
 Info: Running Quartus Prime Timing Analyzer
-    Info: Version 20.1.0 Build 711 06/05/2020 SJ Lite Edition
-    Info: Processing started: Sat Nov 21 19:28:16 2026
+    Info: Version 19.1.0 Build 670 09/22/2019 SJ Lite Edition
+    Info: Processing started: Fri Dec 11 14:34:01 2026
 Info: Command: quartus_sta corelet -c corelet --do_report_timing
 Info: qsta_default_script.tcl version: #1
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
@@ -294,10 +294,10 @@ Info: Found TIMING_ANALYZER_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
 Info: Analyzing Slow 1200mV 100C Model
 Critical Warning (332148): Timing requirements not met
     Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
-Info (332146): Worst-case setup slack is -9.274
+Info (332146): Worst-case setup slack is -9.236
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -9.274          -26498.232 clk 
+    Info (332119):    -9.236          -24586.505 clk 
 Info (332146): Worst-case hold slack is 0.396
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
@@ -308,44 +308,48 @@ Info (332146): Worst-case minimum pulse width slack is 0.000
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
     Info (332119):     0.000               0.000 clk 
-Info (332115): Report Timing: Found 1 setup paths (1 violated).  Worst case slack is -9.274
+Info (332115): Report Timing: Found 1 setup paths (1 violated).  Worst case slack is -9.236
     Info (332115): -to_clock [get_clocks {clk}]
     Info (332115): -setup
     Info (332115): -stdout
-Info (332115): Path #1: Setup slack is -9.274 (VIOLATED)
+Info (332115): Path #1: Setup slack is -9.236 (VIOLATED)
     Info (332115): ===================================================================
-    Info (332115): From Node    : ofifo:ofifo_instance|fifo_depth64:col_num[1].fifo_instance|rd_ptr[4]
-    Info (332115): To Node      : ofifo_valid
+    Info (332115): From Node    : ofifo:ofifo_instance|fifo_depth64:col_num[6].fifo_instance|rd_ptr[5]
+    Info (332115): To Node      : ofifo_out[107]
     Info (332115): Launch Clock : clk
     Info (332115): Latch Clock  : clk
     Info (332115): Data Arrival Path:
     Info (332115): Total (ns)  Incr (ns)     Type  Element
     Info (332115): ==========  ========= ==  ====  ===================================
     Info (332115):      0.000      0.000           launch edge time
-    Info (332115):      3.454      3.454  R        clock network delay
-    Info (332115):      3.686      0.232     uTco  ofifo:ofifo_instance|fifo_depth64:col_num[1].fifo_instance|rd_ptr[4]
-    Info (332115):      3.686      0.000 FF  CELL  ofifo_instance|col_num[1].fifo_instance|rd_ptr[4]|q
-    Info (332115):      4.594      0.908 FF    IC  ofifo_instance|col_num[1].fifo_instance|Equal0~2|datac
-    Info (332115):      4.877      0.283 FF  CELL  ofifo_instance|col_num[1].fifo_instance|Equal0~2|combout
-    Info (332115):      5.175      0.298 FF    IC  ofifo_instance|col_num[1].fifo_instance|Equal0~4|dataa
-    Info (332115):      5.503      0.328 FF  CELL  ofifo_instance|col_num[1].fifo_instance|Equal0~4|combout
-    Info (332115):      8.707      3.204 FF    IC  ofifo_instance|WideOr1~0|datad
-    Info (332115):      8.834      0.127 FF  CELL  ofifo_instance|WideOr1~0|combout
-    Info (332115):      9.058      0.224 FF    IC  ofifo_instance|WideOr1|datad
-    Info (332115):      9.185      0.127 FF  CELL  ofifo_instance|WideOr1|combout
-    Info (332115):     10.204      1.019 FF    IC  ofifo_valid~output|i
-    Info (332115):     13.254      3.050 FR  CELL  ofifo_valid~output|o
-    Info (332115):     13.254      0.000 RR  CELL  ofifo_valid
+    Info (332115):      3.480      3.480  R        clock network delay
+    Info (332115):      3.712      0.232     uTco  ofifo:ofifo_instance|fifo_depth64:col_num[6].fifo_instance|rd_ptr[5]
+    Info (332115):      3.712      0.000 FF  CELL  ofifo_instance|col_num[6].fifo_instance|rd_ptr[5]|q
+    Info (332115):      4.992      1.280 FF    IC  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~12|datab
+    Info (332115):      5.420      0.428 FR  CELL  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~12|combout
+    Info (332115):      5.622      0.202 RR    IC  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~13|datad
+    Info (332115):      5.777      0.155 RR  CELL  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~13|combout
+    Info (332115):      6.782      1.005 RR    IC  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~16|datac
+    Info (332115):      7.071      0.289 RR  CELL  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~16|combout
+    Info (332115):      7.273      0.202 RR    IC  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~19|datad
+    Info (332115):      7.413      0.140 RF  CELL  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~19|combout
+    Info (332115):      7.644      0.231 FF    IC  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~30|datac
+    Info (332115):      7.927      0.283 FF  CELL  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~30|combout
+    Info (332115):      8.152      0.225 FF    IC  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~41|datad
+    Info (332115):      8.303      0.151 FR  CELL  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~41|combout
+    Info (332115):     10.155      1.852 RR    IC  ofifo_out[107]~output|i
+    Info (332115):     13.216      3.061 RR  CELL  ofifo_out[107]~output|o
+    Info (332115):     13.216      0.000 RR  CELL  ofifo_out[107]
     Info (332115): Data Required Path:
     Info (332115): Total (ns)  Incr (ns)     Type  Element
     Info (332115): ==========  ========= ==  ====  ===================================
     Info (332115):      4.000      4.000           latch edge time
     Info (332115):      4.000      0.000  R        clock network delay
     Info (332115):      3.980     -0.020           clock uncertainty
-    Info (332115):      3.980      0.000  R  oExt  ofifo_valid
-    Info (332115): Data Arrival Time  :    13.254
+    Info (332115):      3.980      0.000  R  oExt  ofifo_out[107]
+    Info (332115): Data Arrival Time  :    13.216
     Info (332115): Data Required Time :     3.980
-    Info (332115): Slack              :    -9.274 (VIOLATED)
+    Info (332115): Slack              :    -9.236 (VIOLATED)
     Info (332115): ===================================================================
 Info (332115): Report Timing: Found 1 hold paths (0 violated).  Worst case slack is 0.396
     Info (332115): -to_clock [get_clocks {clk}]
@@ -353,31 +357,31 @@ Info (332115): Report Timing: Found 1 hold paths (0 violated).  Worst case slack
     Info (332115): -stdout
 Info (332115): Path #1: Hold slack is 0.396 
     Info (332115): ===================================================================
-    Info (332115): From Node    : mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|load_ready_q
-    Info (332115): To Node      : mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|load_ready_q
+    Info (332115): From Node    : mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|inst_q[0]
+    Info (332115): To Node      : mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|inst_q[0]
     Info (332115): Launch Clock : clk
     Info (332115): Latch Clock  : clk
     Info (332115): Data Arrival Path:
     Info (332115): Total (ns)  Incr (ns)     Type  Element
     Info (332115): ==========  ========= ==  ====  ===================================
     Info (332115):      0.000      0.000           launch edge time
-    Info (332115):      3.326      3.326  R        clock network delay
-    Info (332115):      3.558      0.232     uTco  mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|load_ready_q
-    Info (332115):      3.558      0.000 FF  CELL  mac_array_instance|row_num[6].mac_row_instance|col_num[8].mac_tile_instance|load_ready_q|q
-    Info (332115):      3.558      0.000 FF    IC  mac_array_instance|row_num[6].mac_row_instance|col_num[8].mac_tile_instance|load_ready_q~0|datac
-    Info (332115):      3.923      0.365 FF  CELL  mac_array_instance|row_num[6].mac_row_instance|col_num[8].mac_tile_instance|load_ready_q~0|combout
-    Info (332115):      3.923      0.000 FF    IC  mac_array_instance|row_num[6].mac_row_instance|col_num[8].mac_tile_instance|load_ready_q|d
-    Info (332115):      4.000      0.077 FF  CELL  mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|load_ready_q
+    Info (332115):      3.330      3.330  R        clock network delay
+    Info (332115):      3.562      0.232     uTco  mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|inst_q[0]
+    Info (332115):      3.562      0.000 FF  CELL  mac_array_instance|row_num[8].mac_row_instance|col_num[7].mac_tile_instance|inst_q[0]|q
+    Info (332115):      3.562      0.000 FF    IC  mac_array_instance|row_num[8].mac_row_instance|col_num[7].mac_tile_instance|inst_q~0|datac
+    Info (332115):      3.927      0.365 FF  CELL  mac_array_instance|row_num[8].mac_row_instance|col_num[7].mac_tile_instance|inst_q~0|combout
+    Info (332115):      3.927      0.000 FF    IC  mac_array_instance|row_num[8].mac_row_instance|col_num[7].mac_tile_instance|inst_q[0]|d
+    Info (332115):      4.004      0.077 FF  CELL  mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|inst_q[0]
     Info (332115): Data Required Path:
     Info (332115): Total (ns)  Incr (ns)     Type  Element
     Info (332115): ==========  ========= ==  ====  ===================================
     Info (332115):      0.000      0.000           latch edge time
-    Info (332115):      3.456      3.456  R        clock network delay
-    Info (332115):      3.418     -0.038           clock pessimism removed
-    Info (332115):      3.418      0.000           clock uncertainty
-    Info (332115):      3.604      0.186      uTh  mac_array:mac_array_instance|mac_row:row_num[6].mac_row_instance|mac_tile:col_num[8].mac_tile_instance|load_ready_q
-    Info (332115): Data Arrival Time  :     4.000
-    Info (332115): Data Required Time :     3.604
+    Info (332115):      3.460      3.460  R        clock network delay
+    Info (332115):      3.422     -0.038           clock pessimism removed
+    Info (332115):      3.422      0.000           clock uncertainty
+    Info (332115):      3.608      0.186      uTh  mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|inst_q[0]
+    Info (332115): Data Arrival Time  :     4.004
+    Info (332115): Data Required Time :     3.608
     Info (332115): Slack              :     0.396 
     Info (332115): ===================================================================
 Info: Analyzing Slow 1200mV -40C Model
@@ -386,10 +390,10 @@ Info (334004): Delay annotation completed successfully
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
 Critical Warning (332148): Timing requirements not met
     Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
-Info (332146): Worst-case setup slack is -7.681
+Info (332146): Worst-case setup slack is -7.641
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -7.681          -18402.411 clk 
+    Info (332119):    -7.641          -16702.287 clk 
 Info (332146): Worst-case hold slack is 0.326
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
@@ -400,50 +404,148 @@ Info (332146): Worst-case minimum pulse width slack is 0.000
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
     Info (332119):     0.000               0.000 clk 
-Info (332115): Report Timing: Found 1 setup paths (1 violated).  Worst case slack is -7.681
+Info (332115): Report Timing: Found 1 setup paths (1 violated).  Worst case slack is -7.641
     Info (332115): -to_clock [get_clocks {clk}]
     Info (332115): -setup
     Info (332115): -stdout
-Info (332115): Path #1: Setup slack is -7.681 (VIOLATED)
+Info (332115): Path #1: Setup slack is -7.641 (VIOLATED)
     Info (332115): ===================================================================
-    Info (332115): From Node    : ofifo:ofifo_instance|fifo_depth64:col_num[1].fifo_instance|rd_ptr[4]
-    Info (332115): To Node      : ofifo_valid
+    Info (332115): From Node    : ofifo:ofifo_instance|fifo_depth64:col_num[6].fifo_instance|rd_ptr[5]
+    Info (332115): To Node      : ofifo_out[107]
     Info (332115): Launch Clock : clk
     Info (332115): Latch Clock  : clk
     Info (332115): Data Arrival Path:
     Info (332115): Total (ns)  Incr (ns)     Type  Element
     Info (332115): ==========  ========= ==  ====  ===================================
     Info (332115):      0.000      0.000           launch edge time
-    Info (332115):      3.012      3.012  R        clock network delay
-    Info (332115):      3.220      0.208     uTco  ofifo:ofifo_instance|fifo_depth64:col_num[1].fifo_instance|rd_ptr[4]
-    Info (332115):      3.220      0.000 RR  CELL  ofifo_instance|col_num[1].fifo_instance|rd_ptr[4]|q
-    Info (332115):      3.991      0.771 RR    IC  ofifo_instance|col_num[1].fifo_instance|Equal0~2|datac
-    Info (332115):      4.250      0.259 RR  CELL  ofifo_instance|col_num[1].fifo_instance|Equal0~2|combout
-    Info (332115):      4.490      0.240 RR    IC  ofifo_instance|col_num[1].fifo_instance|Equal0~4|dataa
-    Info (332115):      4.811      0.321 RR  CELL  ofifo_instance|col_num[1].fifo_instance|Equal0~4|combout
-    Info (332115):      7.665      2.854 RR    IC  ofifo_instance|WideOr1~0|datad
-    Info (332115):      7.807      0.142 RR  CELL  ofifo_instance|WideOr1~0|combout
-    Info (332115):      7.988      0.181 RR    IC  ofifo_instance|WideOr1|datad
-    Info (332115):      8.130      0.142 RR  CELL  ofifo_instance|WideOr1|combout
-    Info (332115):      9.132      1.002 RR    IC  ofifo_valid~output|i
-    Info (332115):     11.661      2.529 RF  CELL  ofifo_valid~output|o
-    Info (332115):     11.661      0.000 FF  CELL  ofifo_valid
+    Info (332115):      3.037      3.037  R        clock network delay
+    Info (332115):      3.245      0.208     uTco  ofifo:ofifo_instance|fifo_depth64:col_num[6].fifo_instance|rd_ptr[5]
+    Info (332115):      3.245      0.000 RR  CELL  ofifo_instance|col_num[6].fifo_instance|rd_ptr[5]|q
+    Info (332115):      4.366      1.121 RR    IC  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~12|datab
+    Info (332115):      4.749      0.383 RF  CELL  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~12|combout
+    Info (332115):      4.943      0.194 FF    IC  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~13|datad
+    Info (332115):      5.073      0.130 FR  CELL  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~13|combout
+    Info (332115):      6.006      0.933 RR    IC  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~16|datac
+    Info (332115):      6.265      0.259 RR  CELL  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~16|combout
+    Info (332115):      6.446      0.181 RR    IC  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~19|datad
+    Info (332115):      6.588      0.142 RR  CELL  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~19|combout
+    Info (332115):      6.773      0.185 RR    IC  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~30|datac
+    Info (332115):      7.032      0.259 RR  CELL  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~30|combout
+    Info (332115):      7.214      0.182 RR    IC  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~41|datad
+    Info (332115):      7.356      0.142 RR  CELL  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~41|combout
+    Info (332115):      9.102      1.746 RR    IC  ofifo_out[107]~output|i
+    Info (332115):     11.621      2.519 RR  CELL  ofifo_out[107]~output|o
+    Info (332115):     11.621      0.000 RR  CELL  ofifo_out[107]
     Info (332115): Data Required Path:
     Info (332115): Total (ns)  Incr (ns)     Type  Element
     Info (332115): ==========  ========= ==  ====  ===================================
     Info (332115):      4.000      4.000           latch edge time
     Info (332115):      4.000      0.000  R        clock network delay
     Info (332115):      3.980     -0.020           clock uncertainty
-    Info (332115):      3.980      0.000  F  oExt  ofifo_valid
-    Info (332115): Data Arrival Time  :    11.661
+    Info (332115):      3.980      0.000  R  oExt  ofifo_out[107]
+    Info (332115): Data Arrival Time  :    11.621
     Info (332115): Data Required Time :     3.980
-    Info (332115): Slack              :    -7.681 (VIOLATED)
+    Info (332115): Slack              :    -7.641 (VIOLATED)
     Info (332115): ===================================================================
 Info (332115): Report Timing: Found 1 hold paths (0 violated).  Worst case slack is 0.326
     Info (332115): -to_clock [get_clocks {clk}]
     Info (332115): -hold
     Info (332115): -stdout
 Info (332115): Path #1: Hold slack is 0.326 
+    Info (332115): ===================================================================
+    Info (332115): From Node    : mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|inst_q[0]
+    Info (332115): To Node      : mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|inst_q[0]
+    Info (332115): Launch Clock : clk
+    Info (332115): Latch Clock  : clk
+    Info (332115): Data Arrival Path:
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           launch edge time
+    Info (332115):      2.904      2.904  R        clock network delay
+    Info (332115):      3.112      0.208     uTco  mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|inst_q[0]
+    Info (332115):      3.112      0.000 FF  CELL  mac_array_instance|row_num[8].mac_row_instance|col_num[7].mac_tile_instance|inst_q[0]|q
+    Info (332115):      3.112      0.000 FF    IC  mac_array_instance|row_num[8].mac_row_instance|col_num[7].mac_tile_instance|inst_q~0|datac
+    Info (332115):      3.416      0.304 FF  CELL  mac_array_instance|row_num[8].mac_row_instance|col_num[7].mac_tile_instance|inst_q~0|combout
+    Info (332115):      3.416      0.000 FF    IC  mac_array_instance|row_num[8].mac_row_instance|col_num[7].mac_tile_instance|inst_q[0]|d
+    Info (332115):      3.478      0.062 FF  CELL  mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|inst_q[0]
+    Info (332115): Data Required Path:
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           latch edge time
+    Info (332115):      3.015      3.015  R        clock network delay
+    Info (332115):      2.984     -0.031           clock pessimism removed
+    Info (332115):      2.984      0.000           clock uncertainty
+    Info (332115):      3.152      0.168      uTh  mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|inst_q[0]
+    Info (332115): Data Arrival Time  :     3.478
+    Info (332115): Data Required Time :     3.152
+    Info (332115): Slack              :     0.326 
+    Info (332115): ===================================================================
+Info: Analyzing Fast 1200mV -40C Model
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
+Info (332146): Worst-case setup slack is -2.667
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -2.667            -372.969 clk 
+Info (332146): Worst-case hold slack is 0.167
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.167               0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 0.000
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.000               0.000 clk 
+Info (332115): Report Timing: Found 1 setup paths (1 violated).  Worst case slack is -2.667
+    Info (332115): -to_clock [get_clocks {clk}]
+    Info (332115): -setup
+    Info (332115): -stdout
+Info (332115): Path #1: Setup slack is -2.667 (VIOLATED)
+    Info (332115): ===================================================================
+    Info (332115): From Node    : ofifo:ofifo_instance|fifo_depth64:col_num[6].fifo_instance|rd_ptr[5]
+    Info (332115): To Node      : ofifo_out[107]
+    Info (332115): Launch Clock : clk
+    Info (332115): Latch Clock  : clk
+    Info (332115): Data Arrival Path:
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      0.000      0.000           launch edge time
+    Info (332115):      1.756      1.756  R        clock network delay
+    Info (332115):      1.859      0.103     uTco  ofifo:ofifo_instance|fifo_depth64:col_num[6].fifo_instance|rd_ptr[5]
+    Info (332115):      1.859      0.000 FF  CELL  ofifo_instance|col_num[6].fifo_instance|rd_ptr[5]|q
+    Info (332115):      2.518      0.659 FF    IC  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~12|datab
+    Info (332115):      2.716      0.198 FR  CELL  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~12|combout
+    Info (332115):      2.802      0.086 RR    IC  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~13|datad
+    Info (332115):      2.865      0.063 RF  CELL  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~13|combout
+    Info (332115):      3.390      0.525 FF    IC  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~16|datac
+    Info (332115):      3.517      0.127 FF  CELL  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~16|combout
+    Info (332115):      3.618      0.101 FF    IC  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~19|datad
+    Info (332115):      3.678      0.060 FF  CELL  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~19|combout
+    Info (332115):      3.783      0.105 FF    IC  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~30|datac
+    Info (332115):      3.910      0.127 FF  CELL  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~30|combout
+    Info (332115):      4.013      0.103 FF    IC  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~41|datad
+    Info (332115):      4.073      0.060 FF  CELL  ofifo_instance|col_num[6].fifo_instance|fifo_mux_2_1c|gen[11].G2~41|combout
+    Info (332115):      5.045      0.972 FF    IC  ofifo_out[107]~output|i
+    Info (332115):      6.647      1.602 FF  CELL  ofifo_out[107]~output|o
+    Info (332115):      6.647      0.000 FF  CELL  ofifo_out[107]
+    Info (332115): Data Required Path:
+    Info (332115): Total (ns)  Incr (ns)     Type  Element
+    Info (332115): ==========  ========= ==  ====  ===================================
+    Info (332115):      4.000      4.000           latch edge time
+    Info (332115):      4.000      0.000  R        clock network delay
+    Info (332115):      3.980     -0.020           clock uncertainty
+    Info (332115):      3.980      0.000  F  oExt  ofifo_out[107]
+    Info (332115): Data Arrival Time  :     6.647
+    Info (332115): Data Required Time :     3.980
+    Info (332115): Slack              :    -2.667 (VIOLATED)
+    Info (332115): ===================================================================
+Info (332115): Report Timing: Found 1 hold paths (0 violated).  Worst case slack is 0.167
+    Info (332115): -to_clock [get_clocks {clk}]
+    Info (332115): -hold
+    Info (332115): -stdout
+Info (332115): Path #1: Hold slack is 0.167 
     Info (332115): ===================================================================
     Info (332115): From Node    : mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|inst_q[0]
     Info (332115): To Node      : mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|inst_q[0]
@@ -453,126 +555,36 @@ Info (332115): Path #1: Hold slack is 0.326
     Info (332115): Total (ns)  Incr (ns)     Type  Element
     Info (332115): ==========  ========= ==  ====  ===================================
     Info (332115):      0.000      0.000           launch edge time
-    Info (332115):      2.911      2.911  R        clock network delay
-    Info (332115):      3.119      0.208     uTco  mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|inst_q[0]
-    Info (332115):      3.119      0.000 FF  CELL  mac_array_instance|row_num[7].mac_row_instance|col_num[7].mac_tile_instance|inst_q[0]|q
-    Info (332115):      3.119      0.000 FF    IC  mac_array_instance|row_num[7].mac_row_instance|col_num[7].mac_tile_instance|inst_q~0|datac
-    Info (332115):      3.423      0.304 FF  CELL  mac_array_instance|row_num[7].mac_row_instance|col_num[7].mac_tile_instance|inst_q~0|combout
-    Info (332115):      3.423      0.000 FF    IC  mac_array_instance|row_num[7].mac_row_instance|col_num[7].mac_tile_instance|inst_q[0]|d
-    Info (332115):      3.485      0.062 FF  CELL  mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|inst_q[0]
+    Info (332115):      1.674      1.674  R        clock network delay
+    Info (332115):      1.777      0.103     uTco  mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|inst_q[0]
+    Info (332115):      1.777      0.000 RR  CELL  mac_array_instance|row_num[7].mac_row_instance|col_num[7].mac_tile_instance|inst_q[0]|q
+    Info (332115):      1.777      0.000 RR    IC  mac_array_instance|row_num[7].mac_row_instance|col_num[7].mac_tile_instance|inst_q~0|datac
+    Info (332115):      1.941      0.164 RR  CELL  mac_array_instance|row_num[7].mac_row_instance|col_num[7].mac_tile_instance|inst_q~0|combout
+    Info (332115):      1.941      0.000 RR    IC  mac_array_instance|row_num[7].mac_row_instance|col_num[7].mac_tile_instance|inst_q[0]|d
+    Info (332115):      1.970      0.029 RR  CELL  mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|inst_q[0]
     Info (332115): Data Required Path:
     Info (332115): Total (ns)  Incr (ns)     Type  Element
     Info (332115): ==========  ========= ==  ====  ===================================
     Info (332115):      0.000      0.000           latch edge time
-    Info (332115):      3.022      3.022  R        clock network delay
-    Info (332115):      2.991     -0.031           clock pessimism removed
-    Info (332115):      2.991      0.000           clock uncertainty
-    Info (332115):      3.159      0.168      uTh  mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|inst_q[0]
-    Info (332115): Data Arrival Time  :     3.485
-    Info (332115): Data Required Time :     3.159
-    Info (332115): Slack              :     0.326 
-    Info (332115): ===================================================================
-Info: Analyzing Fast 1200mV -40C Model
-Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
-Critical Warning (332148): Timing requirements not met
-    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
-Info (332146): Worst-case setup slack is -2.799
-    Info (332119):     Slack       End Point TNS Clock 
-    Info (332119): ========= =================== =====================
-    Info (332119):    -2.799            -351.537 clk 
-Info (332146): Worst-case hold slack is 0.115
-    Info (332119):     Slack       End Point TNS Clock 
-    Info (332119): ========= =================== =====================
-    Info (332119):     0.115               0.000 clk 
-Info (332140): No Recovery paths to report
-Info (332140): No Removal paths to report
-Info (332146): Worst-case minimum pulse width slack is 0.000
-    Info (332119):     Slack       End Point TNS Clock 
-    Info (332119): ========= =================== =====================
-    Info (332119):     0.000               0.000 clk 
-Info (332115): Report Timing: Found 1 setup paths (1 violated).  Worst case slack is -2.799
-    Info (332115): -to_clock [get_clocks {clk}]
-    Info (332115): -setup
-    Info (332115): -stdout
-Info (332115): Path #1: Setup slack is -2.799 (VIOLATED)
-    Info (332115): ===================================================================
-    Info (332115): From Node    : ofifo:ofifo_instance|fifo_depth64:col_num[1].fifo_instance|rd_ptr[4]
-    Info (332115): To Node      : ofifo_valid
-    Info (332115): Launch Clock : clk
-    Info (332115): Latch Clock  : clk
-    Info (332115): Data Arrival Path:
-    Info (332115): Total (ns)  Incr (ns)     Type  Element
-    Info (332115): ==========  ========= ==  ====  ===================================
-    Info (332115):      0.000      0.000           launch edge time
-    Info (332115):      1.731      1.731  R        clock network delay
-    Info (332115):      1.834      0.103     uTco  ofifo:ofifo_instance|fifo_depth64:col_num[1].fifo_instance|rd_ptr[4]
-    Info (332115):      1.834      0.000 FF  CELL  ofifo_instance|col_num[1].fifo_instance|rd_ptr[4]|q
-    Info (332115):      2.292      0.458 FF    IC  ofifo_instance|col_num[1].fifo_instance|Equal0~2|datac
-    Info (332115):      2.419      0.127 FF  CELL  ofifo_instance|col_num[1].fifo_instance|Equal0~2|combout
-    Info (332115):      2.559      0.140 FF    IC  ofifo_instance|col_num[1].fifo_instance|Equal0~4|dataa
-    Info (332115):      2.707      0.148 FF  CELL  ofifo_instance|col_num[1].fifo_instance|Equal0~4|combout
-    Info (332115):      4.423      1.716 FF    IC  ofifo_instance|WideOr1~0|datad
-    Info (332115):      4.483      0.060 FF  CELL  ofifo_instance|WideOr1~0|combout
-    Info (332115):      4.584      0.101 FF    IC  ofifo_instance|WideOr1|datad
-    Info (332115):      4.644      0.060 FF  CELL  ofifo_instance|WideOr1|combout
-    Info (332115):      5.167      0.523 FF    IC  ofifo_valid~output|i
-    Info (332115):      6.779      1.612 FR  CELL  ofifo_valid~output|o
-    Info (332115):      6.779      0.000 RR  CELL  ofifo_valid
-    Info (332115): Data Required Path:
-    Info (332115): Total (ns)  Incr (ns)     Type  Element
-    Info (332115): ==========  ========= ==  ====  ===================================
-    Info (332115):      4.000      4.000           latch edge time
-    Info (332115):      4.000      0.000  R        clock network delay
-    Info (332115):      3.980     -0.020           clock uncertainty
-    Info (332115):      3.980      0.000  R  oExt  ofifo_valid
-    Info (332115): Data Arrival Time  :     6.779
-    Info (332115): Data Required Time :     3.980
-    Info (332115): Slack              :    -2.799 (VIOLATED)
-    Info (332115): ===================================================================
-Info (332115): Report Timing: Found 1 hold paths (0 violated).  Worst case slack is 0.115
-    Info (332115): -to_clock [get_clocks {clk}]
-    Info (332115): -hold
-    Info (332115): -stdout
-Info (332115): Path #1: Hold slack is 0.115 
-    Info (332115): ===================================================================
-    Info (332115): From Node    : pmem_q[35]
-    Info (332115): To Node      : sfu:sfu_instance|col_num[2].acc_q[3]
-    Info (332115): Launch Clock : clk
-    Info (332115): Latch Clock  : clk
-    Info (332115): Data Arrival Path:
-    Info (332115): Total (ns)  Incr (ns)     Type  Element
-    Info (332115): ==========  ========= ==  ====  ===================================
-    Info (332115):      0.000      0.000           launch edge time
-    Info (332115):      0.000      0.000  R        clock network delay
-    Info (332115):      0.000      0.000  R  iExt  pmem_q[35]
-    Info (332115):      0.000      0.000 RR    IC  pmem_q[35]~input|i
-    Info (332115):      0.298      0.298 RR  CELL  pmem_q[35]~input|o
-    Info (332115):      1.789      1.491 RR    IC  sfu_instance|col_num[2].acc_q[3]~22|datab
-    Info (332115):      1.934      0.145 RR  CELL  sfu_instance|col_num[2].acc_q[3]~22|combout
-    Info (332115):      1.934      0.000 RR    IC  sfu_instance|col_num[2].acc_q[3]|d
-    Info (332115):      1.963      0.029 RR  CELL  sfu:sfu_instance|col_num[2].acc_q[3]
-    Info (332115): Data Required Path:
-    Info (332115): Total (ns)  Incr (ns)     Type  Element
-    Info (332115): ==========  ========= ==  ====  ===================================
-    Info (332115):      0.000      0.000           latch edge time
-    Info (332115):      1.766      1.766  R        clock network delay
-    Info (332115):      1.766      0.000           clock uncertainty
-    Info (332115):      1.848      0.082      uTh  sfu:sfu_instance|col_num[2].acc_q[3]
-    Info (332115): Data Arrival Time  :     1.963
-    Info (332115): Data Required Time :     1.848
-    Info (332115): Slack              :     0.115 
+    Info (332115):      1.741      1.741  R        clock network delay
+    Info (332115):      1.721     -0.020           clock pessimism removed
+    Info (332115):      1.721      0.000           clock uncertainty
+    Info (332115):      1.803      0.082      uTh  mac_array:mac_array_instance|mac_row:row_num[7].mac_row_instance|mac_tile:col_num[7].mac_tile_instance|inst_q[0]
+    Info (332115): Data Arrival Time  :     1.970
+    Info (332115): Data Required Time :     1.803
+    Info (332115): Slack              :     0.167 
     Info (332115): ===================================================================
 Info (332101): Design is fully constrained for setup requirements
 Info (332101): Design is fully constrained for hold requirements
 Info: Quartus Prime Timing Analyzer was successful. 0 errors, 4 warnings
-    Info: Peak virtual memory: 5207 megabytes
-    Info: Processing ended: Sat Nov 21 19:28:21 2026
+    Info: Peak virtual memory: 5208 megabytes
+    Info: Processing ended: Fri Dec 11 14:34:06 2026
     Info: Elapsed time: 00:00:05
     Info: Total CPU time (on all processors): 00:00:07
 Info: *******************************************************************
 Info: Running Quartus Prime Power Analyzer
-    Info: Version 20.1.0 Build 711 06/05/2020 SJ Lite Edition
-    Info: Processing started: Sat Nov 21 19:28:22 2026
+    Info: Version 19.1.0 Build 670 09/22/2019 SJ Lite Edition
+    Info: Processing started: Fri Dec 11 14:34:07 2026
 Info: Command: quartus_pow --read_settings_files=on --write_settings_files=off corelet -c corelet
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (21077): Low junction temperature is -40 degrees C
@@ -587,16 +599,16 @@ Info (218000): Using Advanced I/O Power to simulate I/O buffers with the specifi
 Warning (215044): No board thermal model was selected.  Analyzing without board thermal modeling.
 Info (334003): Started post-fitting delay annotation
 Info (334004): Delay annotation completed successfully
-Info (215049): Average toggle rate for this design is 26.904 millions of transitions / sec
-Info (215031): Total thermal power estimate for the design is 905.07 mW
+Info (215049): Average toggle rate for this design is 27.027 millions of transitions / sec
+Info (215031): Total thermal power estimate for the design is 943.24 mW
 Info: Quartus Prime Power Analyzer was successful. 0 errors, 3 warnings
-    Info: Peak virtual memory: 5213 megabytes
-    Info: Processing ended: Sat Nov 21 19:28:35 2026
-    Info: Elapsed time: 00:00:13
+    Info: Peak virtual memory: 5214 megabytes
+    Info: Processing ended: Fri Dec 11 14:34:19 2026
+    Info: Elapsed time: 00:00:12
     Info: Total CPU time (on all processors): 00:00:14
 Info (23030): Evaluation of Tcl script run_flow.tcl was successful
 Info: Quartus Prime Shell was successful. 0 errors, 18 warnings
     Info: Peak virtual memory: 4616 megabytes
-    Info: Processing ended: Sat Nov 21 19:28:36 2026
-    Info: Elapsed time: 00:02:55
+    Info: Processing ended: Fri Dec 11 14:34:20 2026
+    Info: Elapsed time: 00:02:50
     Info: Total CPU time (on all processors): 00:00:01

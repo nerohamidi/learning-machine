@@ -9,8 +9,8 @@ The inputs are the course's updated frames of 2026-11-23 (unsigned 8-bit; the fi
 run with the PE in unsigned mode and the ΔX passes in signed mode (`config.txt` field 4 = 0; 1 would run the high nibble
 signed). ΔX is computed by the testbench (emulating the host). `sim/analysis.txt` has the accuracy, saturation and
 16-bit accumulator check (largest |Y| 12,514). `verilog/` is the final RTL, which also contains the alpha
-features; they stay idle here. The Part 2 FPGA numbers in `Part4_docs/fpga/reports_p2` were measured on the RTL as it
-stood when Part 2 was finished, before the alphas.
+features; they stay idle here. The Part 2 FPGA numbers in `Part4_docs/fpga/reports_p2` (Quartus 19.1) were measured on the RTL as it
+stood when Part 2 was finished, before the alphas; that corelet RTL is kept in `Part4_docs/fpga/rtl_part2/`.
 
 ```bash
 cd Part2_Diff_Processing/sim

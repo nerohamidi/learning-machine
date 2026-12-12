@@ -1,7 +1,7 @@
-# Part 1 Step 5: map corelet.v onto Cyclone IV GX EP4CGX150DF31I7AD with Quartus Prime (spec: 19.1; run here with Lite 20.1 on Windows).
+# Part 1 Step 5: map corelet.v onto Cyclone IV GX EP4CGX150DF31I7AD with Quartus Prime (spec: 19.1). Parts 1 and 2 (reports/, reports_p2/) were run with Lite 19.1 on Windows; the final RTL with Lite 20.1.
 # Usage (from Part4_docs/fpga):   quartus_sh -t run_flow.tcl
 # RTL defaults to Part 1; set env RTL to another verilog/ folder for the other designs, e.g.
-#   RTL=../../Part2_Diff_Processing/verilog quartus_sh -t run_flow.tcl          (Part 2; see README for which RTL each report used)
+#   RTL=rtl_part2 quartus_sh -t run_flow.tcl                                   (Part 2 corelet as fitted for reports_p2/)
 #   RTL=../../Part3_Alphas/alpha1/hardware/verilog quartus_sh -t run_flow.tcl   (reports_alpha: final RTL with all alphas)
 # Runs analysis & synthesis, fitter (place & route), assembler, timing analyzer and power analyzer
 # (20% default toggle rate), then prints Fmax at every corner and the total power.
@@ -13,6 +13,7 @@ set proj corelet
 if {[info exists ::env(RTL)]} { set rtl $::env(RTL) } else { set rtl ../../Part1_Vanilla/hardware/verilog }
 
 if {[project_exists $proj]} { project_open $proj -revision $proj } else { project_new $proj -revision $proj }
+remove_all_global_assignments -name VERILOG_FILE   ;# an existing .qsf keeps its old file list: replace it, don't add to it
 
 set_global_assignment -name FAMILY "Cyclone IV GX"
 set_global_assignment -name DEVICE EP4CGX150DF31I7AD

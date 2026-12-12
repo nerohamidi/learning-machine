@@ -1,6 +1,6 @@
--4.109 mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|a_q[2] -> ofifo:ofifo_instance|fifo_depth64:col_num[4].fifo_instance|q62[15] data 8.359
--4.109 mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|a_q[2] -> ofifo:ofifo_instance|fifo_depth64:col_num[4].fifo_instance|q62[15] data 8.359
--4.108 mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|b_q[0] -> ofifo:ofifo_instance|fifo_depth64:col_num[4].fifo_instance|q62[15] data 8.358
--4.108 mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|b_q[0] -> ofifo:ofifo_instance|fifo_depth64:col_num[4].fifo_instance|q62[15] data 8.358
--4.089 mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[5].mac_tile_instance|a_q[2] -> ofifo:ofifo_instance|fifo_depth64:col_num[4].fifo_instance|q46[15] data 8.373
-slow 100C: worst slack -4.109 ns at 4 ns -> Fmax 123.32 MHz
+-4.356 mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|b_q[1] -> ofifo:ofifo_instance|fifo_depth64:col_num[2].fifo_instance|q57[15] data 8.614
+-4.302 mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|b_q[2] -> ofifo:ofifo_instance|fifo_depth64:col_num[2].fifo_instance|q57[15] data 8.560
+-4.222 mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|b_q[1] -> ofifo:ofifo_instance|fifo_depth64:col_num[2].fifo_instance|q57[15] data 8.480
+-4.189 mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|b_q[1] -> ofifo:ofifo_instance|fifo_depth64:col_num[2].fifo_instance|q57[15] data 8.447
+-4.168 mac_array:mac_array_instance|mac_row:row_num[8].mac_row_instance|mac_tile:col_num[3].mac_tile_instance|b_q[2] -> ofifo:ofifo_instance|fifo_depth64:col_num[2].fifo_instance|q57[15] data 8.426
+slow 100C: worst slack -4.356 ns at 4 ns -> Fmax 119.67 MHz

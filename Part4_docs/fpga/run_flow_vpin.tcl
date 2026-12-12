@@ -9,6 +9,7 @@ package require ::quartus::flow
 set proj corelet_vpin
 if {[info exists ::env(RTL)]} { set rtl $::env(RTL) } else { set rtl ../../Part3_Alphas/alpha1/hardware/verilog }
 if {[project_exists $proj]} { project_open $proj -revision $proj } else { project_new $proj -revision $proj }
+remove_all_global_assignments -name VERILOG_FILE   ;# an existing .qsf keeps its old file list: replace it, don't add to it
 set_global_assignment -name FAMILY "Cyclone IV GX"
 set_global_assignment -name DEVICE EP4CGX150DF31I7AD
 set_global_assignment -name TOP_LEVEL_ENTITY corelet

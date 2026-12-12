@@ -49,11 +49,14 @@ cycle~\cite{jouppi2017tpu}. Our goal throughout was to make the trained model, t
 and to measure, rather than estimate, what each extension buys. Sections~\ref{sec:part1} and~\ref{sec:part2} cover the two
 required parts, Sections~\ref{sec:os}--\ref{sec:attn} our three extensions (``alphas''), and Section~\ref{sec:fpga} the FPGA
 results. Table~\ref{tab:summary} collects the required numbers.
+\emph{Added after the poster session (Dec.~1):} Parts~1--2 FPGA flows in Quartus 19.1; Part~2 on the updated frames; gate-level
+simulation and measured energies; register-to-register Fmax and the switch's cost; the 12-shape cycle-model check
+and measured softmax products; the 50-image OS regression; zero skipping in the address generator; the attention tasks.
 
 \begin{table*}[t]
 \centering
-\caption{Summary of results. FPGA: \code{corelet} on Cyclone IV GX EP4CGX150DF31I7AD, Quartus Prime Lite 20.1 (the course
-specifies 19.1, which we did not have; both use the same device models), slow 1200\,mV 100\,\textdegree C corner, power at
+\caption{Summary of results. FPGA: \code{corelet} on Cyclone IV GX EP4CGX150DF31I7AD, Quartus Prime Lite 19.1 for Parts~1 and 2
+and 20.1 for the final design, slow 1200\,mV 100\,\textdegree C corner, power at
 Fmax with a 20\% toggle rate. ``Exact'' means the hardware produces the same integers as the reference.}
 \label{tab:summary}
 \small
@@ -61,7 +64,7 @@ Fmax with a 20\% toggle rate. ``Exact'' means the hardware produces the same int
 \toprule
  & \textbf{Baseline (Part 1)} & \textbf{Differential video (Part 2)} \\
 \midrule
-Frequency, power & 75.34\,MHz, 462.96\,mW & 68.34\,MHz, 588.95\,mW \\
+Frequency, power & 75.55\,MHz, 474.54\,mW & 68.64\,MHz, 581.83\,mW \\
 Accuracy & 91.60\% on CIFAR-10 (4-bit weights and activations) & Frames 1--3 exact (max error 0, MSE 0); no difference saturates \\
 Verification & \code{psum.txt}: 16 of 16 vectors match; also on the post-fit netlist & \code{y0}--\code{y3}: 0 of 256 vectors mismatched in each; also on the post-fit netlist \\
 Passes, cycles & -- & 45 passes and \num{17842} cycles, against 72 and \num{28081} at 8 bits ($1.57\times$) \\
@@ -425,7 +428,7 @@ MQAR (256) & 1.59 & 100.0 & 45.78 & 99.99 & -- \\
 Table~\ref{tab:fpga} lists the three corelet builds. In all of them the critical path ends at an output pin, which exists only
 because the corelet is the FPGA's top level; in the full system those outputs would drive on-chip SRAM. To time the core alone,
 we also refit each design with every port except the clock as a virtual pin. The final design then runs at 80.54\,MHz, limited by
-the path from the OFIFO through the SFU into the attention requantizer; Part~1 and Part~2 reach 123.32 and 111.68\,MHz. The
+the path from the OFIFO through the SFU into the attention requantizer; Part~1 and Part~2 reach 119.67 and 104.19\,MHz. The
 final design draws less power than Part~2 because of its lower clock.
 
 \textbf{Netlist verification.} The gate-level simulations of Section~\ref{sec:zg} also check outputs, so they verify the
@@ -442,12 +445,12 @@ eight attention heads, and gating off and on.
 \toprule
  & Baseline & Differential & Final \\
 \midrule
-Logic elements & \num{17326} & \num{29686} & \num{27782} \\
+Logic elements & \num{17280} & \num{29872} & \num{27782} \\
 Registers & \num{11937} & \num{12624} & \num{15678} \\
 9-bit hard multipliers & 0 & 0 & 64 \\
-\textbf{Fmax}, 100\,\textdegree C (MHz) & \textbf{75.34} & \textbf{68.34} & \textbf{50.32} \\
-Register to register (MHz)$^\ast$ & 123.32 & 111.68 & 80.54 \\
-\textbf{Power} at Fmax, 20\% (mW) & \textbf{462.96} & \textbf{588.95} & \textbf{429.78} \\
+\textbf{Fmax}, 100\,\textdegree C (MHz) & \textbf{75.55} & \textbf{68.64} & \textbf{50.32} \\
+Register to register (MHz)$^\ast$ & 119.67 & 104.19 & 80.54 \\
+\textbf{Power} at Fmax, 20\% (mW) & \textbf{474.54} & \textbf{581.83} & \textbf{429.78} \\
 \bottomrule
 \multicolumn{4}{@{}l}{\footnotesize $^\ast$Separate fits with every port but the clock as a virtual pin.}
 \end{tabular}

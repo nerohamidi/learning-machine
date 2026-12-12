@@ -78,7 +78,9 @@ Add anything else, for example:
 
 ## Part 2. Differential Input Processing for Video Frames (20%)
 
-**Input Data:** We will provide the input files of four consecutive 8-bit input frames (X0–X3).Download input files of four consecutive 8-bit input frames (X0–X3).
+**Input Data:** We will provide the input files of four consecutive 8-bit input frames (X0–X3).
+
+> **Update (November 23, 2026, 11:00 AM):** The input batch (X0.txt, X1.txt, X2.txt, X3.txt) for Project Part 2 has been updated. All input activations are unsigned 8-bit values. Please download and use the updated input files for your project.
 
 ### Step 1: Reference processing (on the systolic array)
 
@@ -119,30 +121,33 @@ Start from your Part 1 RTL (core, corelet, systolic array, SFU, FIFOs) and exten
 
 **Measure of success:**
 
-- The hardware Y0 matches the expected Y0 exactly.
-- Yi is within the stated error tolerance of the reference (the tolerance will be announced by us later).
+- The hardware Yi matches the expected Yi exactly.
 - The pass reduction is demonstrated in simulation.
 
 ## Part 3. Presentation and Report (20%)
 
-There is no strict format for the presentation other than the following:
+Structure presentation content around the following expectations:
 
-- Presentation length: TBD min (without interrupt) + TBD min Q&A.
-- At TBD min, hard stop by the next team (a stopwatch will be at the front row).
+- Presentation length: 3.5 min (without interrupt) + 0.5 min Q&A.
+- At 5 min, hard stop by the next team (a stopwatch will be at the front row).
 - Focus on your unique strength (+alpha part).
 - Skip general intro / general motivation, e.g., the importance of low-power ML implementation, which everyone knows.
 - Explain the idea concisely and prove its efficacy.
-- More details to be added soon
+- Include a clear summary covering:
+  1. Frequency, power, and accuracy metrics
+  2. Verification outcomes
+  3. Key advantages and impacts of the design
 
-### Summary Table Requirements
-
-- Frequency, power and accuracy specs (baseline, and frames 1-3 under differential processing)
-- Verification results (baseline psum.txt and each differential output file)
-- Differential processing: pass count, measured cycles and speedup (if 7.5 is done)
-- Benefit of your +alpha idea
-
-> **Note:** The report must be submitted; the presentation is not required.
+Structure report content around the following expectations:
 
 - Document each part with proper, precise explanations.
 - For each part, include what was done, what results were observed and your inference.
-- No minimum length; maximum TBD  pages. If the report is mostly figures and graphs, up to TBD  pages.
+- No minimum length; maximum 5 pages. If the report is mostly figures and graphs, up to 6 pages.
+
+## Submission
+
+Due Saturday, December 12, 2026, 11:59 pm (100 points; website URL or file upload; available until Dec 12 at 11:59 pm).
+
+Submit your GitHub repository URL and the project report.
+Your repository must follow the folder structure of the project template repository. Copy the template into your team's
+repository, named ECE284_Team_<Teamname>, and put each deliverable in the folder whose README describes it.

@@ -30,10 +30,10 @@ Every hardware folder works on its own: its `verilog/` holds every design file i
 |---|---|
 | `Part1_Vanilla/software` | Part 1, Step 1: QAT, 91.60% on CIFAR-10 |
 | `Part1_Vanilla/hardware` | Part 1, Steps 2–4: RTL core, testbench, verification (0 mismatches) |
-| `Part4_docs/fpga` | Part 1, Step 5: FPGA mapping (75.34 MHz, 462.96 mW; 123.32 MHz register-to-register with virtual pins) |
+| `Part4_docs/fpga` | Part 1, Step 5: FPGA mapping with Quartus 19.1 (75.55 MHz, 474.54 mW; 119.67 MHz register-to-register with virtual pins) |
 | `Part3_Alphas` | Part 1, Step 6: +alpha. Alpha 1 = WS/OS switching, alpha 2 = zero-guard gating, alpha 3 = linear attention (same numbering as the report and progress report) |
 | `Part2_Diff_Processing` | Part 2: 45 vs 72 passes, 17,842 vs 28,081 cycles (1.57×) |
-| `Part4_docs` | Part 3: report (`report/report_v3.pdf`; earlier versions in `report/archived_reports/`) and poster |
+| `Part4_docs` | Part 3: report (`report/report_v3.1.pdf`; earlier versions in `report/archived_reports/`) and poster |
 
 ## Trained model (download first)
 
@@ -79,7 +79,7 @@ All results in this repository were produced on one machine:
 | OS | Windows 11 (build 26300), WSL2 with Ubuntu 24.04.4 LTS (kernel 6.6.87.2-microsoft-standard-WSL2) |
 | Training and stimulus scripts (conda env `ml`) | Python 3.11.15, PyTorch 2.11.0 + CUDA 13.0 (cuDNN 9.19), NumPy 2.4.4 |
 | RTL and gate-level simulation (conda env `hdl`) | Icarus Verilog 13.0 (`iverilog`, `vvp`), GTKWave 3.3.121 for waveforms |
-| FPGA synthesis, timing and power | Intel Quartus Prime Lite 20.1.0 (Build 711), running on Windows. The spec names 19.1; both have the same device models. Includes the post-fit netlist export for the gate-level runs. |
+| FPGA synthesis, timing and power | Intel Quartus Prime Lite 19.1.0 (Build 670), the version the spec names, for the required parts (Parts 1 and 2, including their virtual-pin fits); Quartus Prime Lite 20.1.0 (Build 711) for the final (+alpha) design and the post-fit netlist export for the gate-level runs. Both run on Windows. |
 | Report and poster | TeX Live 2023 (pdfTeX 1.40.25), latexmk 4.83 |
 
 Bit-exact checks (psum recovery, hardware-exact ViT, stimulus generation) run in float32 with TF32 off; float training uses
